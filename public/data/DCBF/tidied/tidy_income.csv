@@ -7987,129 +7987,255 @@ code,line_item,period_end,measure,value,asOf
 2244,Average annual profit (only applicable to annual report),2026-09-30,ytd,0,2026-10-01
 2245,Average annual rate of return (only applicable to annual report),2026-09-30,month,0,2026-11-02
 2245,Average annual rate of return (only applicable to annual report),2026-09-30,ytd,0,2026-10-01
-2220,Income from Investment Activities,2026-10-31,month,7346114017,2026-11-02
+2220,Income from Investment Activities,2026-10-31,month,7346114017,2026-12-02
 2220,Income from Investment Activities,2026-10-31,ytd,86022994355,2026-11-02
-2221,"Dividend income, interest income from bonds",2026-10-31,month,5423352056,2026-11-02
+2221,"Dividend income, interest income from bonds",2026-10-31,month,5423352056,2026-12-02
 2221,"Dividend income, interest income from bonds",2026-10-31,ytd,68027874377,2026-11-02
-2221.1,Dividends income,2026-10-31,month,0,2026-11-02
+2221.1,Dividends income,2026-10-31,month,0,2026-12-02
 2221.1,Dividends income,2026-10-31,ytd,0,2026-11-02
-2221.2,Interest income from bonds,2026-10-31,month,5423352056,2026-11-02
+2221.2,Interest income from bonds,2026-10-31,month,5423352056,2026-12-02
 2221.2,Interest income from bonds,2026-10-31,ytd,68027874377,2026-11-02
-2222,Interest income,2026-10-31,month,1922761961,2026-11-02
+2222,Interest income,2026-10-31,month,1922761961,2026-12-02
 2222,Interest income,2026-10-31,ytd,17995119978,2026-11-02
-2222.1,Interest income from bank deposits,2026-10-31,month,566816755,2026-11-02
+2222.1,Interest income from bank deposits,2026-10-31,month,566816755,2026-12-02
 2222.1,Interest income from bank deposits,2026-10-31,ytd,6975352865,2026-11-02
-2222.2,Interest income from Money market instruments,2026-10-31,month,1355945206,2026-11-02
+2222.2,Interest income from Money market instruments,2026-10-31,month,1355945206,2026-12-02
 2222.2,Interest income from Money market instruments,2026-10-31,ytd,11019767113,2026-11-02
-2222.3,Interest income from reverse repo contracts,2026-10-31,month,0,2026-11-02
+2222.3,Interest income from reverse repo contracts,2026-10-31,month,0,2026-12-02
 2222.3,Interest income from reverse repo contracts,2026-10-31,ytd,0,2026-11-02
-2223,Income from rental property (not applicable),2026-10-31,month,0,2026-11-02
+2223,Income from rental property (not applicable),2026-10-31,month,0,2026-12-02
 2223,Income from rental property (not applicable),2026-10-31,ytd,0,2026-11-02
-2223,Other incomes,2026-10-31,month,0,2026-11-02
+2223,Other incomes,2026-10-31,month,0,2026-12-02
 2223,Other incomes,2026-10-31,ytd,0,2026-11-02
-2223.1,Other investment incomes,2026-10-31,month,0,2026-11-02
+2223.1,Other investment incomes,2026-10-31,month,0,2026-12-02
 2223.1,Other investment incomes,2026-10-31,ytd,0,2026-11-02
-2223.2,Other incomes,2026-10-31,month,0,2026-11-02
+2223.2,Other incomes,2026-10-31,month,0,2026-12-02
 2223.2,Other incomes,2026-10-31,ytd,0,2026-11-02
-2223.3,"Provision expense for bad debts from dividends, interest income and written off bad debts from dividends, interest income",2026-10-31,month,0,2026-11-02
+2223.3,"Provision expense for bad debts from dividends, interest income and written off bad debts from dividends, interest income",2026-10-31,month,0,2026-12-02
 2223.3,"Provision expense for bad debts from dividends, interest income and written off bad debts from dividends, interest income",2026-10-31,ytd,0,2026-11-02
-2224,Expenses,2026-10-31,month,1092715130,2026-11-02
+2224,Expenses,2026-10-31,month,1092715130,2026-12-02
 2224,Expenses,2026-10-31,ytd,14055514335,2026-11-02
-2225,Management Fee paid to Fund Management Company,2026-10-31,month,922951686,2026-11-02
+2225,Management Fee paid to Fund Management Company,2026-10-31,month,922951686,2026-12-02
 2225,Management Fee paid to Fund Management Company,2026-10-31,ytd,12056994408,2026-11-02
-2226,"Custody fee, Supervising fee paid to Supervising Bank/VSDC",2026-10-31,month,68158995,2026-11-02
+2226,"Custody fee, Supervising fee paid to Supervising Bank/VSDC",2026-10-31,month,68158995,2026-12-02
 2226,"Custody fee, Supervising fee paid to Supervising Bank/VSDC",2026-10-31,ytd,850321483,2026-11-02
-2226.1,Custodian service - Safe Custody Fee,2026-10-31,month,30765056,2026-11-02
+2226.1,Custodian service - Safe Custody Fee,2026-10-31,month,30765056,2026-12-02
 2226.1,Custodian service - Safe Custody Fee,2026-10-31,ytd,383829011,2026-11-02
-2226.2,Custodian service - Transaction fee,2026-10-31,month,2800000,2026-11-02
+2226.2,Custodian service - Transaction fee,2026-10-31,month,2800000,2026-12-02
 2226.2,Custodian service - Transaction fee,2026-10-31,ytd,11700000,2026-11-02
-2226.3,"Custodian service -  Depository fee, Position and Margin management fee paid to VSDC",2026-10-31,month,752376,2026-11-02
+2226.3,"Custodian service -  Depository fee, Position and Margin management fee paid to VSDC",2026-10-31,month,752376,2026-12-02
 2226.3,"Custodian service -  Depository fee, Position and Margin management fee paid to VSDC",2026-10-31,ytd,12702681,2026-11-02
-2226.4,Supervisory fee,2026-10-31,month,33841563,2026-11-02
+2226.4,Supervisory fee,2026-10-31,month,33841563,2026-12-02
 2226.4,Supervisory fee,2026-10-31,ytd,442089791,2026-11-02
-2227,"Fund Administration Fee, and other fees paid to relevant Fund's service providers",2026-10-31,month,38581173,2026-11-02
+2227,"Fund Administration Fee, and other fees paid to relevant Fund's service providers",2026-10-31,month,38581173,2026-12-02
 2227,"Fund Administration Fee, and other fees paid to relevant Fund's service providers",2026-10-31,ytd,454767350,2026-11-02
-2227.1,Fund Administration Fee,2026-10-31,month,25381173,2026-11-02
+2227.1,Fund Administration Fee,2026-10-31,month,25381173,2026-12-02
 2227.1,Fund Administration Fee,2026-10-31,ytd,331567350,2026-11-02
-2227.2,Transfer Agency Fee,2026-10-31,month,13200000,2026-11-02
+2227.2,Transfer Agency Fee,2026-10-31,month,13200000,2026-12-02
 2227.2,Transfer Agency Fee,2026-10-31,ytd,123200000,2026-11-02
-2228,Audit fee,2026-10-31,month,15287177,2026-11-02
+2228,Audit fee,2026-10-31,month,15287177,2026-12-02
 2228,Audit fee,2026-10-31,ytd,144345652,2026-11-02
-2229,"Legal consultancy expenses, price feed fee, other valid expenses, remuneration paid to Fund's Board of Representatives",2026-10-31,month,7773176,2026-11-02
+2229,"Legal consultancy expenses, price feed fee, other valid expenses, remuneration paid to Fund's Board of Representatives",2026-10-31,month,7773176,2026-12-02
 2229,"Legal consultancy expenses, price feed fee, other valid expenses, remuneration paid to Fund's Board of Representatives",2026-10-31,ytd,53135847,2026-11-02
-2229.1,Remuneration of Fund's Board of Representatives,2026-10-31,month,6509589,2026-11-02
+2229.1,Remuneration of Fund's Board of Representatives,2026-10-31,month,6509589,2026-12-02
 2229.1,Remuneration of Fund's Board of Representatives,2026-10-31,ytd,64997260,2026-11-02
-2229.2,Price feed fee,2026-10-31,month,1263587,2026-11-02
+2229.2,Price feed fee,2026-10-31,month,1263587,2026-12-02
 2229.2,Price feed fee,2026-10-31,ytd,-11861413,2026-11-02
-2229.3,Legal consultancy expenses,2026-10-31,month,0,2026-11-02
+2229.3,Legal consultancy expenses,2026-10-31,month,0,2026-12-02
 2229.3,Legal consultancy expenses,2026-10-31,ytd,0,2026-11-02
-2230,"Fee for drafting, printing, distribution of prospectus, summarised prospectus, financial statements, transaction confirmations, account statements and other documents to investors; information disclosure fee; fee for organising annual general meeting, board of representatives meeting",2026-10-31,month,5839101,2026-11-02
+2230,"Fee for drafting, printing, distribution of prospectus, summarised prospectus, financial statements, transaction confirmations, account statements and other documents to investors; information disclosure fee; fee for organising annual general meeting, board of representatives meeting",2026-10-31,month,5839101,2026-12-02
 2230,"Fee for drafting, printing, distribution of prospectus, summarised prospectus, financial statements, transaction confirmations, account statements and other documents to investors; information disclosure fee; fee for organising annual general meeting, board of representatives meeting",2026-10-31,ytd,50083040,2026-11-02
-2230.1,Meeting expenses,2026-10-31,month,5839101,2026-11-02
+2230.1,Meeting expenses,2026-10-31,month,5839101,2026-12-02
 2230.1,Meeting expenses,2026-10-31,ytd,50083040,2026-11-02
-2230.2,Annual report expenses,2026-10-31,month,0,2026-11-02
+2230.2,Annual report expenses,2026-10-31,month,0,2026-12-02
 2230.2,Annual report expenses,2026-10-31,ytd,0,2026-11-02
-2230.3,"Fund's Board of Representatives meeting, travelling expenses",2026-10-31,month,0,2026-11-02
+2230.3,"Fund's Board of Representatives meeting, travelling expenses",2026-10-31,month,0,2026-12-02
 2230.3,"Fund's Board of Representatives meeting, travelling expenses",2026-10-31,ytd,0,2026-11-02
-2230.4,Expenses of information disclosure of the Fund,2026-10-31,month,0,2026-11-02
+2230.4,Expenses of information disclosure of the Fund,2026-10-31,month,0,2026-12-02
 2230.4,Expenses of information disclosure of the Fund,2026-10-31,ytd,0,2026-11-02
-2230.5,"Designing, printing, posting... expenses",2026-10-31,month,0,2026-11-02
+2230.5,"Designing, printing, posting... expenses",2026-10-31,month,0,2026-12-02
 2230.5,"Designing, printing, posting... expenses",2026-10-31,ytd,0,2026-11-02
-2231,Expenses related to execution of Fund’s asset transactions,2026-10-31,month,25610836,2026-11-02
+2231,Expenses related to execution of Fund’s asset transactions,2026-10-31,month,25610836,2026-12-02
 2231,Expenses related to execution of Fund’s asset transactions,2026-10-31,ytd,406962080,2026-11-02
-2231,Real Estate Management Service fee (not applicable),2026-10-31,month,0,2026-11-02
+2231,Real Estate Management Service fee (not applicable),2026-10-31,month,0,2026-12-02
 2231,Real Estate Management Service fee (not applicable),2026-10-31,ytd,0,2026-11-02
-2231.1,Brokerage & transfer fee,2026-10-31,month,25259767,2026-11-02
+2231.1,Brokerage & transfer fee,2026-10-31,month,25259767,2026-12-02
 2231.1,Brokerage & transfer fee,2026-10-31,ytd,403513901,2026-11-02
-2231.2,Clearing settlement fee,2026-10-31,month,351069,2026-11-02
+2231.2,Clearing settlement fee,2026-10-31,month,351069,2026-12-02
 2231.2,Clearing settlement fee,2026-10-31,ytd,3448179,2026-11-02
-2231.3,Other Expenses,2026-10-31,month,0,2026-11-02
+2231.3,Other Expenses,2026-10-31,month,0,2026-12-02
 2231.3,Other Expenses,2026-10-31,ytd,0,2026-11-02
-2232,Other expenses,2026-10-31,month,8512986,2026-11-02
+2232,Other expenses,2026-10-31,month,8512986,2026-12-02
 2232,Other expenses,2026-10-31,ytd,38904475,2026-11-02
-2232,Real estate valuation service fees (not applicable),2026-10-31,month,0,2026-11-02
+2232,Real estate valuation service fees (not applicable),2026-10-31,month,0,2026-12-02
 2232,Real estate valuation service fees (not applicable),2026-10-31,ytd,0,2026-11-02
-2232.1,Set up Expenses,2026-10-31,month,0,2026-11-02
+2232.1,Set up Expenses,2026-10-31,month,0,2026-12-02
 2232.1,Set up Expenses,2026-10-31,ytd,0,2026-11-02
-2232.2,"Listing, registration fees",2026-10-31,month,0,2026-11-02
+2232.2,"Listing, registration fees",2026-10-31,month,0,2026-12-02
 2232.2,"Listing, registration fees",2026-10-31,ytd,0,2026-11-02
-2232.3,Annual management fee paid to SSC,2026-10-31,month,636986,2026-11-02
+2232.3,Annual management fee paid to SSC,2026-10-31,month,636986,2026-12-02
 2232.3,Annual management fee paid to SSC,2026-10-31,ytd,6246575,2026-11-02
-2232.4,Bank charges,2026-10-31,month,7876000,2026-11-02
+2232.4,Bank charges,2026-10-31,month,7876000,2026-12-02
 2232.4,Bank charges,2026-10-31,ytd,32657900,2026-11-02
-2232.5,Borrowing expense,2026-10-31,month,0,2026-11-02
+2232.5,Borrowing expense,2026-10-31,month,0,2026-12-02
 2232.5,Borrowing expense,2026-10-31,ytd,0,2026-11-02
-2232.6,Other Expenses,2026-10-31,month,0,2026-11-02
+2232.6,Other Expenses,2026-10-31,month,0,2026-12-02
 2232.6,Other Expenses,2026-10-31,ytd,0,2026-11-02
-2232.7,Fee paid to VSDC for getting the list of investors,2026-10-31,month,0,2026-11-02
+2232.7,Fee paid to VSDC for getting the list of investors,2026-10-31,month,0,2026-12-02
 2232.7,Fee paid to VSDC for getting the list of investors,2026-10-31,ytd,0,2026-11-02
-2233,Net Income from Investment Activities (= I - II),2026-10-31,month,6253398887,2026-11-02
+2233,Net Income from Investment Activities (= I - II),2026-10-31,month,6253398887,2026-12-02
 2233,Net Income from Investment Activities (= I - II),2026-10-31,ytd,71967480020,2026-11-02
-2234,Gain / (Loss) from Investment Activities,2026-10-31,month,617312560,2026-11-02
+2234,Gain / (Loss) from Investment Activities,2026-10-31,month,617312560,2026-12-02
 2234,Gain / (Loss) from Investment Activities,2026-10-31,ytd,-93236802,2026-11-02
-2235,Realised Gain / (Loss) from disposal of investment or real estate transfer,2026-10-31,month,267680930,2026-11-02
+2235,Realised Gain / (Loss) from disposal of investment or real estate transfer,2026-10-31,month,267680930,2026-12-02
 2235,Realised Gain / (Loss) from disposal of investment or real estate transfer,2026-10-31,ytd,-1858217076,2026-11-02
-2236,Unrealised Gain / (Loss) due to market price,2026-10-31,month,349631630,2026-11-02
+2236,Unrealised Gain / (Loss) due to market price,2026-10-31,month,349631630,2026-12-02
 2236,Unrealised Gain / (Loss) due to market price,2026-10-31,ytd,1764980274,2026-11-02
-2237,Change of Net Asset Value of the Fund due to investment activities during the period (= III + IV),2026-10-31,month,6870711447,2026-11-02
+2237,Change of Net Asset Value of the Fund due to investment activities during the period (= III + IV),2026-10-31,month,6870711447,2026-12-02
 2237,Change of Net Asset Value of the Fund due to investment activities during the period (= III + IV),2026-10-31,ytd,71874243218,2026-11-02
-2238,Net Asset Value at the beginning of period,2026-10-31,month,927033671302,2026-11-02
+2238,Net Asset Value at the beginning of period,2026-10-31,month,927033671302,2026-12-02
 2238,Net Asset Value at the beginning of period,2026-10-31,ytd,1779189849357,2026-11-02
-2239,"Change of Net Asset Value of the Fund during the period, of which",2026-10-31,month,-34102753194,2026-11-02
+2239,"Change of Net Asset Value of the Fund during the period, of which",2026-10-31,month,-34102753194,2026-12-02
 2239,"Change of Net Asset Value of the Fund during the period, of which",2026-10-31,ytd,-886258931249,2026-11-02
-2239.1,Change of Net Asset Value due to investment activities during the period,2026-10-31,month,6870711447,2026-11-02
+2239.1,Change of Net Asset Value due to investment activities during the period,2026-10-31,month,6870711447,2026-12-02
 2239.1,Change of Net Asset Value due to investment activities during the period,2026-10-31,ytd,71874243218,2026-11-02
-2239.2,Change of Net Asset Value due to  dividends payment to investors during the period,2026-10-31,month,0,2026-11-02
+2239.2,Change of Net Asset Value due to  dividends payment to investors during the period,2026-10-31,month,0,2026-12-02
 2239.2,Change of Net Asset Value due to  dividends payment to investors during the period,2026-10-31,ytd,0,2026-11-02
-2239.3,Change of Net Asset Value due to subscription/redemption during the period,2026-10-31,month,-40973464641,2026-11-02
+2239.3,Change of Net Asset Value due to subscription/redemption during the period,2026-10-31,month,-40973464641,2026-12-02
 2239.3,Change of Net Asset Value due to subscription/redemption during the period,2026-10-31,ytd,-958133174467,2026-11-02
-2239.3.1,Change of Net Asset Value due to subscription during the period,2026-10-31,month,29124539892,2026-11-02
+2239.3.1,Change of Net Asset Value due to subscription during the period,2026-10-31,month,29124539892,2026-12-02
 2239.3.1,Change of Net Asset Value due to subscription during the period,2026-10-31,ytd,602178446159,2026-11-02
-2239.3.2,Change of Net Asset Value due to redemption during the period,2026-10-31,month,-70098004533,2026-11-02
+2239.3.2,Change of Net Asset Value due to redemption during the period,2026-10-31,month,-70098004533,2026-12-02
 2239.3.2,Change of Net Asset Value due to redemption during the period,2026-10-31,ytd,-1560311620626,2026-11-02
-2243,Net Asset Value at the end of period,2026-10-31,month,892930918108,2026-11-02
+2243,Net Asset Value at the end of period,2026-10-31,month,892930918108,2026-12-02
 2243,Net Asset Value at the end of period,2026-10-31,ytd,892930918108,2026-11-02
-2244,Average annual profit (only applicable to annual report),2026-10-31,month,0,2026-11-02
+2244,Average annual profit (only applicable to annual report),2026-10-31,month,0,2026-12-02
 2244,Average annual profit (only applicable to annual report),2026-10-31,ytd,0,2026-11-02
-2245,Average annual rate of return (only applicable to annual report),2026-10-31,month,0,2026-11-02
+2245,Average annual rate of return (only applicable to annual report),2026-10-31,month,0,2026-12-02
 2245,Average annual rate of return (only applicable to annual report),2026-10-31,ytd,0,2026-11-02
+2220,Income from Investment Activities,2026-11-30,month,7051826443,2026-12-02
+2220,Income from Investment Activities,2026-11-30,ytd,93074820798,2026-12-02
+2221,"Dividend income, interest income from bonds",2026-11-30,month,5554260271,2026-12-02
+2221,"Dividend income, interest income from bonds",2026-11-30,ytd,73582134648,2026-12-02
+2221.1,Dividends income,2026-11-30,month,0,2026-12-02
+2221.1,Dividends income,2026-11-30,ytd,0,2026-12-02
+2221.2,Interest income from bonds,2026-11-30,month,5554260271,2026-12-02
+2221.2,Interest income from bonds,2026-11-30,ytd,73582134648,2026-12-02
+2222,Interest income,2026-11-30,month,1497566172,2026-12-02
+2222,Interest income,2026-11-30,ytd,19492686150,2026-12-02
+2222.1,Interest income from bank deposits,2026-11-30,month,900579871,2026-12-02
+2222.1,Interest income from bank deposits,2026-11-30,ytd,7875932736,2026-12-02
+2222.2,Interest income from Money market instruments,2026-11-30,month,596986301,2026-12-02
+2222.2,Interest income from Money market instruments,2026-11-30,ytd,11616753414,2026-12-02
+2222.3,Interest income from reverse repo contracts,2026-11-30,month,0,2026-12-02
+2222.3,Interest income from reverse repo contracts,2026-11-30,ytd,0,2026-12-02
+2223,Income from rental property (not applicable),2026-11-30,month,0,2026-12-02
+2223,Income from rental property (not applicable),2026-11-30,ytd,0,2026-12-02
+2223,Other incomes,2026-11-30,month,0,2026-12-02
+2223,Other incomes,2026-11-30,ytd,0,2026-12-02
+2223.1,Other investment incomes,2026-11-30,month,0,2026-12-02
+2223.1,Other investment incomes,2026-11-30,ytd,0,2026-12-02
+2223.2,Other incomes,2026-11-30,month,0,2026-12-02
+2223.2,Other incomes,2026-11-30,ytd,0,2026-12-02
+2223.3,"Provision expense for bad debts from dividends, interest income and written off bad debts from dividends, interest income",2026-11-30,month,0,2026-12-02
+2223.3,"Provision expense for bad debts from dividends, interest income and written off bad debts from dividends, interest income",2026-11-30,ytd,0,2026-12-02
+2224,Expenses,2026-11-30,month,1045201494,2026-12-02
+2224,Expenses,2026-11-30,ytd,15100715829,2026-12-02
+2225,Management Fee paid to Fund Management Company,2026-11-30,month,875533101,2026-12-02
+2225,Management Fee paid to Fund Management Company,2026-11-30,ytd,12932527509,2026-12-02
+2226,"Custody fee, Supervising fee paid to Supervising Bank/VSDC",2026-11-30,month,62623787,2026-12-02
+2226,"Custody fee, Supervising fee paid to Supervising Bank/VSDC",2026-11-30,ytd,912945270,2026-12-02
+2226.1,Custodian service - Safe Custody Fee,2026-11-30,month,29184438,2026-12-02
+2226.1,Custodian service - Safe Custody Fee,2026-11-30,ytd,413013449,2026-12-02
+2226.2,Custodian service - Transaction fee,2026-11-30,month,700000,2026-12-02
+2226.2,Custodian service - Transaction fee,2026-11-30,ytd,12400000,2026-12-02
+2226.3,"Custodian service -  Depository fee, Position and Margin management fee paid to VSDC",2026-11-30,month,636468,2026-12-02
+2226.3,"Custodian service -  Depository fee, Position and Margin management fee paid to VSDC",2026-11-30,ytd,13339149,2026-12-02
+2226.4,Supervisory fee,2026-11-30,month,32102881,2026-12-02
+2226.4,Supervisory fee,2026-11-30,ytd,474192672,2026-12-02
+2227,"Fund Administration Fee, and other fees paid to relevant Fund's service providers",2026-11-30,month,37277158,2026-12-02
+2227,"Fund Administration Fee, and other fees paid to relevant Fund's service providers",2026-11-30,ytd,492044508,2026-12-02
+2227.1,Fund Administration Fee,2026-11-30,month,24077158,2026-12-02
+2227.1,Fund Administration Fee,2026-11-30,ytd,355644508,2026-12-02
+2227.2,Transfer Agency Fee,2026-11-30,month,13200000,2026-12-02
+2227.2,Transfer Agency Fee,2026-11-30,ytd,136400000,2026-12-02
+2228,Audit fee,2026-11-30,month,14794042,2026-12-02
+2228,Audit fee,2026-11-30,ytd,159139694,2026-12-02
+2229,"Legal consultancy expenses, price feed fee, other valid expenses, remuneration paid to Fund's Board of Representatives",2026-11-30,month,7715977,2026-12-02
+2229,"Legal consultancy expenses, price feed fee, other valid expenses, remuneration paid to Fund's Board of Representatives",2026-11-30,ytd,60851824,2026-12-02
+2229.1,Remuneration of Fund's Board of Representatives,2026-11-30,month,6493151,2026-12-02
+2229.1,Remuneration of Fund's Board of Representatives,2026-11-30,ytd,71490411,2026-12-02
+2229.2,Price feed fee,2026-11-30,month,1222826,2026-12-02
+2229.2,Price feed fee,2026-11-30,ytd,-10638587,2026-12-02
+2229.3,Legal consultancy expenses,2026-11-30,month,0,2026-12-02
+2229.3,Legal consultancy expenses,2026-11-30,ytd,0,2026-12-02
+2230,"Fee for drafting, printing, distribution of prospectus, summarised prospectus, financial statements, transaction confirmations, account statements and other documents to investors; information disclosure fee; fee for organising annual general meeting, board of representatives meeting",2026-11-30,month,5650742,2026-12-02
+2230,"Fee for drafting, printing, distribution of prospectus, summarised prospectus, financial statements, transaction confirmations, account statements and other documents to investors; information disclosure fee; fee for organising annual general meeting, board of representatives meeting",2026-11-30,ytd,55733782,2026-12-02
+2230.1,Meeting expenses,2026-11-30,month,5650742,2026-12-02
+2230.1,Meeting expenses,2026-11-30,ytd,55733782,2026-12-02
+2230.2,Annual report expenses,2026-11-30,month,0,2026-12-02
+2230.2,Annual report expenses,2026-11-30,ytd,0,2026-12-02
+2230.3,"Fund's Board of Representatives meeting, travelling expenses",2026-11-30,month,0,2026-12-02
+2230.3,"Fund's Board of Representatives meeting, travelling expenses",2026-11-30,ytd,0,2026-12-02
+2230.4,Expenses of information disclosure of the Fund,2026-11-30,month,0,2026-12-02
+2230.4,Expenses of information disclosure of the Fund,2026-11-30,ytd,0,2026-12-02
+2230.5,"Designing, printing, posting... expenses",2026-11-30,month,0,2026-12-02
+2230.5,"Designing, printing, posting... expenses",2026-11-30,ytd,0,2026-12-02
+2231,Expenses related to execution of Fund’s asset transactions,2026-11-30,month,39966862,2026-12-02
+2231,Expenses related to execution of Fund’s asset transactions,2026-11-30,ytd,446928942,2026-12-02
+2231,Real Estate Management Service fee (not applicable),2026-11-30,month,0,2026-12-02
+2231,Real Estate Management Service fee (not applicable),2026-11-30,ytd,0,2026-12-02
+2231.1,Brokerage & transfer fee,2026-11-30,month,39786490,2026-12-02
+2231.1,Brokerage & transfer fee,2026-11-30,ytd,443300391,2026-12-02
+2231.2,Clearing settlement fee,2026-11-30,month,180372,2026-12-02
+2231.2,Clearing settlement fee,2026-11-30,ytd,3628551,2026-12-02
+2231.3,Other Expenses,2026-11-30,month,0,2026-12-02
+2231.3,Other Expenses,2026-11-30,ytd,0,2026-12-02
+2232,Other expenses,2026-11-30,month,1639825,2026-12-02
+2232,Other expenses,2026-11-30,ytd,40544300,2026-12-02
+2232,Real estate valuation service fees (not applicable),2026-11-30,month,0,2026-12-02
+2232,Real estate valuation service fees (not applicable),2026-11-30,ytd,0,2026-12-02
+2232.1,Set up Expenses,2026-11-30,month,0,2026-12-02
+2232.1,Set up Expenses,2026-11-30,ytd,0,2026-12-02
+2232.2,"Listing, registration fees",2026-11-30,month,0,2026-12-02
+2232.2,"Listing, registration fees",2026-11-30,ytd,0,2026-12-02
+2232.3,Annual management fee paid to SSC,2026-11-30,month,-1246575,2026-12-02
+2232.3,Annual management fee paid to SSC,2026-11-30,ytd,5000000,2026-12-02
+2232.4,Bank charges,2026-11-30,month,2886400,2026-12-02
+2232.4,Bank charges,2026-11-30,ytd,35544300,2026-12-02
+2232.5,Borrowing expense,2026-11-30,month,0,2026-12-02
+2232.5,Borrowing expense,2026-11-30,ytd,0,2026-12-02
+2232.6,Other Expenses,2026-11-30,month,0,2026-12-02
+2232.6,Other Expenses,2026-11-30,ytd,0,2026-12-02
+2232.7,Fee paid to VSDC for getting the list of investors,2026-11-30,month,0,2026-12-02
+2232.7,Fee paid to VSDC for getting the list of investors,2026-11-30,ytd,0,2026-12-02
+2233,Net Income from Investment Activities (= I - II),2026-11-30,month,6006624949,2026-12-02
+2233,Net Income from Investment Activities (= I - II),2026-11-30,ytd,77974104969,2026-12-02
+2234,Gain / (Loss) from Investment Activities,2026-11-30,month,810157547,2026-12-02
+2234,Gain / (Loss) from Investment Activities,2026-11-30,ytd,716920745,2026-12-02
+2235,Realised Gain / (Loss) from disposal of investment or real estate transfer,2026-11-30,month,925757858,2026-12-02
+2235,Realised Gain / (Loss) from disposal of investment or real estate transfer,2026-11-30,ytd,-932459218,2026-12-02
+2236,Unrealised Gain / (Loss) due to market price,2026-11-30,month,-115600311,2026-12-02
+2236,Unrealised Gain / (Loss) due to market price,2026-11-30,ytd,1649379963,2026-12-02
+2237,Change of Net Asset Value of the Fund due to investment activities during the period (= III + IV),2026-11-30,month,6816782496,2026-12-02
+2237,Change of Net Asset Value of the Fund due to investment activities during the period (= III + IV),2026-11-30,ytd,78691025714,2026-12-02
+2238,Net Asset Value at the beginning of period,2026-11-30,month,892930918108,2026-12-02
+2238,Net Asset Value at the beginning of period,2026-11-30,ytd,1779189849357,2026-12-02
+2239,"Change of Net Asset Value of the Fund during the period, of which",2026-11-30,month,-9247806966,2026-12-02
+2239,"Change of Net Asset Value of the Fund during the period, of which",2026-11-30,ytd,-895506738215,2026-12-02
+2239.1,Change of Net Asset Value due to investment activities during the period,2026-11-30,month,6816782496,2026-12-02
+2239.1,Change of Net Asset Value due to investment activities during the period,2026-11-30,ytd,78691025714,2026-12-02
+2239.2,Change of Net Asset Value due to  dividends payment to investors during the period,2026-11-30,month,0,2026-12-02
+2239.2,Change of Net Asset Value due to  dividends payment to investors during the period,2026-11-30,ytd,0,2026-12-02
+2239.3,Change of Net Asset Value due to subscription/redemption during the period,2026-11-30,month,-16064589462,2026-12-02
+2239.3,Change of Net Asset Value due to subscription/redemption during the period,2026-11-30,ytd,-974197763929,2026-12-02
+2239.3.1,Change of Net Asset Value due to subscription during the period,2026-11-30,month,26354640835,2026-12-02
+2239.3.1,Change of Net Asset Value due to subscription during the period,2026-11-30,ytd,628533086994,2026-12-02
+2239.3.2,Change of Net Asset Value due to redemption during the period,2026-11-30,month,-42419230297,2026-12-02
+2239.3.2,Change of Net Asset Value due to redemption during the period,2026-11-30,ytd,-1602730850923,2026-12-02
+2243,Net Asset Value at the end of period,2026-11-30,month,883683111142,2026-12-02
+2243,Net Asset Value at the end of period,2026-11-30,ytd,883683111142,2026-12-02
+2244,Average annual profit (only applicable to annual report),2026-11-30,month,0,2026-12-02
+2244,Average annual profit (only applicable to annual report),2026-11-30,ytd,0,2026-12-02
+2245,Average annual rate of return (only applicable to annual report),2026-11-30,month,0,2026-12-02
+2245,Average annual rate of return (only applicable to annual report),2026-11-30,ytd,0,2026-12-02
