@@ -6,7 +6,7 @@ import type { FundMeta } from '../types'
  * Tên quỹ không đủ để suy ra công ty quản lý một cách máy móc: có quỹ ghi rõ
  * ("...VinaCapital"), có quỹ chỉ ghi tên thương hiệu ("Bảo Thịnh"), có quỹ đổi
  * tên sau khi sáp nhập (SSIVLGF → VLGF, MBBMFF → BMFF, DFVNCAF → DCAF). Vì vậy
- * map tay theo mã quỹ — nguồn duy nhất, sai thì sửa đúng một chỗ.
+ * map tay theo mã quỹ, nguồn duy nhất, sai thì sửa đúng một chỗ.
  *
  * Mã không có trong map (vàng, crypto) trả về null: chúng không thuộc công ty
  * quản lý quỹ nào, gom vào nhóm riêng theo loại tài sản.
@@ -98,7 +98,7 @@ export function fundHouse(fundId: string): string | null {
   return FUND_HOUSE_BY_ID[key] ?? null
 }
 
-/** Nhãn nhóm khi không có công ty quản lý — gom theo loại tài sản. */
+/** Nhãn nhóm khi không có công ty quản lý, gom theo loại tài sản. */
 const ASSET_GROUP_LABEL: Partial<Record<FundMeta['type'], string>> = {
   gold: 'Vàng',
   crypto: 'Crypto',
@@ -113,7 +113,7 @@ export function fundGroupLabel(fund: FundMeta): string {
   return fundHouse(fund.id) ?? ASSET_GROUP_LABEL[fund.type] ?? 'Khác'
 }
 
-/** Số quỹ mỗi công ty quản lý đang có trong danh sách — dùng để xếp nhóm. */
+/** Số quỹ mỗi công ty quản lý đang có trong danh sách, dùng để xếp nhóm. */
 function groupSizes(funds: FundMeta[]): Map<string, number> {
   const sizes = new Map<string, number>()
   for (const f of funds) {

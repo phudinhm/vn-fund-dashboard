@@ -86,7 +86,7 @@ export const BTC_EVENTS: BtcEvent[] = [
   {
     date: '2022-11-08',
     label: { vi: 'Giữa kỳ 2022: Hạ về CH', en: '2022 midterms: House to the GOP' },
-    description: { vi: 'Bầu cử giữa kỳ Mỹ. Cộng hoà giành Hạ viện sát nút, Dân chủ giữ Thượng viện. "Làn sóng đỏ" mà nhiều người dự đoán đã không xảy ra. Lưu ý: mốc này cách vụ FTX sập đúng một ngày, hai vạch gần như trùng nhau trên biểu đồ, và phần giá rơi sau đó là do FTX chứ không phải do bầu cử.', en: 'US midterm elections. The Republicans narrowly took the House, the Democrats held the Senate; the widely predicted "red wave" never came. Note that this falls one day before the FTX collapse — the two markers almost touch on the chart, and the fall that follows is FTX, not the election.' },
+    description: { vi: 'Bầu cử giữa kỳ Mỹ. Cộng hoà giành Hạ viện sát nút, Dân chủ giữ Thượng viện. "Làn sóng đỏ" mà nhiều người dự đoán đã không xảy ra. Lưu ý: mốc này cách vụ FTX sập đúng một ngày, hai vạch gần như trùng nhau trên biểu đồ, và phần giá rơi sau đó là do FTX chứ không phải do bầu cử.', en: 'US midterm elections. The Republicans narrowly took the House, the Democrats held the Senate; the widely predicted "red wave" never came. Note that this falls one day before the FTX collapse, the two markers almost touch on the chart, and the fall that follows is FTX, not the election.' },
     color: POLITICAL_COLOR,
     labelRow: 2,
   },

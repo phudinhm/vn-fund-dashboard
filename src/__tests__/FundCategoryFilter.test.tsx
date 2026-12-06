@@ -6,7 +6,7 @@ import { useLanguage } from '../hooks/useLanguage'
 import type { FundMeta } from '../types'
 
 // Component đọc ngôn ngữ qua useT()/useLanguage() (store toàn cục, không
-// nhận prop), nên test khẳng định nhãn tiếng Việt phải tự ghim ngôn ngữ —
+// nhận prop), nên test khẳng định nhãn tiếng Việt phải tự ghim ngôn ngữ,
 // không được dựa vào ngôn ngữ mặc định hiện tại của app.
 beforeAll(() => {
   const { result } = renderHook(() => useLanguage())

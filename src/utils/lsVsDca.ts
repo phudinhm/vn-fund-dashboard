@@ -27,7 +27,7 @@ export interface LSvsDCAScenario {
 
 export interface LSvsDCASummary {
   totalScenarios: number
-  lsWinRate: number       // fraction 0–1
+  lsWinRate: number       // fraction 0-1
   meanLSGrowth: number    // e.g., 1.15 = +15%
   medianLSGrowth: number
   meanDCAGrowth: number
@@ -192,7 +192,7 @@ export function computeRollingScenarios(
 
   // Với mỗi startIdx, tìm index kết thúc kỳ DCA (horizon) và kết thúc kỳ nắm giữ
   // (holding) bằng lịch thực (calendar month), thay vì cộng số điểm cố định
-  // (giả định lưới tuần đều đặn — sai khi dữ liệu là daily). Dùng chung
+  // (giả định lưới tuần đều đặn, sai khi dữ liệu là daily). Dùng chung
   // monthsAheadIndex với calculations.ts/dca.ts (xem dateWindow.ts).
   const horizonEndIndices = monthsAheadIndex(dateTimes, horizonMonths)
   const holdingEndIndices = holdingPeriodMonths
@@ -206,7 +206,7 @@ export function computeRollingScenarios(
     const horizonEndIdx = horizonEndIndices[startIdx]!
     const endIdx = holdingEndIndices[startIdx]!
     // j tăng đơn điệu theo startIdx (two-pointer) nên một khi hết dữ liệu
-    // tương lai, mọi startIdx lớn hơn cũng sẽ hết — dừng hẳn vòng lặp.
+    // tương lai, mọi startIdx lớn hơn cũng sẽ hết, dừng hẳn vòng lặp.
     if (endIdx >= dates.length) break
     const startDate = dates[startIdx]!
     const endDate = dates[endIdx]!
@@ -332,7 +332,7 @@ export function getContribIndices(
   if (freq === 'weekly') {
     // Chọn điểm cách nhau ~7 ngày thực kể từ lần góp trước (two-pointer),
     // thay vì "mỗi điểm dữ liệu 1 lần" (đúng khi lưới là tuần đều đặn,
-    // sai khi lưới là daily — sẽ thành góp mỗi ngày thay vì mỗi tuần).
+    // sai khi lưới là daily, sẽ thành góp mỗi ngày thay vì mỗi tuần).
     const indices: number[] = [startIdx]
     let lastTime = new Date(dates[startIdx]!).getTime()
     for (let i = startIdx + 1; i < endIdx; i++) {
@@ -668,7 +668,7 @@ function median(sorted: number[]): number {
  * median(LS) và median(DCA) mỗi bên một phân bố, còn medianCostOfCapital là
  * trung vị của chênh lệch TỪNG KỊCH BẢN (DCA − LS). Nên median(DCA) − median(LS)
  * có thể khác dấu với median(DCA − LS), gây chuyện "LS về đích 160, DCA về đích
- * 160, mà chênh −7.4 triệu" — hai số đầu tự mâu thuẫn với số chênh bên cạnh.
+ * 160, mà chênh −7.4 triệu", hai số đầu tự mâu thuẫn với số chênh bên cạnh.
  *
  * Cách dựng: lấy medianLsGrowth làm gốc rồi cộng đúng medianCostOfCapital, ba
  * con số kể trong câu luôn khớp nhau bằng cách xây dựng.

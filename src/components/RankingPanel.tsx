@@ -330,7 +330,7 @@ function RankingPanelImpl({ funds, onCompare }: Props) {
                     <td className="rk-name">{name(row.id)}</td>
                     <td><span className={`rk-type rk-type--${row.type}`}>{typeLabel(row.type)}</span></td>
                     <td className={mixedSort === 'score' ? 'rk-sorted' : ''}>
-                      {row.score === null ? <span title={t('rank.score.few')}>—</span> : <strong>{dec(row.score, 0)}</strong>}
+                      {row.score === null ? <span title={t('rank.score.few')}>n/a</span> : <strong>{dec(row.score, 0)}</strong>}
                     </td>
                     {cols.map(p => {
                       const stat = row.stats[p]

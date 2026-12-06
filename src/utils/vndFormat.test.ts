@@ -110,7 +110,7 @@ describe('vndComparisonKey', () => {
 
   it('every anchor key exists in the dictionary, in both languages', () => {
     // Union VndComparisonKey phải là tập con của TranslationKey. tsc bắt được
-    // chuyện thiếu key, nhưng chỉ khi có chỗ gọi t() — test này canh trực tiếp.
+    // chuyện thiếu key, nhưng chỉ khi có chỗ gọi t(), test này canh trực tiếp.
     const amounts = [
       15_000_000, 20_000_000, 30_000_000, 45_000_000, 100_000_000, 250_000_000,
       400_000_000, 550_000_000, 1_000_000_000, 2_000_000_000, 5_000_000_000,

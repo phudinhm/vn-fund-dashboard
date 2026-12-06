@@ -6,7 +6,7 @@ import Papa from 'papaparse'
  *   public/data/<FUND>/tidied/tidy_portfolio.csv  (danh mục đầu tư)
  *   public/data/<FUND>/tidied/tidy_assets.csv     (tổng tài sản, NAV)
  *
- * Lõi thuần TS (papaparse là util không-React), không import React/Recharts —
+ * Lõi thuần TS (papaparse là util không-React), không import React/Recharts,
  * đúng ranh giới core purity. Quy tắc gom loại tài sản PHẢI khớp pipeline
  * scripts/fund_report/fund_reports_to_holdings.py, không được lệch:
  *   - Cổ phiếu = section chứa SHARES/EQUITY/FUND CERTIFICATES + ticker không rỗng
@@ -15,7 +15,7 @@ import Papa from 'papaparse'
  *   - BOND/CASH/OTHER = dòng TỔNG của section (ticker rỗng). Các dòng con (vd
  *     2259 "Cash, Cash Equivalent") có ticker là nhãn → bị loại bởi `!ticker`.
  *   - Section OTHER SECURITIES có dòng grand-total (weight > 0.5, bằng tổng
- *     stocks+bonds+other) phải LOẠI — nó không phải "tài sản khác".
+ *     stocks+bonds+other) phải LOẠI, nó không phải "tài sản khác".
  *
  * Dòng rác cuối file (kỳ không hợp lệ, header sót) bị lọc bằng regex ngày.
  */
@@ -28,9 +28,9 @@ const TICKER_RE = /^[A-Z0-9]{3}$/
  * Chuẩn hoá ticker cổ phiếu unlisted: báo cáo ghi tên công ty dài làm ticker
  * (vd 'Dien May Xanh Investment Joint Stock Co.'), gom về mã 3 ký tự để đồng
  * bộ với các kỳ/nguồn khác. PHẢI khớp TICKER_ALIAS trong
- * scripts/fund_report/fund_reports_to_holdings.py — không thêm mã ở một bên.
+ * scripts/fund_report/fund_reports_to_holdings.py, không thêm mã ở một bên.
  * Cố tình KHÔNG map TECHCOM/VPBANK Securities (VPS đã là mã công ty nhựa khác
- * trong industry_map; collision) — các kỳ đó giữ tên dài, giống tab Overlap.
+ * trong industry_map; collision), các kỳ đó giữ tên dài, giống tab Overlap.
  */
 const TICKER_ALIAS: Record<string, string> = {
   'Dien May Xanh Investment Joint Stock Co.': 'DMX',
@@ -73,9 +73,9 @@ export interface FundAssetsSnapshot {
   liabilities: number
   nav: number
   navPerUnit: number
-  /** Phải thu từ bán chứng khoán chưa về (2208) — rủi ro kẹt dòng tiền. */
+  /** Phải thu từ bán chứng khoán chưa về (2208), rủi ro kẹt dòng tiền. */
   settlementReceivables: number
-  /** Tiền gửi ngân hàng (2203) — phần lớn tiền mặt, tách khỏi tương đương tiền. */
+  /** Tiền gửi ngân hàng (2203), phần lớn tiền mặt, tách khỏi tương đương tiền. */
   cashAtBank: number
 }
 
@@ -103,13 +103,13 @@ export interface FundIncomeSummary {
   /**
    * Lợi nhuận THẬT của quỹ = thay đổi NAV do hoạt động đầu tư (2237)
    * = thu nhập ròng (2233) + lãi/lỗ thực hiện (2235) + lãi/lỗ chưa thực hiện (2236).
-   * Đây là con số khớp với diễn biến NAV/CCQ — KHÔNG phải income − expenses.
+   * Đây là con số khớp với diễn biến NAV/CCQ, KHÔNG phải income − expenses.
    */
   investmentProfit: number
   /**
    * Thay đổi NAV do nhà đầu tư MUA/BÁN chứng chỉ quỹ trong kỳ (2239.3).
    * Dương = tiền mới vào nhiều hơn rút. Cùng với investmentProfit:
-   * ΔNAV tổng = đầu tư + dòng tiền — phân biệt "hiệu quả" với "tiền mới".
+   * ΔNAV tổng = đầu tư + dòng tiền, phân biệt "hiệu quả" với "tiền mới".
    */
   navChangeByFlow: number
   /** Thay đổi NAV do PHÁT HÀNH chứng chỉ quỹ trong kỳ (2239.3.1, dương). */
@@ -129,7 +129,7 @@ export interface FundFlowSummary {
   netUnits: number
   /** Số chứng chỉ quỹ đang lưu hành cuối kỳ (2281). */
   outstandingUnits: number
-  /** Portfolio turnover rate (%) — tỷ lệ danh mục giao dịch trong kỳ (2270). */
+  /** Portfolio turnover rate (%), tỷ lệ danh mục giao dịch trong kỳ (2270). */
   turnoverRate: number
   /** Số nhà đầu tư cuối kỳ (22841). */
   investorCount: number
@@ -139,9 +139,9 @@ export interface FundFlowSummary {
   top10Ownership: number
   /** Tỷ lệ sở hữu của nhà đầu tư nước ngoài (2284, 0-1). */
   foreignOwnership: number
-  /** Phí quản lý / NAV bình quân (%) — suất hằng năm (2265). */
+  /** Phí quản lý / NAV bình quân (%), suất hằng năm (2265). */
   mgmtFeeRatio: number
-  /** Tổng chi phí / NAV bình quân (%) — suất hằng năm (2269). */
+  /** Tổng chi phí / NAV bình quân (%), suất hằng năm (2269). */
   expenseRatio: number
 }
 
@@ -248,7 +248,7 @@ export function parseTidyPortfolio(csvText: string): Map<string, FundPeriodSumma
     } else if (section === 'OTHER ASSETS' && !ticker) {
       p.allocation.otherValue += value
     } else if (section === 'OTHER SECURITIES' && !ticker) {
-      // Loại grand-total (tổng toàn bộ chứng khoán) — không phải tài sản khác.
+      // Loại grand-total (tổng toàn bộ chứng khoán), không phải tài sản khác.
       if (!(weight > 0.5)) {
         p.allocation.otherValue += value
       }
@@ -336,7 +336,7 @@ export function parseTidyIncome(csvText: string): Map<string, FundIncomeSummary>
     if (Number.isNaN(value)) continue
 
     // Bỏ dòng placeholder "(not applicable)" (vd "Real Estate Management Service
-    // fee (not applicable)") — chúng là ô trống của quỹ không áp dụng, KHÔNG phải
+    // fee (not applicable)"), chúng là ô trống của quỹ không áp dụng, KHÔNG phải
     // chi phí thật. Nếu không lọc, dòng 0 này đè lên dòng 2231 thật (last-wins).
     const lineItem = String(raw.line_item ?? '').toLowerCase()
     if (lineItem.includes('(not applicable)')) continue

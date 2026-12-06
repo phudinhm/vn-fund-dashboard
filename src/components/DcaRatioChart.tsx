@@ -34,7 +34,7 @@ interface Props {
 }
 
 // Màu theo VÙNG chứ không theo danh mục: trên mốc 1× = xanh lá (A đang thắng),
-// dưới mốc 1× = đỏ (B đang thắng) — nhìn vào là biết ngay ai dẫn trước.
+// dưới mốc 1× = đỏ (B đang thắng), nhìn vào là biết ngay ai dẫn trước.
 const UP_COLOR = '#059669'
 const DOWN_COLOR = '#dc2626'
 
@@ -46,7 +46,7 @@ function DcaRatioChartImpl({ portfolios }: Props) {
   const [idB, setIdB] = useState<string>('')
 
   // Khi kết quả DCA đổi (chạy lại với danh mục khác), reset lựa chọn nếu
-  // id cũ không còn tồn tại — cùng pattern với PortfolioValueChart.
+  // id cũ không còn tồn tại, cùng pattern với PortfolioValueChart.
   const idsKey = portfolios.map(p => p.id).join(',')
   const prevKeyRef = useRef(idsKey)
   if (prevKeyRef.current !== idsKey) {
@@ -76,7 +76,7 @@ function DcaRatioChartImpl({ portfolios }: Props) {
 
   const lastRatio = ratioData[ratioData.length - 1]!.ratio
 
-  // Vị trí mốc 1× trong bounding box của đường (0 = đỉnh, 1 = đáy) — dùng làm
+  // Vị trí mốc 1× trong bounding box của đường (0 = đỉnh, 1 = đáy), dùng làm
   // điểm chuyển màu gradient: trên 1× xanh lá (A thắng), dưới 1× đỏ (B thắng).
   // Gradient mặc định tính theo bbox của chính đường line, tức đúng khoảng
   // [minRatio, maxRatio], không phụ thuộc domain trục Y.
@@ -311,7 +311,7 @@ function formatDuration(ms: number, lang: Language): string {
 
 function decimal(v: number, digits: number, lang: Language): string {
   const text = v.toFixed(digits)
-  return lang === 'vi' ? text.replace('.', ',') : text
+  return lang === 'en' ? text : text.replace('.', ',')
 }
 
 function formatRatio(v: number, lang: Language): string {

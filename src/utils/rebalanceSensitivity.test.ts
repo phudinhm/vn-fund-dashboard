@@ -6,7 +6,7 @@ import type { DCASlot } from './dca'
 describe('computeMetrics', () => {
   it('derives periodsPerYear from count/years instead of hard-coding 252 (BTC/gold portfolios trade ~365 days/year, not 252)', () => {
     // 3 kỳ, lợi nhuận +5%, -3%, +2%. Giả định 3 kỳ này trải trên 3/365 năm
-    // (tức mật độ dữ liệu THỰC TẾ là 365 phiên/năm, kiểu BTC — không phải
+    // (tức mật độ dữ liệu THỰC TẾ là 365 phiên/năm, kiểu BTC, không phải
     // 252 phiên/năm kiểu quỹ mở VN).
     const totals = new Float64Array([1, 1.05, 1.05 * 0.97, 1.05 * 0.97 * 1.02])
     const years = 3 / 365
@@ -23,7 +23,7 @@ describe('computeMetrics', () => {
     expect(result.stdev).toBeCloseTo(expectedStdev, 8)
     expect(result.sharpe).toBeCloseTo(expectedSharpe, 8)
 
-    // Phải KHÁC hẳn con số nếu vẫn hard-code sqrt(252) như code cũ — nếu bug
+    // Phải KHÁC hẳn con số nếu vẫn hard-code sqrt(252) như code cũ, nếu bug
     // quay lại, stdev sẽ khớp với oldStdev (dùng periodsPerYear=252) thay vì
     // expectedStdev (periodsPerYear=365), và test này sẽ fail vì assertion
     // trên KHÔNG match giá trị cũ.

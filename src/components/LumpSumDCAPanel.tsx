@@ -41,7 +41,7 @@ import {
   PortfolioCard,
   portfolioSelectStyles,
 } from './PortfolioCard'
-import { useT, useTRich, type TranslationKey } from '../i18n'
+import { useT, useTRich, type TranslationKey, numberLocale } from '../i18n'
 import { useLanguage } from '../hooks/useLanguage'
 import { fundDisplayName } from '../utils/fundName'
 import { FundFilterBar } from './FundFilterBar'
@@ -520,7 +520,7 @@ function LumpSumDCAPanelImpl({ funds, shareUrl, active }: Props) {
       return t('lsdca.billionDong', { v: (n / 1_000_000_000).toFixed(n % 1_000_000_000 === 0 ? 0 : 1) })
     }
     if (n >= 1_000_000) return t('lsdca.millionDong', { v: Math.round(n / 1_000_000) })
-    return t('lsdca.dong', { v: n.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US') })
+    return t('lsdca.dong', { v: n.toLocaleString(numberLocale(language)) })
   }
 
   function fmtGrowthOrCagr(growthRatio: number): string {
@@ -556,7 +556,7 @@ function LumpSumDCAPanelImpl({ funds, shareUrl, active }: Props) {
                           key={ci}
                           className="lsdca-hm-cell lsdca-hm-cell--na"
                           title={t('lsdca.noHistory')}
-                        >—</div>
+                        >n/a</div>
                       )
                     }
                     const tier = cell.winRate >= 0.70 ? 'strong'
@@ -1028,6 +1028,6 @@ function LumpSumDCAPanelImpl({ funds, shareUrl, active }: Props) {
 // Memo hoá: App.tsx luôn mount cả 5 tab (ẩn bằng display:none), nên mỗi lần
 // chuyển tab hoặc đổi state ở tab khác đều khiến App re-render. Không memo,
 // component này (và toàn bộ chart bên trong) sẽ re-render/reconcile lại mỗi
-// lần đó dù props không đổi — với dữ liệu daily (nhiều điểm hơn tuần 5-7 lần)
+// lần đó dù props không đổi, với dữ liệu daily (nhiều điểm hơn tuần 5-7 lần)
 // chi phí này đủ lớn để gây "đơ" khi chuyển tab.
 export const LumpSumDCAPanel = memo(LumpSumDCAPanelImpl)

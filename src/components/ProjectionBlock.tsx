@@ -49,7 +49,7 @@ function ProjectionBlockImpl({ portfolios }: Props) {
 
   // Mặc định = số tiền đầu tư định kỳ thật (ở phần "Thông số" trên đầu tab).
   // Override ở đây chỉ đổi giả định cho TƯƠNG LAI, không đụng tới lịch sử/giá
-  // trị hiện tại của danh mục — trả lời "nếu tôi tăng tiền đầu tư từ nay".
+  // trị hiện tại của danh mục, trả lời "nếu tôi tăng tiền đầu tư từ nay".
   const defaultContribution = valid[0]?.monthlyContribution ?? 0
   const effectiveContribution = contribOverride ?? defaultContribution
 

@@ -46,7 +46,7 @@ export function useUrlState() {
   // Chỉ tạo lại mảng funds khi GIÁ TRỊ param thực sự đổi, không phải mỗi khi
   // searchParams đổi reference vì lý do khác (vd chuyển tab). Nhờ vậy các
   // component nhận `funds` làm prop (được bọc React.memo) mới thực sự bỏ
-  // qua re-render khi tab khác thay đổi — nếu tạo mảng mới mỗi lần, memo sẽ
+  // qua re-render khi tab khác thay đổi, nếu tạo mảng mới mỗi lần, memo sẽ
   // luôn thấy props "khác" (so sánh theo reference) dù nội dung y hệt.
   const funds = useMemo(() => {
     let result: string[]

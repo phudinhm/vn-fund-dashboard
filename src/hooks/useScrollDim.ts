@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-/** Cuộn qua ngần này (px) mới bắt đầu làm mờ — sát đỉnh trang thì luôn rõ. */
+/** Cuộn qua ngần này (px) mới bắt đầu làm mờ, sát đỉnh trang thì luôn rõ. */
 const ENGAGE_AT = 96
 
 /**

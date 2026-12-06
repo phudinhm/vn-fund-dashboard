@@ -1,5 +1,5 @@
 /**
- * Tests for applyDividendAdjustment — Yahoo-style tax-adjusted factor.
+ * Tests for applyDividendAdjustment, Yahoo-style tax-adjusted factor.
  */
 import { describe, it, expect } from 'vitest'
 import {
@@ -76,7 +76,7 @@ describe('applyDividendAdjustment', () => {
     ]
     const out = applyDividendAdjustment(prices, events)
     // After event 1: prices [0..2] scaled by f1 = (29000 - 1235)/29000
-    // Then event 2: closePreEx = 31000 (unchanged since it's AFTER event 1 ex-date? No —
+    // Then event 2: closePreEx = 31000 (unchanged since it's AFTER event 1 ex-date? No,
     // event 1's loop iterates idx 0..1 (prices < '2024-06-10'), so prices[3]=2025-05-19 is
     // NOT scaled by event 1. closePreEx for event 2 = 31000.
     // f2 = (31000 - 1330)/31000

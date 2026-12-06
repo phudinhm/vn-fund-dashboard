@@ -47,7 +47,7 @@ function isBeforeEarliest(date: string): boolean {
  * Parse a CSV string with columns: date,price
  * Returns sorted ascending by date. Skips invalid rows.
  *
- * Cũng tự nhận diện CSV 2-giá (date,buy,sell — vd vàng miếng SJC): dùng cột
+ * Cũng tự nhận diện CSV 2-giá (date,buy,sell, vd vàng miếng SJC): dùng cột
  * "buy" (giá mua vào) làm chuỗi giá hiển thị và định giá. So Sánh thay điểm
  * đầu bằng giá "sell" khi tính lợi nhuận của một khoảng bắt đầu bằng giao dịch
  * mua; DCA cũng dùng chuỗi "sell" riêng để tính đúng chi phí mua vào.
@@ -119,7 +119,7 @@ export function parseFundMetadata(jsonText: string): FundMeta[] {
  * "buy" = giá tiệm vàng mua vào (nhà đầu tư nhận được nếu bán ra).
  * "sell" = giá tiệm vàng bán ra (nhà đầu tư phải trả nếu mua vào).
  *
- * Trả về 2 chuỗi PricePoint[] riêng — DCA mua ở giá sell, còn So Sánh dùng giá
+ * Trả về 2 chuỗi PricePoint[] riêng, DCA mua ở giá sell, còn So Sánh dùng giá
  * sell tại điểm bắt đầu rồi định giá các điểm sau ở giá buy. Xem
  * simulateDCA's `purchasePrices` option trong utils/dca.ts.
  */

@@ -114,7 +114,7 @@ export const ZERO_VOLATILITY_EPSILON = 1e-9
  *
  * Matches R: sqrt(252) * sd(daily_returns), adapted cho weekly: sqrt(52) * sd(...).
  * Số kỳ/năm được SUY RA từ khoảng thời gian thực tế của chuỗi (n điểm trải
- * trên bao nhiêu năm), thay vì cố định 52 — nên đúng bất kể input là daily
+ * trên bao nhiêu năm), thay vì cố định 52, nên đúng bất kể input là daily
  * hay weekly.
  */
 export function annualizedStdev(returns: ReturnPoint[]): number {
@@ -226,7 +226,7 @@ export function maxDrawdown(returns: ReturnPoint[]): number {
 /**
  * Tệ nhất trong bất kỳ cửa sổ `windowDays` NGÀY LỊCH liên tiếp nào (rolling
  * calendar-day cumulative return, lấy giá trị nhỏ nhất). Two-pointer trên
- * mốc thời gian thực tế nên đúng bất kể chuỗi `returns` là daily hay weekly —
+ * mốc thời gian thực tế nên đúng bất kể chuỗi `returns` là daily hay weekly,
  * khác cách tính cũ (giả định "1 phần tử = 1 tuần"), vốn sai kể từ khi pipeline
  * chuyển sang dùng dữ liệu daily (mỗi phần tử chỉ còn là 1 ngày).
  */
@@ -246,7 +246,7 @@ function worstRollingCalendarReturn(returns: ReturnPoint[], windowDays: number):
   for (let i = 0; i < n; i++) {
     // returns[k] chỉ lưu NGÀY KẾT THÚC của kỳ đó (dates[k]); điểm bắt đầu thực
     // sự là dates[k-1] (ẩn, không có trong mảng). Vì vậy so `dates[i] - dates[j]`
-    // (không phải dates[j-1]) với windowMs sẽ "quên tính" độ dài của chính kỳ j —
+    // (không phải dates[j-1]) với windowMs sẽ "quên tính" độ dài của chính kỳ j,
     // nếu dùng so sánh không nghiêm ngặt (`>`), 2 kỳ cách nhau ĐÚNG bằng windowDays
     // (vd dữ liệu weekly thật, cách nhau đúng 7 ngày) sẽ bị gộp nhầm thành 1 cửa
     // sổ 14 ngày thay vì tách thành 2 cửa sổ 7 ngày riêng biệt. Dùng `>=` để loại
@@ -448,7 +448,7 @@ export function yearlyReturns(returns: ReturnPoint[]): YearlyReturn[] {
     }
 
     // Dữ liệu resample theo tuần lẫn daily đều hiếm khi có điểm đúng ngày
-    // 01/01 hoặc 31/12 — chỉ tính "năm chưa trọn" khi lệch nhiều (>20 ngày),
+    // 01/01 hoặc 31/12, chỉ tính "năm chưa trọn" khi lệch nhiều (>20 ngày),
     // và chỉ xét năm ĐẦU/CUỐI (không phụ thuộc mật độ dữ liệu).
     const firstDate = group[0]!.date
     const lastDate = group[group.length - 1]!.date
@@ -638,9 +638,9 @@ export function rollingWinRate(
 /**
  * Precompute rollingCumulativeReturns cho 1 series thành Map<date, value>, để
  * tái sử dụng qua nhiều lần so sánh (winRateAgainstRolledB) mà không phải
- * tính lại từ đầu mỗi lần — hữu ích khi cùng 1 baseline (vd danh mục không
+ * tính lại từ đầu mỗi lần, hữu ích khi cùng 1 baseline (vd danh mục không
  * BTC) được so với NHIỀU danh mục khác ở CÙNG 1 kỳ hạn (xem WinRateBlock:
- * so 3 tỷ trọng BTC với cùng 1 baseline × 4 kỳ hạn — baseline chỉ cần tính
+ * so 3 tỷ trọng BTC với cùng 1 baseline × 4 kỳ hạn, baseline chỉ cần tính
  * 4 lần thay vì 12 lần).
  */
 export function rollingCumulativeReturnsMap(
@@ -714,7 +714,7 @@ export function rollingAnnualizedStdev(
     const sumSq = prefixSumSq[i + 1]! - prefixSumSq[j + 1]!
     const variance = Math.max(0, (sumSq - (sum * sum) / w) / (w - 1))
     // Annualize tự thích ứng theo mật độ dữ liệu thực tế trong cửa sổ,
-    // thay vì cố định sqrt(52) — đúng bất kể input daily hay weekly.
+    // thay vì cố định sqrt(52), đúng bất kể input daily hay weekly.
     const periodsPerYear = w / (periodMonths / 12)
     result.push({
       date: returns[i]!.date,
@@ -846,9 +846,9 @@ export const ROLLING_DISTRIBUTION_LABEL_KEYS = [
  *
  * Khoảng là nửa mở [a, b), riêng khoảng cuối nhận cả cận trên:
  *   Âm:     x < 0
- *   0–5%:   0 ≤ x < 0.05
- *   5–10%:  0.05 ≤ x < 0.10
- *   10–20%: 0.10 ≤ x < 0.20
+ *   0-5%:   0 ≤ x < 0.05
+ *   5-10%:  0.05 ≤ x < 0.10
+ *   10-20%: 0.10 ≤ x < 0.20
  *   >20%:   x ≥ 0.20
  *
  * Trả về mảng 5 số thập phân (0.15 = 15%), cùng thứ tự ROLLING_DISTRIBUTION_LABEL_KEYS.

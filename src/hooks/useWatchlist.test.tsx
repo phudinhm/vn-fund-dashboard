@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
 import { useWatchlist } from './useWatchlist'
 
-/** Đưa store về rỗng trước mỗi test — store nằm ngoài React (module-level)
+/** Đưa store về rỗng trước mỗi test, store nằm ngoài React (module-level)
  *  nên phải tự dọn qua chính API của hook, `localStorage.clear()` không đủ
  *  vì biến `ids` trong module đã cache giá trị cũ trong bộ nhớ. */
 function resetWatchlist() {

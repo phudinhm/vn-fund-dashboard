@@ -7,7 +7,7 @@
  *   - annualizedStdevFromCumulative: biến động (độ lệch chuẩn quy năm) từ chuỗi TWRR.
  *
  * Input là chuỗi drawdown TWRR (0 tại đỉnh, âm khi dưới đỉnh) do simulateDCA
- * trả về — đã loại noise cashflow nên phản ánh đúng "bão thị trường".
+ * trả về, đã loại noise cashflow nên phản ánh đúng "bão thị trường".
  */
 import type { ReturnPoint } from '../types'
 import { daysBetween } from './dateMath'

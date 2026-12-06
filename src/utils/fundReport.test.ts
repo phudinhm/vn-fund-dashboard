@@ -8,7 +8,7 @@ import {
   resolveReportPeriod,
 } from './fundReport'
 
-// Dữ liệu thật từ public/data/DCDS/tidied/tidy_portfolio.csv — toàn bộ kỳ
+// Dữ liệu thật từ public/data/DCDS/tidied/tidy_portfolio.csv, toàn bộ kỳ
 // 2026-07-31 (nguồn báo cáo Thông tư 98/2020 của DCDS). Golden test: nếu số
 // này lệch là pipeline báo cáo hoặc parser hỏng, không được sửa thầm.
 const PORTFOLIO_2026_07 = `period_end,section,code,ticker,quantity,market_price,value,weight,asOf
@@ -151,7 +151,7 @@ describe('parseTidyPortfolio', () => {
   })
 
   it('chuẩn hoá ticker cổ phiếu unlisted (tên dài → mã 3 ký tự)', () => {
-    // Báo cáo 06/2026 xếp DMX vào mục UNLISTED với tên công ty dài — parser
+    // Báo cáo 06/2026 xếp DMX vào mục UNLISTED với tên công ty dài, parser
     // phải trả về DMX (khớp TICKER_ALIAS pipeline), không phải tên dài.
     const unlisted = `period_end,section,code,ticker,quantity,market_price,value,weight,asOf
 2026-06-30,"SHARES UNLISTED, UNREGISTERED FOR TRADING, UNLISTED FUND CERTIFICATES",2248.1,Dien May Xanh Investment Joint Stock Co.,1090000,80000,87200000000,0.013620621452305,2026-07-02
@@ -161,7 +161,7 @@ describe('parseTidyPortfolio', () => {
     const p = parseTidyPortfolio(unlisted).get('2026-06-30')!
     const dmx = p.stocks.find(s => s.ticker === 'DMX')
     expect(dmx?.value).toBe(87200000000)
-    // TECHCOM không có alias — giữ tên dài (đồng bộ pipeline, VPS bị collision).
+    // TECHCOM không có alias, giữ tên dài (đồng bộ pipeline, VPS bị collision).
     expect(p.stocks.find(s => s.ticker === 'TECHCOM SECURITIES JOINT STOCK COMPANY')).toBeTruthy()
   })
 })
@@ -243,8 +243,8 @@ describe('parseTidyIncome', () => {
     expect(s.unrealizedGain).toBe(-201600000000)
   })
 
-  it('bỏ dòng placeholder "(not applicable)" — không để 0 đè phí giao dịch 2231', () => {
-    // Era 2025+: code 2231 xuất hiện 2 lần — dòng thật rồi dòng "not applicable"=0.
+  it('bỏ dòng placeholder "(not applicable)", không để 0 đè phí giao dịch 2231', () => {
+    // Era 2025+: code 2231 xuất hiện 2 lần, dòng thật rồi dòng "not applicable"=0.
     // Nếu không lọc, last-wins sẽ reset brokerageFee về 0.
     const dup = `code,line_item,period_end,measure,value,asOf
 2231,Expenses related to execution of Fund's asset transactions,2026-07-31,month,6057930816,2026-08-03

@@ -98,7 +98,7 @@ function formatAxisTick(period: string): string {
 }
 
 function formatPercent(value: number | null): string {
-  if (value === null) return '—'
+  if (value === null) return 'n/a'
   return `${(value * 100).toFixed(2)}%`
 }
 
@@ -194,7 +194,7 @@ export function FundHoldingsAnalysis({ fund, source }: Props) {
     [holdings],
   )
 
-  // Mức độ tập trung top-5 qua các kỳ — chỉ có nghĩa khi quỹ có nhiều kỳ.
+  // Mức độ tập trung top-5 qua các kỳ, chỉ có nghĩa khi quỹ có nhiều kỳ.
   const concentration = useMemo(() => {
     if (!csvText || periods.length < 2) return []
     return [...periods].sort().map(p => {
@@ -270,7 +270,7 @@ export function FundHoldingsAnalysis({ fund, source }: Props) {
                 <YAxis tick={{ fontSize: 11 }} width={76} domain={['auto', 'auto']} tickFormatter={(v: number) => Math.round(v).toLocaleString(numberLocale(language))} />
                 <RechartsTooltip
                   formatter={(value: number | string) => [
-                    `${Number(value).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')} đ`,
+                    `${Number(value).toLocaleString(numberLocale(language))} đ`,
                     t('fa.navLabel'),
                   ]}
                   labelFormatter={(p: string) => p}
@@ -474,7 +474,7 @@ export function FundHoldingsAnalysis({ fund, source }: Props) {
                           {h.industry && <span className="fund-analysis-industry">{sectorName(h.industry)}</span>}
                         </td>
                         <td>{t(ASSET_LABEL_KEYS[h.type])}</td>
-                        <td>{h.assetValue > 0 ? formatVND(h.assetValue) : '—'}</td>
+                        <td>{h.assetValue > 0 ? formatVND(h.assetValue) : 'n/a'}</td>
                         <td>{h.weightPct.toFixed(2)}%</td>
                       </tr>
                     ))}

@@ -25,14 +25,14 @@ import { FundFilterBar } from './FundFilterBar'
 import { useFilteredFunds } from '../hooks/useFundFilter'
 
 /**
- * Tab "Phân Tích Quỹ" — đọc báo cáo tài chính tháng chính thức (Thông tư
+ * Tab "Phân Tích Quỹ", đọc báo cáo tài chính tháng chính thức (Thông tư
  * 98/2020/TT-BTC) của quỹ, hiện tại chỉ DCDS có dữ liệu tidy (92 kỳ).
  *
  * Bố cục:
- *   1. Tổng tài sản — pie phân bổ 4 loại tài sản + chi tiết bên phải.
- *   2. Tổng tài sản qua các tháng — cột, luôn hiện toàn bộ lịch sử.
- *   3. Tiền mặt qua các tháng — cột, luôn hiện toàn bộ lịch sử.
- *   4. Danh mục quỹ — bảng cổ phiếu.
+ *   1. Tổng tài sản, pie phân bổ 4 loại tài sản + chi tiết bên phải.
+ *   2. Tổng tài sản qua các tháng, cột, luôn hiện toàn bộ lịch sử.
+ *   3. Tiền mặt qua các tháng, cột, luôn hiện toàn bộ lịch sử.
+ *   4. Danh mục quỹ, bảng cổ phiếu.
  * Input "Kỳ báo cáo" đặt RIÊNG trong block 1 và block 4 (độc lập nhau,
  * mặc định "Mới nhất"). Hai biểu đồ cột là xu hướng nên không có input.
  */
@@ -158,7 +158,7 @@ function formatAxisTick(periodEnd: string): string {
 }
 
 /**
- * Định dạng tiền kiểu digiinvest: "5.971,7 tỷ" — nhóm nghìn bằng dấu chấm,
+ * Định dạng tiền kiểu digiinvest: "5.971,7 tỷ", nhóm nghìn bằng dấu chấm,
  * dấu phẩy thập phân, 1 số lẻ từ 10 tỷ trở lên, 2 số lẻ dưới 10 tỷ.
  */
 function formatVNDLocale(value: number, lang: Language): string {
@@ -166,9 +166,9 @@ function formatVNDLocale(value: number, lang: Language): string {
   const ty = Math.abs(value) / 1_000_000_000
   const decimals = ty >= 10 ? 1 : 2
   const [int = '0', frac = '0'] = ty.toFixed(decimals).split('.')
-  const vi = lang === 'vi'
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, vi ? '.' : ',')
-  return `${sign}${grouped}${vi ? ',' : '.'}${frac} ${vi ? 'tỷ' : 'bn'}`
+  const comma = lang !== 'en'
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, comma ? '.' : ',')
+  return `${sign}${grouped}${comma ? ',' : '.'}${frac} ${lang === 'vi' ? 'tỷ' : lang === 'de' ? 'Mrd.' : 'bn'}`
 }
 
 /** Chữ ký delta có dấu, vd "+16,3%" / "-17,2%". value = phân số (0.163). */
@@ -235,7 +235,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
 
   const isReportFund = REPORT_FUNDS.includes(fundId)
 
-  // Quỹ nào có holdings — nguồn dữ liệu cho các quỹ chưa có báo cáo tài chính.
+  // Quỹ nào có holdings, nguồn dữ liệu cho các quỹ chưa có báo cáo tài chính.
   useEffect(() => {
     let cancelled = false
     fetch('/data/holdings_index.json')
@@ -352,7 +352,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
   // ── Block 1: Tổng tài sản (donut + cards phân bổ) ──
   const piePeriodSummary = pieResolved ? portfolio?.get(pieResolved) : null
   const pieIndex = pieResolved ? periods.indexOf(pieResolved) : -1
-  // Kỳ trước (chronological) để so delta "so với kỳ trước" — kỳ cũ nhất không có.
+  // Kỳ trước (chronological) để so delta "so với kỳ trước", kỳ cũ nhất không có.
   const prevPeriod = pieIndex >= 0 && pieIndex < periods.length - 1 ? periods[pieIndex + 1] : null
   const prevSummary = prevPeriod ? portfolio?.get(prevPeriod) : null
 
@@ -403,7 +403,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     const prevVal = prevSummary?.allocation[field]
     if (prevVal == null || !prevPeriod) return null
     const delta = value - prevVal
-    // Kỳ trước = 0 (vd trái phiếu mới xuất hiện) thì không có % — chỉ ghi số tuyệt đối.
+    // Kỳ trước = 0 (vd trái phiếu mới xuất hiện) thì không có %, chỉ ghi số tuyệt đối.
     const pctLabel = prevVal > 0 ? ` (${signedPct(delta / prevVal)})` : ''
     return {
       label: `${formatVNDLocale(Math.abs(delta), language)}${pctLabel}`,
@@ -427,7 +427,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [assets, chartPeriods],
   )
 
-  // ── Chart A: NAV/CCQ (giá quỹ) theo tháng — từ tidy_assets 2219 ──
+  // ── Chart A: NAV/CCQ (giá quỹ) theo tháng, từ tidy_assets 2219 ──
   const navCcqSeries = useMemo(
     () => chartPeriods.map(p => ({
       period: p,
@@ -462,7 +462,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [portfolio, chartPeriods],
   )
 
-  // ── Chart C: Lợi nhuận quỹ THẬT theo tháng — 2237 (đổi NAV do đầu tư) ──
+  // ── Chart C: Lợi nhuận quỹ THẬT theo tháng, 2237 (đổi NAV do đầu tư) ──
   const profitSeries = useMemo(
     () => chartPeriods.map(p => ({
       period: p,
@@ -471,7 +471,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [income, chartPeriods],
   )
 
-  // ── Chart C2: Phân rã lãi/lỗ đầu tư — thực hiện (2235) + chưa thực hiện (2236) ──
+  // ── Chart C2: Phân rã lãi/lỗ đầu tư, thực hiện (2235) + chưa thực hiện (2236) ──
   const gainSeries = useMemo(
     () => chartPeriods.map(p => {
       const s = income?.get(p)
@@ -484,7 +484,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [income, chartPeriods],
   )
 
-  // ── Chart D: Thu nhập theo tháng — cổ tức (2221.1) + lãi tiền gửi (2222) ──
+  // ── Chart D: Thu nhập theo tháng, cổ tức (2221.1) + lãi tiền gửi (2222) ──
   const incomeSrcSeries = useMemo(
     () => chartPeriods.map(p => {
       const s = income?.get(p)
@@ -497,7 +497,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [income, chartPeriods],
   )
 
-  // ── Chart D2: Chi phí theo tháng — phí quản lý (2225) + phí giao dịch (2231) ──
+  // ── Chart D2: Chi phí theo tháng, phí quản lý (2225) + phí giao dịch (2231) ──
   const costSeries = useMemo(
     () => chartPeriods.map(p => {
       const s = income?.get(p)
@@ -510,7 +510,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [income, chartPeriods],
   )
 
-  // ── Chart E: dòng tiền ròng (2239.3) — thay đổi NAV do phát hành/mua lại ──
+  // ── Chart E: dòng tiền ròng (2239.3), thay đổi NAV do phát hành/mua lại ──
   // Dùng con số chính xác từ báo cáo thay vì (số CCQ 2277−22781) × NAV/CCQ cuối kỳ
   // vốn là ước tính (lệch ~2% vì mua/bán diễn ra ở NAV khác nhau trong tháng).
   const flowSeries = useMemo(
@@ -544,7 +544,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [flow, chartPeriods],
   )
 
-  // ── Chart mới: thay đổi tổng NAV — đầu tư (2237) vs dòng tiền (2239.3) ──
+  // ── Chart mới: thay đổi tổng NAV, đầu tư (2237) vs dòng tiền (2239.3) ──
   const navChangeSeries = useMemo(
     () => chartPeriods.map(p => {
       const s = income?.get(p)
@@ -557,7 +557,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [income, chartPeriods],
   )
 
-  // ── Chart mới: lợi nhuận theo tháng (% NAV/CCQ) — hiệu quả thật trên 1 đơn vị ──
+  // ── Chart mới: lợi nhuận theo tháng (% NAV/CCQ), hiệu quả thật trên 1 đơn vị ──
   const navCcqReturnSeries = useMemo(() => {
     const out: { period: string; value: number }[] = []
     for (let i = 0; i < chartPeriods.length; i++) {
@@ -603,7 +603,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [flow, chartPeriods],
   )
 
-  // ── Chart mới: chi phí/NAV (%) — phí quản lý (2265) + tổng chi phí (2269) ──
+  // ── Chart mới: chi phí/NAV (%), phí quản lý (2265) + tổng chi phí (2269) ──
   const feeRatioSeries = useMemo(
     () => chartPeriods.map(p => {
       const s = flow?.get(p)
@@ -616,7 +616,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
     [flow, chartPeriods],
   )
 
-  // ── Chuỗi NAV/CCQ theo tháng (PricePoint) — đầu vào cho các công thức có sẵn ──
+  // ── Chuỗi NAV/CCQ theo tháng (PricePoint), đầu vào cho các công thức có sẵn ──
   const navCcqPoints: PricePoint[] = useMemo(
     () => chartPeriods
       .map(p => ({ date: p, price: assets?.get(p)?.navPerUnit ?? 0 }))
@@ -866,7 +866,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
                     <p className="fund-analysis-nav">
                       NAV: <strong>{formatVND(pieAssets.nav)}</strong>
                       {pieAssets.navPerUnit > 0 && <> · {tr('fa.navPerUnit', {
-                        v: Math.round(pieAssets.navPerUnit).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US'),
+                        v: Math.round(pieAssets.navPerUnit).toLocaleString(numberLocale(language)),
                       })}</>}
                       {' '}{t('fa.periodSuffix', { period: formatPeriodLabel(pieResolved!) })}
                     </p>
@@ -993,7 +993,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
                               <span className="fund-analysis-industry">{sectorName(industryMap[s.ticker]!)}</span>
                             )}
                           </td>
-                          <td>{s.quantity > 0 ? s.quantity.toLocaleString(numberLocale(language)) : '—'}</td>
+                          <td>{s.quantity > 0 ? s.quantity.toLocaleString(numberLocale(language)) : 'n/a'}</td>
                           <td>{formatVND(s.value)}</td>
                           <td>{s.weightPct.toFixed(2)}%</td>
                         </tr>
@@ -1031,7 +1031,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
                     <YAxis tick={{ fontSize: 11 }} width={76} domain={['auto', 'auto']} tickFormatter={(v: number) => Math.round(v).toLocaleString(numberLocale(language))} />
                     <RechartsTooltip
                       formatter={(value: number | string) => [
-                        `${Number(value).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')} đ`,
+                        `${Number(value).toLocaleString(numberLocale(language))} đ`,
                         t('fa.navLabel'),
                       ]}
                       labelFormatter={(p: string) => formatPeriodLabel(p)}
@@ -1224,7 +1224,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
                     <YAxis tickFormatter={(v: number) => `${Math.round(v / 1e6)}tr`} tick={{ fontSize: 11 }} width={54} />
                     <RechartsTooltip
                       formatter={(value: number | string) => [
-                        t('fa.unitsValue', { v: Number(value).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US') }),
+                        t('fa.unitsValue', { v: Number(value).toLocaleString(numberLocale(language)) }),
                         t('fa.unitsLabel'),
                       ]}
                       labelFormatter={(p: string) => formatPeriodLabel(p)}
@@ -1460,7 +1460,7 @@ function FundAnalysisPanelImpl({ funds }: Props) {
                     <YAxis tickFormatter={(v: number) => `${Math.round(v / 1000)}k`} tick={{ fontSize: 11 }} width={50} />
                     <RechartsTooltip
                       formatter={(value: number | string) => [
-                        t('fa.investorsValue', { v: Number(value).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US') }),
+                        t('fa.investorsValue', { v: Number(value).toLocaleString(numberLocale(language)) }),
                         t('fa.investorsTitle'),
                       ]}
                       labelFormatter={(p: string) => formatPeriodLabel(p)}

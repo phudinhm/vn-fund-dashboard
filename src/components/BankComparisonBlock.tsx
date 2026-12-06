@@ -9,7 +9,7 @@
  * hơn FV annuity formula (vốn giả định dòng tiền đều).
  *
  * Lãi suất mặc định 6.5%/năm, gần trung bình tiết kiệm kỳ hạn 12 tháng
- * nhóm ngân hàng lớn VN 2024–2026. Có thể user chỉnh trong tương lai.
+ * nhóm ngân hàng lớn VN 2024-2026. Có thể user chỉnh trong tương lai.
  */
 import { useState, memo } from 'react'
 import { formatVND } from '../utils/vndFormat'

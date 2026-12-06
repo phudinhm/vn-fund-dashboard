@@ -33,7 +33,7 @@ function cellStyle(r: number | null): { background: string; color: string } {
 }
 
 function formatR(r: number | null): string {
-  return r === null ? '—' : r.toFixed(2)
+  return r === null ? 'n/a' : r.toFixed(2)
 }
 
 /** Diễn giải mức tương quan trung bình thành câu người thường hiểu. */
@@ -58,7 +58,7 @@ function CorrelationBlockImpl({ funds, colors, displayName }: Props) {
     [funds, matrix],
   )
 
-  // Trung bình của mọi CẶP (nửa trên ma trận) — mức đa dạng hoá của cả nhóm.
+  // Trung bình của mọi CẶP (nửa trên ma trận), mức đa dạng hoá của cả nhóm.
   const overallAvg = useMemo(() => {
     let sum = 0
     let count = 0
@@ -115,7 +115,7 @@ function CorrelationBlockImpl({ funds, colors, displayName }: Props) {
                       style={style}
                       title={i === j ? '' : `${displayName(rowFund.id)} vs ${displayName(colFund.id)}: ${formatR(r)}`}
                     >
-                      {i === j ? '—' : formatR(r)}
+                      {i === j ? 'n/a' : formatR(r)}
                     </td>
                   )
                 })}

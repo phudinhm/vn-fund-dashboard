@@ -1,17 +1,17 @@
 /**
- * tactical.ts: engine cho tab "Chiến thuật phân bổ" — chuyển đổi giữa 2 danh
+ * tactical.ts: engine cho tab "Chiến thuật phân bổ", chuyển đổi giữa 2 danh
  * mục (Allocation A / Allocation B) dựa trên tín hiệu từ MỘT chỉ báo kỹ thuật
  * (SMA, EMA, hoặc RSI) tính trên 1 ticker do người dùng chọn.
  *
  * Ý tưởng tham khảo từ testfol.io Tactical Allocation, nhưng thu hẹp có chủ
  * đích: đúng 1 chỉ báo tại 1 thời điểm (không phải nhiều tín hiệu kết hợp),
  * đúng 2 trạng thái (không có danh sách allocation ưu tiên/fallback nhiều
- * tầng), độ trễ thực thi CỐ ĐỊNH T+1 (tránh look-ahead bias — tín hiệu tính ở
+ * tầng), độ trễ thực thi CỐ ĐỊNH T+1 (tránh look-ahead bias, tín hiệu tính ở
  * giá đóng cửa hôm nay chỉ có hiệu lực từ phiên giao dịch kế tiếp).
  *
  * Với SMA/EMA: tín hiệu = Giá cắt lên/xuống đường trung bình động (band ±X%
  * quanh đường trung bình). Với RSI: tín hiệu = RSI cắt lên/xuống mốc trung
- * tính 50 (band ±X% quanh 50) — dùng lại đúng công thức band nhân theo % để
+ * tính 50 (band ±X% quanh 50), dùng lại đúng công thức band nhân theo % để
  * không cần một khái niệm "vùng đệm" riêng cho từng loại chỉ báo.
  *
  * Mỗi Allocation có thể là danh mục NHIỀU quỹ (tái dùng PortfolioCard + toàn
@@ -28,7 +28,7 @@ import { alignFundsToCommonGridDaily } from './weeklyResample'
 export interface SmaPoint {
   date: string
   price: number
-  /** null trong giai đoạn "khởi động" — chưa đủ `window` ngày dữ liệu trước đó. */
+  /** null trong giai đoạn "khởi động", chưa đủ `window` ngày dữ liệu trước đó. */
   sma: number | null
 }
 
@@ -154,7 +154,7 @@ export interface TacticalSwitchResult {
   /** Allocation đang thực sự nắm giữ trong NGÀY đó (đã áp độ trễ T+1). */
   activeAllocation: AllocationId[]
   switches: TacticalSwitchEvent[]
-  /** Tín hiệu tính từ giá đóng cửa ngày CUỐI CÙNG có dữ liệu — chưa áp dụng
+  /** Tín hiệu tính từ giá đóng cửa ngày CUỐI CÙNG có dữ liệu, chưa áp dụng
    * độ trễ, tức là "nếu giữ kỷ luật, phiên kế tiếp nên chuyển sang allocation này". */
   currentSignal: AllocationId
 }
@@ -167,11 +167,11 @@ export interface TacticalSwitchResult {
  *
  * `compareValue` vượt trên `upperThreshold` hoặc dưới `lowerThreshold` thì đổi
  * tín hiệu; ở giữa 2 ngưỡng thì giữ nguyên tín hiệu trước đó (chính khoảng
- * giữa 2 ngưỡng đóng vai trò "vùng đệm" chống nhấp nháy — không cần một tham
+ * giữa 2 ngưỡng đóng vai trò "vùng đệm" chống nhấp nháy, không cần một tham
  * số % riêng). `bullishAbove` quyết định chiều: SMA/EMA dùng band ±X% quanh
  * đường trung bình (`upperThreshold`/`lowerThreshold` đổi theo ngày) với
- * true — vượt trên đường trung bình = xu hướng tăng = A. RSI quá mua/quá bán
- * dùng 2 mốc CỐ ĐỊNH (`upperThreshold`/`lowerThreshold` hằng số) với false —
+ * true, vượt trên đường trung bình = xu hướng tăng = A. RSI quá mua/quá bán
+ * dùng 2 mốc CỐ ĐỊNH (`upperThreshold`/`lowerThreshold` hằng số) với false,
  * đây là tín hiệu đảo chiều (mean-reversion): RSI quá bán (dưới mốc dưới) kỳ
  * vọng hồi phục = A; RSI quá mua (trên mốc trên) kỳ vọng điều chỉnh = B, tức
  * ngược chiều với band SMA/EMA. Tất cả mảng phải cùng độ dài, cùng lưới ngày,
@@ -255,9 +255,9 @@ export interface TacticalBacktestInput {
   toleranceBandPct: number
   /** Bao lâu nhìn giá một lần để chốt tín hiệu. Mặc định 'daily' cho hợp bản cũ. */
   signalFrequency?: SignalFrequency
-  /** RSI: mốc quá mua (vd 70) — RSI vượt lên trên → chuyển sang B. Mặc định 70. */
+  /** RSI: mốc quá mua (vd 70), RSI vượt lên trên → chuyển sang B. Mặc định 70. */
   rsiOverbought?: number
-  /** RSI: mốc quá bán (vd 30) — RSI xuống dưới → chuyển sang A. Mặc định 30. */
+  /** RSI: mốc quá bán (vd 30), RSI xuống dưới → chuyển sang A. Mặc định 30. */
   rsiOversold?: number
   allocationASlots: DCASlot[]
   allocationARebalFreq: RebalanceFrequency
@@ -364,7 +364,7 @@ export function runTacticalBacktest(input: TacticalBacktestInput): TacticalBackt
   if (nativeSignalPrices.length < input.period) return null
   const nativeIndicator = computeIndicator(nativeSignalPrices, input.indicatorType, input.period)
 
-  // Lọc theo khoảng ngày yêu cầu TRƯỚC khi tính — chỉ báo cần dữ liệu TRƯỚC
+  // Lọc theo khoảng ngày yêu cầu TRƯỚC khi tính, chỉ báo cần dữ liệu TRƯỚC
   // ngày bắt đầu để "khởi động" nên vẫn cho phép dùng dữ liệu trước dateFrom
   // cho riêng bước tính chỉ báo (xử lý ở dưới bằng cách không cắt rawPrices ở đây).
   const dailyAligned = alignFundsToCommonGridDaily(input.rawPrices)
@@ -385,7 +385,7 @@ export function runTacticalBacktest(input: TacticalBacktestInput): TacticalBackt
   if (dcaResultA.cumulative.length === 0 || dcaResultB.cumulative.length === 0) return null
 
   // Gộp 3 chuỗi (giá signal ticker, "giá" quy đổi từ cumulative A, B) về
-  // cùng 1 lưới ngày, forward-fill — dùng lại đúng hàm align đã có.
+  // cùng 1 lưới ngày, forward-fill, dùng lại đúng hàm align đã có.
   const merged = alignFundsToCommonGridDaily(new Map([
     ['__signal__', signalPrices],
     ['__A__', cumulativeToPricePoints(dcaResultA.cumulative)],
@@ -419,7 +419,7 @@ export function runTacticalBacktest(input: TacticalBacktestInput): TacticalBackt
   if (input.dateFrom) {
     const requestedIdx = indicatorAll.findIndex(p => p.date >= input.dateFrom!)
     // dateFrom nằm SAU toàn bộ dữ liệu hiện có (không tìm thấy ngày nào >=
-    // dateFrom) — phải báo "không có dữ liệu", không được lặng lẽ Math.max
+    // dateFrom), phải báo "không có dữ liệu", không được lặng lẽ Math.max
     // về firstValidIdx rồi chạy backtest trên toàn bộ lịch sử như thể người
     // dùng không hề giới hạn ngày bắt đầu.
     if (requestedIdx === -1) return null
@@ -457,7 +457,7 @@ export function runTacticalBacktest(input: TacticalBacktestInput): TacticalBackt
   const returnA = returnAAll.slice(effectiveStartIdx, endIdx + 1)
   const returnB = returnBAll.slice(effectiveStartIdx, endIdx + 1)
   // Ngày đầu tiên của lát cắt không có "lợi nhuận so với hôm qua" hợp lệ
-  // (vì hôm qua nằm ngoài lát cắt) — gán 0 để ngày đầu không tăng/giảm.
+  // (vì hôm qua nằm ngoài lát cắt), gán 0 để ngày đầu không tăng/giảm.
   returnA[0] = 0
   returnB[0] = 0
 

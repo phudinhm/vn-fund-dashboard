@@ -11,7 +11,7 @@ import { useLanguage } from '../hooks/useLanguage'
  * (không kéo từ trạng thái mô phỏng) để luôn khớp với code và không bao giờ vỡ
  * khi dữ liệu đổi.
  *
- * Nội dung nằm ở MethodologyVi/MethodologyEn — hai tài liệu song song thay vì
+ * Nội dung nằm ở MethodologyVi/MethodologyEn, hai tài liệu song song thay vì
  * một mớ key rời trong i18n.ts (xem ghi chú ở MethodologyParts.tsx). Component
  * này chỉ lo phần khung: tiêu đề, mục lục và chọn ngôn ngữ.
  */
@@ -28,6 +28,7 @@ function MethodologyPanelImpl() {
     <div className="methodology-panel">
       <header className="method-header">
         <h2>{t('heading.methodology')}</h2>
+        {language === 'de' && <p className="method-lang-note" role="note">{t('method.deFallback')}</p>}
       </header>
 
       <nav className="method-toc" aria-label={t('method.tocLabel')}>

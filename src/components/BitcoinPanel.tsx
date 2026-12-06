@@ -133,7 +133,7 @@ function BitcoinPanelImpl({ funds }: Props) {
     ? { value: selectedFundId, label: savingsOptionLabel(language) }
     : fundOptions.find(o => o.value === selectedFundId) || null
 
-  // BTC weight 0–10% used by the scatter chart, computed once here and passed
+  // BTC weight 0-10% used by the scatter chart, computed once here and passed
   // down so BtcWeightChart doesn't re-simulate the same 11 portfolios itself.
   const SCATTER_WEIGHTS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
@@ -260,7 +260,7 @@ function BitcoinPanelImpl({ funds }: Props) {
         }
       }
 
-      // ── Scatter chart portfolios (0%–10% in 1% steps), computed once ──
+      // ── Scatter chart portfolios (0%-10% in 1% steps), computed once ──
       const scatterSims: ReturnPoint[][] = []
       for (const w of SCATTER_WEIGHTS) {
         try {
@@ -502,7 +502,7 @@ function BitcoinPanelImpl({ funds }: Props) {
 
            <RiskContributionChart data={riskContribData} fundId={assetDisplayName(committed.params.fundId)} />
 
-          {/* Phần bên dưới tính nặng hơn — deferred để không chặn phần trên hiện ngay
+          {/* Phần bên dưới tính nặng hơn, deferred để không chặn phần trên hiện ngay
               (xem useDeferredValue ở trên). Mờ nhẹ trong lúc React tính phần mới. */}
           <div style={{ opacity: isHeavySectionStale ? 0.6 : 1, transition: 'opacity 0.15s' }}>
             <BtcContributionChart
@@ -537,7 +537,7 @@ function BitcoinPanelImpl({ funds }: Props) {
 // Memo hoá: App.tsx luôn mount cả 5 tab (ẩn bằng display:none), nên mỗi lần
 // chuyển tab hoặc đổi state ở tab khác đều khiến App re-render. Không memo,
 // component này (và toàn bộ chart bên trong) sẽ re-render/reconcile lại mỗi
-// lần đó dù props không đổi — với dữ liệu daily (nhiều điểm hơn tuần 5-7 lần)
+// lần đó dù props không đổi, với dữ liệu daily (nhiều điểm hơn tuần 5-7 lần)
 // chi phí này đủ lớn để gây "đơ" khi chuyển tab.
 export const BitcoinPanel = memo(BitcoinPanelImpl)
 

@@ -3,11 +3,11 @@
  *
  * Đầu vào là số liệu cố định, đầu ra là giá trị golden đã kiểm chứng độc lập
  * (script tham chiếu viết lại công thức covariance từ đầu, không dùng code gốc).
- * Mục đích: canh chặn refactor — nếu một lần sửa công thức làm lệch dù 1 phần
+ * Mục đích: canh chặn refactor, nếu một lần sửa công thức làm lệch dù 1 phần
  * nghìn, test phải đỏ.
  *
  * Dữ liệu BTC/quỹ là 12 tuần lợi nhuận đầu tiên của cặp aligned
- * (BTC daily resample tuần, E1VFVN30 weekly), snapshot cố định — không đọc
+ * (BTC daily resample tuần, E1VFVN30 weekly), snapshot cố định, không đọc
  * CSV live để test không nhạy với ngày cập nhật dữ liệu.
  */
 export interface RiskContributionGoldenCase {

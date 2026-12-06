@@ -126,7 +126,7 @@ function ScenarioPathChartImpl({
           <Tooltip
             formatter={(value: number, name: string) => [formatVNDFull(value), name]}
             labelFormatter={(d: string) => t('scn.tooltipDate', {
-              date: language === 'vi' ? d.split('-').reverse().join('/') : d,
+              date: language === 'vi' ? d.split('-').reverse().join('/') : language === 'de' ? d.split('-').reverse().join('.') : d,
             })}
           />
           <Legend

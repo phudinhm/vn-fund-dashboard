@@ -3,7 +3,7 @@
  *
  * Two-pointer O(n) helpers để tìm index tương ứng với "N tháng lịch trước/sau"
  * một mốc thời gian, dùng chung cho mọi hàm rolling-window trong calculations.ts,
- * dca.ts, và lsVsDca.ts — trước đây 3 file này tự triển khai riêng, dễ drift.
+ * dca.ts, và lsVsDca.ts, trước đây 3 file này tự triển khai riêng, dễ drift.
  *
  * Cả 2 hàm dùng addMonthsClamped() thay vì Date.setMonth() trực tiếp, để
  * tránh lỗi tràn ngày: setMonth() trên ngày 29-31 có thể "tràn" sang tháng
@@ -32,7 +32,7 @@ export function addMonthsClamped(time: number, monthDelta: number): number {
  * -1 nếu chuỗi chưa đủ periodMonths tháng dữ liệu lùi lại.
  *
  * Dùng lùi theo LỊCH THÁNG (không phải số ngày xấp xỉ) để không lệch khi
- * dữ liệu thưa (weekly/monthly) — đúng bất kể input là daily hay weekly.
+ * dữ liệu thưa (weekly/monthly), đúng bất kể input là daily hay weekly.
  */
 export function rollingWindowStarts(dates: number[], periodMonths: number): number[] {
   const n = dates.length

@@ -250,9 +250,9 @@ function RollingStatsTable({ series, period }: { series: ChartSeries[]; period: 
         <span>P90</span>
         <span>{t('roll.col.max')}</span>
         <span ref={amRef}>{t('roll.col.negative')}</span>
-        <span>0–5%</span>
-        <span>5–10%</span>
-        <span>10–20%</span>
+        <span>0-5%</span>
+        <span>5-10%</span>
+        <span>10-20%</span>
         <span>&gt;20%</span>
       </div>
       {rows.map(r => (

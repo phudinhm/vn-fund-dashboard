@@ -89,9 +89,9 @@ export interface OverlapResult {
    * Đo bằng điểm phần trăm của NAV (có thể hiểu như "đô la trùng trên 100đ".
    */
   weightedOverlapPct: number
-  /** Σ wA của cổ phiếu trùng / Σ wA cổ phiếu — phần danh mục cổ phiếu A bị trùng */
+  /** Σ wA của cổ phiếu trùng / Σ wA cổ phiếu, phần danh mục cổ phiếu A bị trùng */
   pctInA: number
-  /** Σ wB của cổ phiếu trùng / Σ wB cổ phiếu — phần danh mục cổ phiếu B bị trùng */
+  /** Σ wB của cổ phiếu trùng / Σ wB cổ phiếu, phần danh mục cổ phiếu B bị trùng */
   pctInB: number
   /** Σ wA của cổ phiếu trùng, tính bằng điểm % NAV (tuyệt đối, không chia danh mục) */
   overlapInA: number

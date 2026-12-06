@@ -34,7 +34,7 @@ export function mergeAllSeries(
 /**
  * Chọn một timestamp đại diện cho mỗi năm (điểm đầu tiên của năm) làm tick trục X.
  * Nhận Record<string, unknown> (dữ liệu gộp nhiều series) hoặc { timestamp: number }
- * (dữ liệu một series) — cả hai đều có field timestamp.
+ * (dữ liệu một series), cả hai đều có field timestamp.
  */
 export function getYearTicks(data: Array<{ timestamp?: unknown }>): number[] {
   const seen = new Set<number>()

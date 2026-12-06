@@ -1,6 +1,6 @@
 /**
  * Dữ liệu thật snapshot (5/2022-6/2022) dùng cho differential test kiểm chứng
- * công thức tab Bitcoin. Cố định, không đọc CSV live — test không nhạy với
+ * công thức tab Bitcoin. Cố định, không đọc CSV live, test không nhạy với
  * ngày cập nhật dữ liệu.
  */
 export const REAL_BTC: { date: string; price: number }[] = ([

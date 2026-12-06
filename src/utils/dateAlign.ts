@@ -2,10 +2,10 @@ import type { PricePoint } from '../types'
 import { daysBetween } from './dateMath'
 
 // Tương đương "2 tuần" ban đầu, nhưng tính theo NGÀY THỰC thay vì số bước
-// lặp — nên đúng bất kể chuỗi giá là daily hay weekly.
+// lặp, nên đúng bất kể chuỗi giá là daily hay weekly.
 //
 // LƯU Ý: giới hạn 14 ngày này CHỦ ĐÍCH khác với alignFundsToCommonGrid(Daily)
-// (weeklyResample.ts, dùng cho tab DCA/LS-vs-DCA) — file đó forward-fill
+// (weeklyResample.ts, dùng cho tab DCA/LS-vs-DCA), file đó forward-fill
 // KHÔNG giới hạn gap, vì DCA cần mọi danh mục đầu tư đúng cùng số lần trên
 // cùng lưới ngày (công bằng khi so sánh). Ở đây (tab So Sánh/Mô Phỏng), ưu
 // tiên ngược lại: thà loại bỏ điểm dữ liệu cũ (stale) còn hơn so sánh nhầm.
@@ -24,7 +24,7 @@ export interface AlignedPair {
  *
  * For dates where one series has data and the other doesn't,
  * forward-fill from the most recent available value (max ~14 ngày
- * kể từ giá trị hợp lệ gần nhất — đúng bất kể input daily hay weekly).
+ * kể từ giá trị hợp lệ gần nhất, đúng bất kể input daily hay weekly).
  */
 export function alignWeeklySeries(
   seriesA: PricePoint[],
@@ -75,7 +75,7 @@ export function alignWeeklySeries(
     if (a !== undefined) { lastA = a; lastDateA = date }
     if (b !== undefined) { lastB = b; lastDateB = date }
 
-    // Skip if gap is too large (theo NGÀY THỰC, không phải số bước lặp —
+    // Skip if gap is too large (theo NGÀY THỰC, không phải số bước lặp,
     // đúng bất kể input là daily hay weekly) or no prior value
     if (lastA === null || lastB === null) continue
     if (daysBetween(lastDateA!, date) > MAX_GAP_DAYS) continue

@@ -3,16 +3,25 @@ import { loadLS, saveLS } from '../utils/localStorage'
 
 const STORAGE_KEY = 'language_v1'
 
-export type Language = 'vi' | 'en'
+export const LANGUAGES = ['en', 'vi', 'de'] as const
+export type Language = typeof LANGUAGES[number]
 
-/** Store ngoài React (giống useWatchlist/useTheme) — mọi component gọi
+/** Giá trị lưu trong localStorage có thể cũ hoặc hỏng: chỉ nhận ngôn ngữ đang hỗ trợ. */
+function isLanguage(v: unknown): v is Language {
+  return typeof v === 'string' && (LANGUAGES as readonly string[]).includes(v)
+}
+
+/** Store ngoài React (giống useWatchlist/useTheme), mọi component gọi
  *  useLanguage() dùng chung một nguồn, đổi ở đâu cũng phản ánh khắp app. */
-let language: Language = loadLS<Language>(STORAGE_KEY, 'en')
+const storedLanguage = loadLS<unknown>(STORAGE_KEY, 'en')
+let language: Language = isLanguage(storedLanguage) ? storedLanguage : 'en'
+if (typeof document !== 'undefined') document.documentElement.lang = language
 const listeners = new Set<() => void>()
 
 function setStoredLanguage(next: Language) {
   language = next
   saveLS(STORAGE_KEY, next)
+  if (typeof document !== 'undefined') document.documentElement.lang = next
   for (const listener of listeners) listener()
 }
 
@@ -46,6 +55,9 @@ export interface UseLanguageResult {
 export function useLanguage(): UseLanguageResult {
   const current = useSyncExternalStore(subscribe, getSnapshot)
   const setLanguage = useCallback((lang: Language) => setStoredLanguage(lang), [])
-  const toggle = useCallback(() => setStoredLanguage(language === 'vi' ? 'en' : 'vi'), [])
+  const toggle = useCallback(() => {
+    const next = LANGUAGES[(LANGUAGES.indexOf(language) + 1) % LANGUAGES.length]!
+    setStoredLanguage(next)
+  }, [])
   return { language: current, setLanguage, toggle }
 }

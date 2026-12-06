@@ -84,7 +84,7 @@ export function FundSelector({
             .map(id => parseSavingsRate(id))
           const defaultRate = pickDefaultSavingsRate(usedRatesElsewhere)
           // Tiết kiệm ngân hàng là tài sản do dashboard tự sinh, không thuộc
-          // công ty quản lý nào — cho vào nhóm riêng ở cuối danh sách.
+          // công ty quản lý nào, cho vào nhóm riêng ở cuối danh sách.
           const groups: FundOptionGroup[] = [
             ...baseGroups,
             {

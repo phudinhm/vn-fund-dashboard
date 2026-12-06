@@ -79,7 +79,7 @@ function RollingForPortfolio({
     const buckets = histogramBuckets(values, 0.02)
     const stats = computeStats(values)
     // Cùng công thức TWRR + cùng độ dài windowYears với `rolls` ở trên (khác
-    // CAGR kiểu nhà đầu tư trên toàn bộ kỳ backtest) — để percentile so sánh
+    // CAGR kiểu nhà đầu tư trên toàn bộ kỳ backtest), để percentile so sánh
     // đúng nghĩa "kết quả windowYears năm gần nhất của bạn nằm ở đâu trong
     // phân phối windowYears năm lịch sử", không lẫn 2 công thức/2 độ dài khác nhau.
     const userCagr = trailingWindowCagr(portfolio.cumulative, windowYears)

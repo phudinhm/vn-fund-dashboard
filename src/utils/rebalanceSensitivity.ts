@@ -227,7 +227,7 @@ function buildThresholds(sweep: BandSweep): number[] {
 /** Gom index các ngày giao dịch theo kỳ của một tần suất. */
 function buildPeriods(dates: string[], sched: ScheduleId): number[][] {
   if (sched === 'daily') {
-    // Mỗi ngày một kỳ — offset luôn 0
+    // Mỗi ngày một kỳ, offset luôn 0
     return dates.map((_, i) => [i])
   }
   const keyOf = (date: string): string => {
@@ -262,7 +262,7 @@ function buildPeriods(dates: string[], sched: ScheduleId): number[][] {
 
 /**
  * Áp phí giao dịch của một lần tái cân bằng: phí trừ trên phần tài sản lệch
- * tỷ trọng (traded), tính CẢ chiều bán lẫn chiều mua — bán phần thừa mất
+ * tỷ trọng (traded), tính CẢ chiều bán lẫn chiều mua, bán phần thừa mất
  * feeRate, mua lại phần thiếu cũng mất feeRate, nên tổng phí ≈ traded ×
  * feeRate × 2. Trả về total sau phí (luôn ≥ 0) và đưa mọi values về đúng
  * tỷ trọng target dựa trên total mới.
@@ -368,7 +368,7 @@ export function computeMetrics(totals: Float64Array, years: number): {
   const mean = sum / count
   const variance = count > 1 ? (sumSq - sum * sum / count) / (count - 1) : 0
   // Số kỳ/năm SUY RA từ mật độ dữ liệu thực tế (count/years), giống
-  // annualizedStdev() trong calculations.ts — không hard-code 252, vì danh
+  // annualizedStdev() trong calculations.ts, không hard-code 252, vì danh
   // mục ở đây có thể gồm quỹ mở VN (~252 phiên/năm) LẪN BTC (giao dịch 365
   // ngày/năm) hay vàng (tần suất bất định). Hard-code 252 sẽ làm "Biến động"
   // và "Sharpe" bị đánh giá thấp hơn thực tế khi danh mục có BTC/vàng.

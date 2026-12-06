@@ -162,7 +162,7 @@ function BitcoinCycleTableImpl({ btc, base, baseName }: Props) {
 export const BitcoinCycleTable = memo(BitcoinCycleTableImpl)
 
 function pct(v: number | null): ReactNode {
-  if (v === null) return '–'
+  if (v === null) return 'n/a'
   const cls = v > 0 ? 'cycle-pos' : v < 0 ? 'cycle-neg' : ''
   return <span className={cls}>{v > 0 ? '+' : ''}{v.toFixed(1)}%</span>
 }

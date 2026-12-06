@@ -97,7 +97,7 @@ describe('buildFundQualityReport', () => {
     expect(report.gaps[0]!.weeksMissing).toBe(3)
   })
 
-  // Regression: ISSUE-003 — banner gắn "N ngày trước" của quỹ này vào "Cập nhật
+  // Regression: ISSUE-003, banner gắn "N ngày trước" của quỹ này vào "Cập nhật
   // tới" của quỹ kia. Mỗi quỹ phải tự mang con số daysStale của chính nó.
   // Found by /qa on 2026-08-14
   it('daysStale luôn tính từ endDate của chính quỹ đó', () => {

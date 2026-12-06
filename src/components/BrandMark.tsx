@@ -1,7 +1,7 @@
 /**
  * Dấu hiệu nhận diện của dashboard: đường giá đi lên, kết bằng một chấm.
  *
- * Cùng một hình với public/favicon.svg — nền tảng chỉ nên có MỘT ký hiệu. Sửa
+ * Cùng một hình với public/favicon.svg, nền tảng chỉ nên có MỘT ký hiệu. Sửa
  * hình ở đây thì sửa luôn favicon, nếu không tab trình duyệt và header lại là
  * hai thương hiệu khác nhau.
  *

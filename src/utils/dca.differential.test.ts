@@ -1,5 +1,5 @@
 /**
- * DIFFERENTIAL TEST — kiểm chứng độc lập mọi công thức tab DCA (src/utils/dca.ts).
+ * DIFFERENTIAL TEST, kiểm chứng độc lập mọi công thức tab DCA (src/utils/dca.ts).
  *
  * Ý tưởng (giống bitcoinFormulas.differential.test.ts): với mỗi hàm trong dca.ts,
  * VIẾT LẠI MỘT CÁCH ĐỘC LẬP theo đúng định nghĩa nhưng dùng THUẬT TOÁN KHÁC với
@@ -93,7 +93,7 @@ const EMPTY_SIM: DCAResult = {
 }
 
 /**
- * simulateDCA — reference TWRR theo weighted-return: với mỗi quỹ lấy trọng số
+ * simulateDCA, reference TWRR theo weighted-return: với mỗi quỹ lấy trọng số
  * tại close hôm trước (shares×pPrev/prevEndValue) nhân lợi nhuận của chính quỹ
  * (pNow/pPrev − 1). Production chia trực tiếp valueBeforeCashflow/prevEndValue.
  * Hai đường floating-point khác nhau → khác ở vài bit cuối, so khớp 8 chữ số.
@@ -240,7 +240,7 @@ function refSimulateDCA(
   return { values, invested, cashflows: allCashflows, cumulative, cumulativeGross: cumulative, totalCosts: 0, drawdown, returns, totalInvested, finalValue }
 }
 
-/** MWRR — bisection (không đạo hàm) thay vì Newton-Raphson. */
+/** MWRR, bisection (không đạo hàm) thay vì Newton-Raphson. */
 /** Kỳ đủ để quy năm: ≥ 1 năm lịch (dung sai 1 ngày). Viết lại bằng đếm ngày, độc lập với utils/twrr.ts. */
 function refAnnualizable(startDate: string, endDate: string): boolean {
   const days = (Date.parse(endDate + 'T00:00:00Z') - Date.parse(startDate + 'T00:00:00Z')) / 86400000
@@ -319,7 +319,7 @@ function refInvestorCagr(cumulative: ReturnPoint[], totalInvested: number, final
   return Math.pow(finalValue / totalInvested, 1 / years) - 1
 }
 
-/** max drawdown — hai mảng peak riêng thay vì một vòng chạy running-peak. */
+/** max drawdown, hai mảng peak riêng thay vì một vòng chạy running-peak. */
 function refDcaMaxDrawdown(cumulative: ReturnPoint[]): number {
   if (cumulative.length === 0) return 0
   const growth = cumulative.map(p => 1 + p.value)
@@ -334,7 +334,7 @@ function refDcaMaxDrawdown(cumulative: ReturnPoint[]): number {
   return maxDD
 }
 
-/** dcaYearlyReturns — phát hiện ranh giới năm khi quét một lần thay vì Map gom năm. */
+/** dcaYearlyReturns, phát hiện ranh giới năm khi quét một lần thay vì Map gom năm. */
 function refDcaYearlyReturns(cumulative: ReturnPoint[]): YearlyReturn[] {
   if (cumulative.length < 2) return []
   interface YearBounds { year: number; first: ReturnPoint; last: ReturnPoint }
@@ -368,7 +368,7 @@ function refDcaYearlyReturns(cumulative: ReturnPoint[]): YearlyReturn[] {
   return result
 }
 
-/** dcaYearlyMWRR — quét valueSeries một lần gom năm, thay vì filter() mỗi năm. */
+/** dcaYearlyMWRR, quét valueSeries một lần gom năm, thay vì filter() mỗi năm. */
 function refDcaYearlyMWRR(
   valueSeries: { date: string; value: number }[],
   cashflows: { date: string; amount: number }[],
@@ -447,7 +447,7 @@ function refRollingWindowStarts(dates: number[], periodMonths: number): number[]
   return starts
 }
 
-/** computeDCARolling — cùng công thức nhưng window naive từng i. */
+/** computeDCARolling, cùng công thức nhưng window naive từng i. */
 function refComputeDCARolling(cumulative: ReturnPoint[], periodMonths: number): ReturnPoint[] {
   if (cumulative.length === 0) return []
   const dates = cumulative.map(p => Date.parse(p.date + 'T00:00:00Z'))
@@ -472,7 +472,7 @@ function refComputeDCARolling(cumulative: ReturnPoint[], periodMonths: number): 
 }
 
 /**
- * dcaStormStats — đếm bão theo phân rã khoảng (maximal interval): bắt đầu khi
+ * dcaStormStats, đếm bão theo phân rã khoảng (maximal interval): bắt đầu khi
  * dd ≤ -10%, kết thúc khi dd ≥ -2%; reference đếm các lần "xuống qua -10%",
  * còn production dùng state machine inStorm.
  */
@@ -487,7 +487,7 @@ function refDcaStormStats(
   for (let i = 0; i < drawdown.length; i++) {
     if (drawdown[i]!.value < maxDD) { maxDD = drawdown[i]!.value; maxDDIdx = i }
   }
-  // Peak trước đáy — argmax trên cumulative[0..maxDDIdx]
+  // Peak trước đáy, argmax trên cumulative[0..maxDDIdx]
   let peakIdx = 0
   for (let i = 1; i <= maxDDIdx; i++) {
     if (1 + cumulative[i]!.value > 1 + cumulative[peakIdx]!.value) peakIdx = i
@@ -538,7 +538,7 @@ function refDcaProfitFactor(returns: ReturnPoint[]): number | null {
   return loss === 0 ? null : gain / loss
 }
 
-/** rollingCAGR — con trỏ tăng đơn điệu tìm endpoint thay vì quét lại từ i+1 mỗi lần. */
+/** rollingCAGR, con trỏ tăng đơn điệu tìm endpoint thay vì quét lại từ i+1 mỗi lần. */
 function refRollingCAGR(
   cumulative: ReturnPoint[],
   windowYears: number,
@@ -569,7 +569,7 @@ function refRollingCAGR(
   return results
 }
 
-/** trailingWindowCagr — binary search điểm đầu tiên ≥ targetStartTime, rồi so sánh với điểm trước. */
+/** trailingWindowCagr, binary search điểm đầu tiên ≥ targetStartTime, rồi so sánh với điểm trước. */
 function refTrailingWindowCagr(cumulative: ReturnPoint[], windowYears: number): number | null {
   if (cumulative.length < 2 || windowYears <= 0) return null
   const msPerYear = 365.25 * 24 * 60 * 60 * 1000
@@ -614,7 +614,7 @@ function refHistogramBuckets(values: number[], bucketSize = 0.02): { min: number
   return buckets
 }
 
-/** dcaMonthlyReturns — phát hiện ranh giới tháng khi quét một lần thay vì Map "YYYY-MM". */
+/** dcaMonthlyReturns, phát hiện ranh giới tháng khi quét một lần thay vì Map "YYYY-MM". */
 function refDcaMonthlyReturns(cumulative: ReturnPoint[]): ReturnPoint[] {
   if (cumulative.length < 2) return []
   const months: { ym: string; lastIdx: number }[] = []
@@ -637,7 +637,7 @@ function refDcaMonthlyReturns(cumulative: ReturnPoint[]): ReturnPoint[] {
   return out
 }
 
-/** monteCarloProjection — layout per-iteration (hàng) thay vì matrix tháng-chiều. Cùng rng stream. */
+/** monteCarloProjection, layout per-iteration (hàng) thay vì matrix tháng-chiều. Cùng rng stream. */
 function refMonteCarloProjection(opts: {
   monthlyReturnPool: number[]; startValue: number; monthlyContribution: number; horizonMonths: number;
   iterations?: number; blockSize?: number; rng?: () => number;
@@ -685,7 +685,7 @@ function refMonteCarloProjection(opts: {
   return { path, finalValues }
 }
 
-/** probabilityAtLeast — đếm trực tiếp (O(n)) thay vì binary search. */
+/** probabilityAtLeast, đếm trực tiếp (O(n)) thay vì binary search. */
 function refProbabilityAtLeast(sortedFinalValues: number[], target: number): number {
   if (sortedFinalValues.length === 0) return 0
   let count = 0
@@ -693,7 +693,7 @@ function refProbabilityAtLeast(sortedFinalValues: number[], target: number): num
   return count / sortedFinalValues.length
 }
 
-/** resampleToWeeklyGrid — forward-fill bằng con trỏ (pointer) thay vì Map.has. */
+/** resampleToWeeklyGrid, forward-fill bằng con trỏ (pointer) thay vì Map.has. */
 function refResampleToWeeklyGrid(allSeries: ReturnPoint[][]): ReturnPoint[][] {
   if (allSeries.length <= 1) return allSeries
   if (allSeries.some(s => s.length === 0)) return allSeries
@@ -722,7 +722,7 @@ function refResampleToWeeklyGrid(allSeries: ReturnPoint[][]): ReturnPoint[][] {
   })
 }
 
-/** trackDividendNarrative — hàng đợi sự kiện đã sắp xếp + con trỏ thay vì quét schedule mỗi ngày. */
+/** trackDividendNarrative, hàng đợi sự kiện đã sắp xếp + con trỏ thay vì quét schedule mỗi ngày. */
 function refTrackDividendNarrative(
   rawWeeklyPrices: Map<string, PricePoint[]>,
   slots: DCASlot[],

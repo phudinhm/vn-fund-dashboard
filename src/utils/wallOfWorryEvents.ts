@@ -16,7 +16,7 @@
  * Tên và mô tả sự kiện để song ngữ ngay tại chỗ (kiểu Localized) thay vì đẩy
  * vào i18n.ts: 42 sự kiện × 3 chuỗi sẽ nhấn chìm từ điển UI, mà nội dung thì
  * chỉ tab này dùng. Nguồn tham khảo giữ nguyên tiếng Việt vì bài báo là tiếng
- * Việt — dịch tên nguồn chỉ làm người đọc khó đối chiếu.
+ * Việt, dịch tên nguồn chỉ làm người đọc khó đối chiếu.
  *
  * Danh sách chứa cả sự kiện TRƯỚC ngày quỹ trên biểu đồ niêm yết (vd Thông tư
  * 13 năm 2010, trước khi E1VFVN30 chào sàn 10/2014). Các sự kiện ngoài vùng
@@ -35,10 +35,12 @@ export type WowCategory = 'world' | 'vn' | 'corp'
 export interface Localized {
   vi: string
   en: string
+  /** Tuỳ chọn: thiếu thì rơi về tiếng Anh. */
+  de?: string
 }
 
 export function pickLang(text: Localized, lang: Language): string {
-  return text[lang]
+  return text[lang] ?? text.en
 }
 
 export interface WowEvent {
@@ -213,7 +215,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Bắt ông Đinh La Thăng', en: 'Dinh La Thang arrested' },
     description: {
       vi: 'Ông Đinh La Thăng bị khởi tố, bắt tạm giam vì sai phạm thời kỳ lãnh đạo PVN. Lần đầu tiên một cựu ủy viên Bộ Chính trị bị bắt.',
-      en: 'Dinh La Thang was charged and detained over wrongdoing during his time leading PetroVietnam — the first arrest of a former Politburo member.',
+      en: 'Dinh La Thang was charged and detained over wrongdoing during his time leading PetroVietnam, the first arrest of a former Politburo member.',
     },
     category: 'corp',
     sourceUrl: 'https://tuoitre.vn/khoi-to-bat-tam-giam-ong-dinh-la-thang-2017120816342809.htm',
@@ -230,10 +232,10 @@ export const WOW_EVENTS: WowEvent[] = [
   },
   {
     date: '2018-07-06',
-    label: { vi: 'Chiến tranh thương mại Mỹ-Trung', en: 'US–China trade war begins' },
+    label: { vi: 'Chiến tranh thương mại Mỹ-Trung', en: 'US-China trade war begins' },
     description: {
       vi: 'Mỹ chính thức áp thuế lên hàng Trung Quốc. VN-Index đã giảm hơn 25% từ đỉnh tháng 4/2018, mở đầu bear market 2018-2019.',
-      en: 'The US formally imposed tariffs on Chinese goods. The VN-Index was already down over 25% from its April 2018 peak, opening the 2018–2019 bear market.',
+      en: 'The US formally imposed tariffs on Chinese goods. The VN-Index was already down over 25% from its April 2018 peak, opening the 2018-2019 bear market.',
     },
     category: 'world',
     sourceUrl: 'https://en.wikipedia.org/wiki/China%E2%80%93United_States_trade_war',
@@ -244,7 +246,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Bắt ông Trần Bắc Hà', en: 'Tran Bac Ha arrested' },
     description: {
       vi: 'Hơn một năm sau tin đồn, cựu chủ tịch BIDV chính thức bị bắt vì sai phạm tại BIDV, giữa lúc thị trường vẫn chưa gượng dậy sau bear market 2018.',
-      en: 'More than a year after the rumour, BIDV’s former chairman was actually arrested over misconduct at the bank — while the market was still recovering from the 2018 bear market.',
+      en: 'More than a year after the rumour, BIDV’s former chairman was actually arrested over misconduct at the bank, while the market was still recovering from the 2018 bear market.',
     },
     category: 'corp',
     sourceUrl: 'https://cafef.vn/nhin-lai-su-nghiep-cua-ong-tran-bac-ha-tu-ong-trum-tai-chinh-den-ngay-vuong-vong-lao-ly-voi-loat-sai-pham-nghiem-trong-va-qua-doi-luc-bi-tam-giam-20190718151216984.chn',
@@ -269,7 +271,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Làn sóng COVID thứ 2', en: 'Second COVID wave' },
     description: {
       vi: 'VN-Index giảm 73,23 điểm (-6,67%) xuống 1.023,94 điểm, tại thời điểm đó là phiên giảm mạnh nhất kể từ khi thị trường vận hành hơn 20 năm, mạnh hơn cả khủng hoảng tài chính 2008 và thương chiến Mỹ-Trung 2018. Hơn 500 mã giảm sàn, toàn bộ rổ VN30 trắng bên mua. Nguyên nhân: Bộ Y tế công bố ca lây nhiễm cộng đồng mới tại Hải Dương và Quảng Ninh, mở đầu làn sóng COVID thứ 2.',
-      en: 'The VN-Index fell 73.23 points (-6.67%) to 1,023.94 — at the time the worst session in the market’s 20-year history, worse than the 2008 financial crisis or the 2018 trade war. Over 500 stocks hit the floor and the entire VN30 basket had no bids. The trigger: the health ministry announced new community transmission in Hai Duong and Quang Ninh, starting the second COVID wave.',
+      en: 'The VN-Index fell 73.23 points (-6.67%) to 1,023.94, at the time the worst session in the market’s 20-year history, worse than the 2008 financial crisis or the 2018 trade war. Over 500 stocks hit the floor and the entire VN30 basket had no bids. The trigger: the health ministry announced new community transmission in Hai Duong and Quang Ninh, starting the second COVID wave.',
     },
     category: 'vn',
     sourceUrl: 'https://tuoitre.vn/ban-thao-co-phieu-sau-tin-covid-19-chung-khoan-viet-giam-manh-nhat-the-gioi-2021012816275227.htm',
@@ -350,7 +352,7 @@ export const WOW_EVENTS: WowEvent[] = [
   },
   {
     date: '2023-10-07',
-    label: { vi: 'Xung đột Israel-Hamas', en: 'Israel–Hamas war' },
+    label: { vi: 'Xung đột Israel-Hamas', en: 'Israel-Hamas war' },
     description: {
       vi: 'Chiến sự Trung Đông bùng phát giữa lúc tỷ giá và lãi suất trong nước căng thẳng. VN-Index điều chỉnh mạnh trong quý 4/2023.',
       en: 'War broke out in the Middle East while the exchange rate and domestic interest rates were already under strain. The VN-Index corrected sharply in Q4 2023.',
@@ -381,7 +383,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Yên Nhật tăng giá, carry trade sập', en: 'Yen surge unwinds the carry trade' },
     description: {
       vi: 'Nikkei giảm 13,47%, Kospi giảm 8,77% sau khi BOJ tăng lãi suất cuối tháng 7 khiến dòng vốn carry trade bằng yen đảo chiều ồ ạt. VN-Index giảm 48 điểm, thủng mốc 1.200, toàn thị trường 845 mã đỏ với 127 mã giảm sàn. Căng thẳng Iran-Israel leo thang cùng lúc làm trầm trọng thêm tâm lý.',
-      en: 'The Nikkei fell 13.47% and the Kospi 8.77% after the Bank of Japan’s late-July hike sent yen carry trades unwinding en masse. The VN-Index dropped 48 points through the 1,200 line, with 845 decliners and 127 limit-down. Escalating Iran–Israel tension made the mood worse.',
+      en: 'The Nikkei fell 13.47% and the Kospi 8.77% after the Bank of Japan’s late-July hike sent yen carry trades unwinding en masse. The VN-Index dropped 48 points through the 1,200 line, with 845 decliners and 127 limit-down. Escalating Iran-Israel tension made the mood worse.',
     },
     category: 'world',
     sourceUrl: 'https://vneconomy.vn/hoang-loan-khap-chau-a-vn-index-thung-1-200-diem-co-san-la-liet-da-den-luc-vao-viec.htm',
@@ -405,7 +407,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'DeepSeek chấn động Nvidia', en: 'DeepSeek shocks Nvidia' },
     description: {
       vi: 'Startup Trung Quốc DeepSeek ra mắt mô hình AI R1 hiệu năng tương đương nhưng chi phí huấn luyện chỉ khoảng 5,6 triệu USD, đánh thẳng vào luận điểm "hào lũy công nghệ" của Nvidia. Cổ phiếu Nvidia giảm 17% trong một phiên, kỷ lục mất giá lớn nhất lịch sử chứng khoán Mỹ của một công ty đơn lẻ.',
-      en: 'Chinese startup DeepSeek released its R1 model with comparable performance for a reported training cost of around $5.6m, striking directly at Nvidia’s technology-moat story. Nvidia fell 17% in a session — the largest single-company market-cap loss in US stock market history.',
+      en: 'Chinese startup DeepSeek released its R1 model with comparable performance for a reported training cost of around $5.6m, striking directly at Nvidia’s technology-moat story. Nvidia fell 17% in a session, the largest single-company market-cap loss in US stock market history.',
     },
     category: 'world',
     sourceUrl: 'https://www.cnbc.com/2025/01/27/nvidia-sheds-almost-600-billion-in-market-cap-biggest-drop-ever.html',
@@ -461,7 +463,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Vingroup khởi công 11 công trình', en: 'Vingroup starts 11 projects' },
     description: {
       vi: 'Sáng 19/12, Vingroup đồng loạt khởi công 11 dự án lớn khắp cả nước (đô thị Olympic, Hạ Long Xanh, đường sắt Bến Thành - Cần Giờ, nhà máy điện gió, thép...), tổng vốn đầu tư ước hơn 3,4 triệu tỷ đồng. Quy mô hạ tầng trọng điểm quốc gia dồn vào một tập đoàn tư nhân duy nhất khiến nhiều nhà đầu tư lo ngại về mức độ tập trung quyền lực kinh tế.',
-      en: 'On the morning of 19 December, Vingroup simultaneously broke ground on 11 major projects nationwide (the Olympic urban area, Ha Long Xanh, the Ben Thanh–Can Gio railway, wind power and steel plants), with total investment estimated above 3.4 quadrillion dong. Concentrating that much national infrastructure in one private group left many investors uneasy about the concentration of economic power.',
+      en: 'On the morning of 19 December, Vingroup simultaneously broke ground on 11 major projects nationwide (the Olympic urban area, Ha Long Xanh, the Ben Thanh-Can Gio railway, wind power and steel plants), with total investment estimated above 3.4 quadrillion dong. Concentrating that much national infrastructure in one private group left many investors uneasy about the concentration of economic power.',
     },
     category: 'corp',
     sourceUrl: 'https://tuoitre.vn/vingroup-dong-loat-khoi-cong-khai-truong-11-du-an-lon-tren-ca-nuoc-20251220100321195.htm',
@@ -474,7 +476,7 @@ export const WOW_EVENTS: WowEvent[] = [
   {
     date: '2026-02-28',
     label: { vi: 'Mỹ và Israel không kích Iran', en: 'US and Israel strike Iran' },
-    shortLabel: { vi: 'Mỹ-Israel không kích Iran', en: 'US–Israel strikes on Iran' },
+    shortLabel: { vi: 'Mỹ-Israel không kích Iran', en: 'US-Israel strikes on Iran' },
     description: {
       vi: 'Mỹ và Israel mở ba đợt không kích vào Iran rạng sáng 28/2. Xung đột lan rộng khắp Trung Đông trong nhiều tuần trước khi có thỏa thuận ngừng bắn.',
       en: 'The US and Israel launched three waves of air strikes on Iran in the early hours of 28 February. The conflict spread across the Middle East for weeks before a ceasefire was agreed.',
@@ -505,7 +507,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Phân hóa "hình chữ K"', en: '"K-shaped" divergence' },
     description: {
       vi: 'VN-Index tăng mạnh nhưng gần như toàn bộ động lực đến từ nhóm Vingroup, phần lớn cổ phiếu còn lại chỉ đi ngang hoặc tích lũy. Thanh khoản giảm từ 30.169 tỷ đồng/phiên (quý 1) xuống 21.701 tỷ đồng/phiên (tháng 4), dấu hiệu dòng tiền thận trọng dần với một rally quá hẹp.',
-      en: 'The VN-Index rose strongly, but nearly all of the push came from Vingroup names while most other stocks went sideways. Turnover fell from 30,169bn dong a session in Q1 to 21,701bn in April — a sign money was growing wary of a rally this narrow.',
+      en: 'The VN-Index rose strongly, but nearly all of the push came from Vingroup names while most other stocks went sideways. Turnover fell from 30,169bn dong a session in Q1 to 21,701bn in April, a sign money was growing wary of a rally this narrow.',
     },
     category: 'vn',
     sourceUrl: 'https://cafef.vn/vn-index-tang-manh-nhung-phan-hoa-hinh-chu-k-chuyen-gia-chi-ten-5-nhom-nganh-dang-chu-y-nua-cuoi-nam-2026-188260526102054296.chn',
@@ -519,7 +521,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Vingroup được ưu ái room tín dụng', en: 'Credit-cap exemption for big groups' },
     description: {
       vi: 'Ngân hàng Nhà nước công bố cơ chế loại nợ vay của 18 dự án trọng điểm quốc gia - dẫn đầu bởi Vingroup, Sun Group, Masterise - khỏi cách tính room tín dụng ngân hàng, cho phép các tập đoàn này vay thêm mà không bị tính vào hạn mức chung. Doanh nghiệp nhỏ hơn phải cạnh tranh trong phần room còn lại, dấy lên câu hỏi về sự ưu ái dành cho nhóm doanh nghiệp lớn.',
-      en: 'The State Bank announced that lending to 18 national key projects — led by Vingroup, Sun Group and Masterise — would be excluded from banks’ credit-growth caps, letting those groups borrow more without counting against the general limit. Smaller firms compete for what is left, raising questions about preferential treatment for the largest conglomerates.',
+      en: 'The State Bank announced that lending to 18 national key projects, led by Vingroup, Sun Group and Masterise, would be excluded from banks’ credit-growth caps, letting those groups borrow more without counting against the general limit. Smaller firms compete for what is left, raising questions about preferential treatment for the largest conglomerates.',
     },
     category: 'vn',
     sourceUrl: 'https://dantri.com.vn/kinh-doanh/nhnn-noi-ve-co-che-von-dac-biet-cho-vingroup-sun-group-masterise-20260702101105038.htm',
@@ -533,7 +535,7 @@ export const WOW_EVENTS: WowEvent[] = [
     shortLabel: { vi: 'Dự thảo siết vốn ngân hàng', en: 'Draft bank capital tightening' },
     description: {
       vi: 'NHNN họp bàn dự thảo thay thế Thông tư 22/2019 - quy định giới hạn, tỷ lệ an toàn quan trọng bậc nhất ngành ngân hàng - nhằm siết chuẩn theo Basel III. Mới chỉ là dự thảo xin ý kiến, chưa ban hành, nhưng giới đầu tư lo ngại yêu cầu vốn và quản trị rủi ro chặt hơn sẽ ảnh hưởng lợi nhuận và khả năng cho vay của nhóm cổ phiếu ngân hàng.',
-      en: 'The State Bank discussed a draft to replace Circular 22/2019 — the sector’s most important limits and safety-ratio rules — tightening standards toward Basel III. It is still only a consultation draft, but investors worry that stiffer capital and risk-management requirements would hit bank stocks’ profits and lending capacity.',
+      en: 'The State Bank discussed a draft to replace Circular 22/2019, the sector’s most important limits and safety-ratio rules, tightening standards toward Basel III. It is still only a consultation draft, but investors worry that stiffer capital and risk-management requirements would hit bank stocks’ profits and lending capacity.',
     },
     category: 'vn',
     sourceUrl: 'https://cafef.vn/ngan-hang-nha-nuoc-ban-viec-thay-the-thong-tu-quan-trong-bac-nhat-nganh-ngan-hang-188260719092130966.chn',
@@ -542,7 +544,7 @@ export const WOW_EVENTS: WowEvent[] = [
     date: '2026-07-24',
     label: {
       vi: 'Mỹ áp thuế bổ sung 10 tới 12,5% với 60 đối tác thương mại',
-      en: 'US adds 10–12.5% tariffs on 60 trading partners',
+      en: 'US adds 10-12.5% tariffs on 60 trading partners',
     },
     shortLabel: { vi: 'Thuế bổ sung 12,5%', en: '12.5% additional tariff' },
     description: {

@@ -136,7 +136,7 @@ describe('computeRollingScenarios', () => {
 
   it('returns empty when not enough dates for even one scenario', () => {
     // horizonMonths=6 ≈ 26 weeks, holdingPoints=26 → need dates.length > 26
-    // give only 10 dates — too short
+    // give only 10 dates, too short
     const n = 10
     const dates = makeDates('2015-01-01', n)
     const prices = makePrices(dates, flatPrices(100, n))
@@ -242,7 +242,7 @@ describe('computeRollingScenarios', () => {
   it('cashMode=savings: undeployed cash earns interest, so dcaGrowth > flat for rising savings rate', () => {
     const n = 3 * 52 + 1
     const dates = makeDates('2010-01-01', n)
-    // Flat prices so main portfolio doesn't change — only savings matters
+    // Flat prices so main portfolio doesn't change, only savings matters
     const prices = makePrices(dates, flatPrices(100, n))
     const withSavings = computeRollingScenarios(
       singleFundMap('A', prices), singleSlot('A'), 10000, 12, 'monthly', 'savings', 0.04, null,
@@ -270,7 +270,7 @@ describe('computeRollingScenarios', () => {
 })
 
 // ─── computeRollingScenarios: daily-resolution data ─────────────────────────
-// Dữ liệu thực tế hiện là daily (không còn resample tuần) — các test dưới đây
+// Dữ liệu thực tế hiện là daily (không còn resample tuần), các test dưới đây
 // đảm bảo pipeline không còn giả định ngầm "mỗi điểm = 1 tuần".
 
 describe('computeRollingScenarios (daily data)', () => {
@@ -309,7 +309,7 @@ describe('computeRollingScenarios (daily data)', () => {
     // 6-month DCA window ≈ 26 contributions if weekly-spaced; would be ~180 if daily (1 per point)
     // Growth ratio should still be exactly 1.0 on flat prices either way, so instead assert
     // indirectly via a rising market: too many (daily) contributions would front-load the average
-    // cost basis very close to the start price, same as too few — so compare against monthly.
+    // cost basis very close to the start price, same as too few, so compare against monthly.
     const monthly = computeRollingScenarios(
       singleFundMap('A', prices), singleSlot('A'), 10000, 6, 'monthly', 'flat', 0, null,
     )
@@ -318,7 +318,7 @@ describe('computeRollingScenarios (daily data)', () => {
   })
 
   it('cashMode=savings on daily data: interest compounds over real elapsed time, not point count', () => {
-    // Same total time span (12 months), sampled daily vs weekly — final dcaGrowth from
+    // Same total time span (12 months), sampled daily vs weekly, final dcaGrowth from
     // undeployed cash interest should match closely, since interest depends on real days elapsed.
     const nWeekly = 2 * 52 + 1
     const weeklyDates = makeDates('2010-01-01', nWeekly)
@@ -478,7 +478,7 @@ describe('buildHistogram', () => {
 
 describe('computeHeatmap', () => {
   it('returns a 4×4 matrix matching HEATMAP_HOLDING_YEARS × HEATMAP_DCA_MONTHS', () => {
-    const n = 25 * 52 + 1   // 25 years of data — enough for all cells
+    const n = 25 * 52 + 1   // 25 years of data, enough for all cells
     const dates = makeDates('2000-01-01', n)
     const prices = makePrices(dates, flatPrices(100, n))
     const matrix = computeHeatmap(
@@ -515,7 +515,7 @@ describe('computeHeatmap', () => {
   it('returns null winRate when fewer than 10 scenarios', () => {
     // Very short history: only ~2 years of data → short holding periods might get a cell
     // but the 20-year holding period cell will definitely have null winRate
-    const n = 3 * 52 + 1   // 3 years — not enough for 20-year holding
+    const n = 3 * 52 + 1   // 3 years, not enough for 20-year holding
     const dates = makeDates('2020-01-01', n)
     const prices = makePrices(dates, flatPrices(100, n))
     const matrix = computeHeatmap(
@@ -678,7 +678,7 @@ describe('computeHoldingCost', () => {
     }
   })
 
-  // Regression: ISSUE-002 — narrative endings must reconcile with the shown diff
+  // Regression: ISSUE-002, narrative endings must reconcile with the shown diff
   // Found by /qa on 2026-08-14
   // Report: .gstack/qa-reports/qa-report-localhost-5173-2026-08-14.md
   it('DCA về đích suy từ LS + chênh lệch, khớp đúng con số chênh hiển thị', () => {

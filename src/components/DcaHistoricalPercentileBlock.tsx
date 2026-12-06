@@ -111,7 +111,7 @@ function DcaHistoricalPercentileBlockImpl({ portfolios }: Props) {
                             })}
                           </span>
                         </>
-                      ) : '—'}
+                      ) : 'n/a'}
                     </td>
                   )
                 })}

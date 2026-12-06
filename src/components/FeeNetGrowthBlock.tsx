@@ -111,14 +111,14 @@ function FeeNetGrowthBlockImpl({ funds, metadata, startDate, endDate }: Props) {
             {rows.map(r => (
               <tr key={r.id}>
                 <td><span className="perf-dot" style={{ background: r.color }} />{r.name}</td>
-                <td>{r.known?.management != null ? `${rate(r.known.management)}%` : '—'}</td>
-                <td>{r.result ? `${rate(r.result.buyPct)}%` : '—'}</td>
-                <td>{r.result ? `${rate(r.result.sellPct)}%` : '—'}</td>
+                <td>{r.known?.management != null ? `${rate(r.known.management)}%` : 'n/a'}</td>
+                <td>{r.result ? `${rate(r.result.buyPct)}%` : 'n/a'}</td>
+                <td>{r.result ? `${rate(r.result.sellPct)}%` : 'n/a'}</td>
                 <td>{pct(r.gross)}</td>
                 <td className={r.result ? (r.result.net >= 0 ? 'dca-profit' : 'dca-loss') : undefined}>
-                  {r.result ? <strong>{pct(r.result.net)}</strong> : '—'}
+                  {r.result ? <strong>{pct(r.result.net)}</strong> : 'n/a'}
                 </td>
-                <td>{r.result ? `−${dec(r.result.drag * 100, 2)}` : '—'}</td>
+                <td>{r.result ? `−${dec(r.result.drag * 100, 2)}` : 'n/a'}</td>
                 <td title={r.result && r.result.netAnnualized === null ? t('dcaStats.shortPeriod') : undefined}>
                   {r.result && r.result.netAnnualized !== null ? pct(r.result.netAnnualized) : ''}
                 </td>
@@ -137,9 +137,9 @@ function FeeNetGrowthBlockImpl({ funds, metadata, startDate, endDate }: Props) {
               {r.hasSchedule ? (
                 <>
                   {': '}
-                  {t('fee.sched.buy')} {r.buy.length > 0 ? r.buy.map(b => `${rate(b.rate)}%`).filter((v, i, a) => a.indexOf(v) === i).join(' / ') : '—'}
+                  {t('fee.sched.buy')} {r.buy.length > 0 ? r.buy.map(b => `${rate(b.rate)}%`).filter((v, i, a) => a.indexOf(v) === i).join(' / ') : 'n/a'}
                   {' · '}
-                  {t('fee.sched.sell')} {r.sell.length > 0 ? describeSellTiers(r.sell, t('fee.monthUnit'), rate) : '—'}
+                  {t('fee.sched.sell')} {r.sell.length > 0 ? describeSellTiers(r.sell, t('fee.monthUnit'), rate) : 'n/a'}
                   {r.known?.performance ? ` · ${t('fee.sched.perf')} ${rate(r.known.performance)}%` : ''}
                   {r.estimated ? ` (${t('fee.estimated')})` : ''}
                 </>

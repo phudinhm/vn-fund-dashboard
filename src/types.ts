@@ -1,7 +1,7 @@
 import type { CALCULATOR_IDS } from './constants'
 import type { TabId } from './tabRegistry'
 
-/** Price data point (date, price) — used for both raw daily CSV rows and any resampled/aligned series */
+/** Price data point (date, price), used for both raw daily CSV rows and any resampled/aligned series */
 export interface PricePoint {
   date: string // YYYY-MM-DD
   price: number
@@ -50,7 +50,7 @@ export interface ReturnPoint {
 export interface FundMeta {
   id: string
   name_vi: string
-  /** Bản dịch tiếng Anh, dịch tay để đúng nghĩa — không phải mọi quỹ đều có
+  /** Bản dịch tiếng Anh, dịch tay để đúng nghĩa, không phải mọi quỹ đều có
    *  (quỹ mới do audit workflow tự thêm thì chưa), dùng fundDisplayName() để
    *  tự rơi về name_vi khi thiếu. */
   name_en?: string

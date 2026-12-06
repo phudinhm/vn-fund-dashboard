@@ -5,7 +5,7 @@ const STORAGE_KEY = 'watchlist_v1'
 
 /**
  * Store nằm ngoài React, chia sẻ giữa mọi component gọi useWatchlist() cùng
- * lúc (vd nút sao trong FundSelector và danh sách trong tab Theo Dõi) — đổi ở
+ * lúc (vd nút sao trong FundSelector và danh sách trong tab Theo Dõi), đổi ở
  * đâu cũng phản ánh ngay ở chỗ khác, không cần prop drilling.
  */
 let ids: string[] = loadLS<string[]>(STORAGE_KEY, [])

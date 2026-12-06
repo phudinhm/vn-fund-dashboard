@@ -23,7 +23,7 @@ Dashboard so sánh hiệu suất các quỹ đầu tư mở (cổ phiếu, trái
 ### So Sánh quỹ
 - Chọn quỹ để so sánh song song
 - Chỉ số: CAGR, sụt giảm tối đa (max drawdown), rolling returns trung bình, tỷ lệ thắng theo năm
-- Biểu đồ: lợi nhuận tích lũy, drawdown, lợi nhuận theo năm, rolling returns (6T–48T)
+- Biểu đồ: lợi nhuận tích lũy, drawdown, lợi nhuận theo năm, rolling returns (6T-48T)
 - Lọc theo khoảng thời gian: 6 tháng, 1 năm, 3 năm, YTD, tất cả, hoặc tùy chỉnh
 
 ### Mô Phỏng danh mục
@@ -38,8 +38,8 @@ Dashboard so sánh hiệu suất các quỹ đầu tư mở (cổ phiếu, trái
 
 ### Lump Sum vs DCA
 - So sánh hai chiến lược triển khai vốn: đầu tư một lần (Lump Sum) và rải đều định kỳ (DCA)
-- Phân tích rolling trên toàn bộ lịch sử — mỗi ngày hợp lệ là một kịch bản độc lập
-- Heatmap xác suất chiến thắng theo thời gian nắm giữ (2–20 năm) × thời gian DCA (3–18 tháng)
+- Phân tích rolling trên toàn bộ lịch sử, mỗi ngày hợp lệ là một kịch bản độc lập
+- Heatmap xác suất chiến thắng theo thời gian nắm giữ (2-20 năm) × thời gian DCA (3-18 tháng)
 - Biểu đồ phân bố kết quả và 5 kịch bản percentile (rất xấu → rất tốt)
 
 ## Dữ liệu
@@ -124,7 +124,7 @@ Dashboard so sánh hiệu suất các quỹ đầu tư mở (cổ phiếu, trái
 
 ### Chỉ số (benchmark)
 
-Dùng để so sánh hiệu suất quỹ với thị trường chung — chọn như một tài sản bình thường ở bất kỳ tab nào.
+Dùng để so sánh hiệu suất quỹ với thị trường chung, chọn như một tài sản bình thường ở bất kỳ tab nào.
 
 | Mã | Tên |
 |---------|---------|
@@ -135,4 +135,13 @@ Dùng để so sánh hiệu suất quỹ với thị trường chung — chọn 
 ### Nguồn dữ liệu
 - **Quỹ mở:** [fmarket.vn](https://fmarket.vn) API
 - **ETF & chỉ số:** [vnstock](https://github.com/thinh-vu/vnstock) (nguồn VCI)
-- **Cập nhật:** GitHub Actions chạy tự động 18:00 (giờ VN), thứ 2–6
+- **Cập nhật:** GitHub Actions chạy tự động 18:00 (giờ VN), thứ 2-6
+
+## Bố cục, ngôn ngữ và phân tích mới
+
+- Ngôn ngữ: English (mặc định), Tiếng Việt và Deutsch. Chuyển ở góc trên bên phải, lựa chọn được lưu trong trình duyệt. Chuỗi thiếu bản dịch tự rơi về English.
+- Điều hướng chia 4 nhóm có thể thu gọn: Khám phá, Mô phỏng, Kế hoạch, Tra cứu. URL của từng tab giữ nguyên.
+- Tab So Sánh sắp theo thứ tự quyết định: Tổng quan, Tăng trưởng, Rủi ro, Độ ổn định, Đa dạng hoá, Chi phí, Kết luận. Mỗi mục thu gọn được, có thanh mục lục dính và lưu trạng thái mở/đóng.
+- Phân tích mới: bảng điểm điều chỉnh theo rủi ro (Sharpe, Sortino, Calmar, up/down capture, tháng dương, năm tốt nhất và tệ nhất) cùng khối kết luận trả lời trước.
+- Chuyển động tôn trọng `prefers-reduced-motion`.
+- Tài liệu Phương pháp chỉ có tiếng Việt và tiếng Anh. Bản Deutsch hiển thị bản tiếng Anh kèm ghi chú.

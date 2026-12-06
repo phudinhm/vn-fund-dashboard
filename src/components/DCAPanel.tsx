@@ -91,7 +91,7 @@ interface DCAPortfolioResult {
   profitFactor: number | null
   investedSeries: { date: string; value: number }[]
   valueSeries: { date: string; value: number }[]
-  /** Toàn bộ cashflows (âm = nạp tiền, dòng cuối dương = finalValue) — dùng để tính MWRR theo từng năm */
+  /** Toàn bộ cashflows (âm = nạp tiền, dòng cuối dương = finalValue), dùng để tính MWRR theo từng năm */
   cashflows: { date: string; amount: number }[]
   /**
    * Inputs để re-run simulation cho các biến thể hành vi (panic-stop, skip months...).
@@ -102,11 +102,11 @@ interface DCAPortfolioResult {
     slots: DCASlot[]
     params: { initialAmount: number; cashflowAmount: number; cashflowFreq: DCAFrequency }
     rebalFreq: RebalanceFrequency
-    /** Giá "bán ra" cho các slot là quỹ 2-giá (vàng) — xem simulateDCA's purchasePrices option. */
+    /** Giá "bán ra" cho các slot là quỹ 2-giá (vàng), xem simulateDCA's purchasePrices option. */
     purchasePrices: Map<string, PricePoint[]>
   } | null
   /**
-   * Shadow simulation cổ tức trên RAW NAV — số tiền thật, số ccq thật nhà
+   * Shadow simulation cổ tức trên RAW NAV, số tiền thật, số ccq thật nhà
    * đầu tư nhận được trong kỳ. Rỗng nếu danh mục không chứa quỹ chia cổ tức.
    */
   dividendNarrative: DividendNarrativeStats[]
@@ -266,7 +266,7 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
     { value: savingsAssetId(DEFAULT_SAVINGS_RATE), label: savingsOptionLabel(language) },
   ], [visibleFunds, language])
 
-  // Quỹ 2-giá (mua/bán khác nhau, vd vàng miếng SJC) — xem giải thích ở
+  // Quỹ 2-giá (mua/bán khác nhau, vd vàng miếng SJC), xem giải thích ở
   // purchasePriceData phía trên.
   const dualPriceFundIds = useMemo(() =>
     new Set(funds.filter(f => f.type === 'gold').map(f => f.id)),
@@ -486,14 +486,14 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
       if (!prices) return null
       allFilteredPrices.set(fundId, prices.filter(pt => pt.date >= globalStart && pt.date <= globalEnd))
       // Raw cho shadow dividend simulation; nếu chưa load thì skip narrative
-      // bằng cách để map rỗng — trackDividendNarrative sẽ trả [] an toàn.
+      // bằng cách để map rỗng, trackDividendNarrative sẽ trả [] an toàn.
       const rawPrices = rawFundData.get(fundId)
       if (rawPrices) {
         allFilteredRawPrices.set(fundId, rawPrices.filter(pt => pt.date >= globalStart && pt.date <= globalEnd))
       }
-      // Giá "bán ra" — chỉ khác với giá định giá (fundData) ở quỹ 2-giá (vàng).
+      // Giá "bán ra", chỉ khác với giá định giá (fundData) ở quỹ 2-giá (vàng).
       // QUAN TRỌNG: phải có entry cho MỌI fundId (fallback về `prices` nếu quỹ
-      // không có giá bán riêng), không chỉ riêng vàng — nếu không, map này có
+      // không có giá bán riêng), không chỉ riêng vàng, nếu không, map này có
       // ít fundId hơn allFilteredPrices, alignFundsToCommonGridDaily sẽ merge
       // lưới ngày khác nhau giữa 2 map, khiến vàng thiếu giá đúng ngày cần mua
       // khi so sánh chung với quỹ khác (portfolio khác) → NaN.
@@ -612,10 +612,10 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
   const dataError = Array.from(errors.values())[0] ?? null
   const isLoading = loading || !dividendsReady
 
-  // Memo hóa để giữ reference ổn định — nếu không, các block hiển thị kết quả
+  // Memo hóa để giữ reference ổn định, nếu không, các block hiển thị kết quả
   // bên dưới (đã bọc React.memo) sẽ vẫn re-render + tính toán lại mỗi khi gõ
   // số vào ô nào đó trong panel này, dù kết quả DCA chưa thực sự đổi (chỉ đổi
-  // sau khi bấm "Chạy DCA" — tức khi `results` đổi reference).
+  // sau khi bấm "Chạy DCA", tức khi `results` đổi reference).
   const validResults = useMemo(
     () => results?.filter(r => r.cumulative.length > 0) ?? [],
     [results],
@@ -696,13 +696,13 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
   )), [committed])
 
   // Fund IDs cho DataQualityBlock: lấy từ portfolios ĐANG NHẬP (live state), không
-  // đợi committed — để cảnh báo chất lượng dữ liệu hiện ra ngay khi chọn quỹ, trước
+  // đợi committed, để cảnh báo chất lượng dữ liệu hiện ra ngay khi chọn quỹ, trước
   // cả khi bấm "Chạy DCA" (giống cách GoldLotWarningBlock đã làm ngay phía dưới).
   const dataQualityFundIds = useMemo(() => Array.from(new Set(
     portfolios.flatMap(p => p.slots.map(s => s.fundId).filter(Boolean)),
   )), [portfolios])
 
-  // Khoảng ngày thực tế đã dùng để backtest (giao của tất cả danh mục đã chạy) —
+  // Khoảng ngày thực tế đã dùng để backtest (giao của tất cả danh mục đã chạy),
   // chỉ có sau khi bấm "Chạy DCA"; trước đó DataQualityBlock vẫn hoạt động bình
   // thường, chỉ là chưa hiển thị dòng "khoảng so sánh thực tế đã căn chỉnh".
   const dataQualityAlignedRange = useMemo(() => {
@@ -770,12 +770,12 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
   })), [validResults])
 
   const projectionData = useMemo(() => validResults.map(r => {
-    // CAGR của danh mục (TWRR, tách khỏi thời điểm dòng tiền) — dùng làm base
+    // CAGR của danh mục (TWRR, tách khỏi thời điểm dòng tiền), dùng làm base
     // rate chiếu tương lai, KHÔNG dùng finalValue/totalInvested (bị kéo thấp
     // vì phần lớn vốn DCA chỉ mới nạp gần đây, chưa kịp sinh lời).
     const cagr = dcaCagr(r.cumulative)
     // Số tiền nạp mỗi tháng: quy đổi trực tiếp từ cashflowAmount/cashflowFreq
-    // NGƯỜI DÙNG ĐÃ NHẬP — không suy ra từ totalInvested/số tháng backtest,
+    // NGƯỜI DÙNG ĐÃ NHẬP, không suy ra từ totalInvested/số tháng backtest,
     // vì cách đó lẫn cả "Số tiền đầu tiên" (nạp 1 lần) vào trung bình, khiến
     // con số cao hơn mức nạp định kỳ thực tế.
     const params = r.simulationInputs!.params
@@ -904,7 +904,7 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
           </div>
         </div>
 
-        {/* DCA Cash Flow subsection — mặc định 0, tức là mô phỏng đầu tư 1 lần */}
+        {/* DCA Cash Flow subsection, mặc định 0, tức là mô phỏng đầu tư 1 lần */}
         <div className="dca-subsection">
           <h4 className="dca-subsection-title">{t('dca.cashflowTitle')}</h4>
           <p className="dca-subsection-hint">
@@ -1069,7 +1069,7 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
               <DcaRatioChart portfolios={ratioChartData} />
             )}
 
-            {/* Hiệu suất từng năm (Modified Dietz) — ngay dưới summary cards vì cùng
+            {/* Hiệu suất từng năm (Modified Dietz), ngay dưới summary cards vì cùng
                 trả lời câu hỏi "hiệu suất thực sự của tôi", trước khi đi vào giải thích chi tiết */}
             <EOYReturnsTable
               portfolios={journeyPortfolios}
@@ -1177,7 +1177,7 @@ function DCAPanelImpl({ funds, shareUrl, active }: Props) {
 // Memo hoá: App.tsx luôn mount cả 5 tab (ẩn bằng display:none), nên mỗi lần
 // chuyển tab hoặc đổi state ở tab khác đều khiến App re-render. Không memo,
 // component này (và toàn bộ chart bên trong) sẽ re-render/reconcile lại mỗi
-// lần đó dù props không đổi — với dữ liệu daily (nhiều điểm hơn tuần 5-7 lần)
+// lần đó dù props không đổi, với dữ liệu daily (nhiều điểm hơn tuần 5-7 lần)
 // chi phí này đủ lớn để gây "đơ" khi chuyển tab.
 export const DCAPanel = memo(DCAPanelImpl)
 

@@ -54,7 +54,7 @@ const GROUP_COLORS: Record<VariantGroup, string> = {
 
 /**
  * Nhãn của một biến thể, dựng từ group/offset/threshold thay vì lấy chuỗi dựng
- * sẵn trong util — để đổi ngôn ngữ là đổi luôn nhãn trên chart và trong bảng.
+ * sẵn trong util, để đổi ngôn ngữ là đổi luôn nhãn trên chart và trong bảng.
  */
 function useVariantLabel(): (v: VariantResult) => string {
   const t = useT()
@@ -160,7 +160,7 @@ function RebalanceSensitivityPanelImpl({ funds }: Props) {
     && Math.abs(totalWeight - 100) < 0.01
     && hasVariantSource
 
-  // "X năm qua" quy về from/to cụ thể tại thời điểm chạy — cùng cách với tab DCA
+  // "X năm qua" quy về from/to cụ thể tại thời điểm chạy, cùng cách với tab DCA
   function getEffectiveDates(): { from: string; to: string } {
     if (dateMode === 'years') {
       const now = new Date()
@@ -455,7 +455,7 @@ function RebalanceSensitivityPanelImpl({ funds }: Props) {
 
 export const RebalanceSensitivityPanel = memo(RebalanceSensitivityPanelImpl)
 
-/** Chấm nhỏ, mờ nhẹ — hàng trăm biến thể chồng lên nhau nên chấm to sẽ rối mắt. */
+/** Chấm nhỏ, mờ nhẹ, hàng trăm biến thể chồng lên nhau nên chấm to sẽ rối mắt. */
 function renderSmallDot(props: { cx?: number; cy?: number; fill?: string }) {
   const { cx, cy, fill } = props
   if (cx === undefined || cy === undefined) return <g />
@@ -678,8 +678,8 @@ function SensitivityResults({ result }: { result: NonNullable<ReturnType<typeof 
                     <td style={{ fontWeight: 600 }}>{dec(c.median * 100)}%</td>
                     <td>
                       {g.items.length > 1
-                        ? `${dec(c.min * 100)}% – ${dec(c.max * 100)}%`
-                        : '—'}
+                        ? `${dec(c.min * 100)}% to ${dec(c.max * 100)}%`
+                        : 'n/a'}
                     </td>
                     <td className="dca-loss">{dec(dd.median * 100, 1)}%</td>
                     <td>{dec(sd.median * 100, 1)}%</td>

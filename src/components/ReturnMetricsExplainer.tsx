@@ -36,7 +36,7 @@ interface Props {
 }
 
 function pct(v: number | null): string {
-  if (v === null) return '—'
+  if (v === null) return 'n/a'
   const x = v * 100
   return `${x >= 0 ? '+' : '−'}${Math.abs(x).toFixed(2)}%`
 }
@@ -104,7 +104,7 @@ function MetricCards({ example, vi }: { example: ExplainerPortfolio | null; vi: 
   const card = (name: string, value: number | null, question: ReactNode, highlight?: boolean) => (
     <div className={`dca-explainer-metric${highlight ? ' dca-explainer-metric--highlight' : ''}`}>
       <div className="dca-explainer-metric-name">{name}</div>
-      <div className="dca-explainer-metric-val">{value === null ? '—' : `${pct(value)}${vi ? '/năm' : '/yr'}`}</div>
+      <div className="dca-explainer-metric-val">{value === null ? 'n/a' : `${pct(value)}${vi ? '/năm' : '/yr'}`}</div>
       <div className="dca-explainer-metric-desc">{question}</div>
     </div>
   )

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-// @ts-expect-error — script thuần JS, không có khai báo kiểu
+// @ts-expect-error, script thuần JS, không có khai báo kiểu
 import { extractProfile, buildHouseProfiles, msToIsoDate, num } from '../../scripts/fundProfile.mjs'
 
 const row = {

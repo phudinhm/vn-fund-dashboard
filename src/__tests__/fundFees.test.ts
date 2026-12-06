@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-// @ts-expect-error — script thuần JS, không có khai báo kiểu
+// @ts-expect-error, script thuần JS, không có khai báo kiểu
 import { extractFees } from '../../scripts/fundFees.mjs'
 
 const op = (code: string) => ({ code })

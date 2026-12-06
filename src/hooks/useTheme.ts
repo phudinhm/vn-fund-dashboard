@@ -13,7 +13,7 @@ function applyTheme(t: Theme) {
   if (typeof document !== 'undefined') document.documentElement.setAttribute('data-theme', t)
 }
 
-/** Store ngoài React (giống useWatchlist) — set data-theme lên <html> ngay lúc
+/** Store ngoài React (giống useWatchlist), set data-theme lên <html> ngay lúc
  *  module load, trước cả render đầu tiên, để tránh nháy sáng/tối khi vào trang. */
 let theme: Theme = loadLS<Theme>(STORAGE_KEY, systemPrefersDark() ? 'dark' : 'light')
 applyTheme(theme)

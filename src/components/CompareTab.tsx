@@ -1,4 +1,4 @@
-import { memo, useMemo } from 'react'
+import { memo, useMemo, useState } from 'react'
 import { useMultiFundSeries } from '../hooks/useFundData'
 import { useMultiComparison } from '../hooks/useCalculations'
 import { FundSelector } from './FundSelector'
@@ -16,9 +16,13 @@ import { DividendNotice } from './DividendNotice'
 import { FeeNetGrowthBlock } from './FeeNetGrowthBlock'
 import { DateRangePicker } from './DateRangePicker'
 import { ShareButton } from './ShareButton'
+import { SectionGroup } from './SectionGroup'
+import { SectionIndex, type SectionIndexItem } from './SectionIndex'
+import { TakeawaysBlock } from './TakeawaysBlock'
+import { ScorecardBlock } from './ScorecardBlock'
 import { FUND_COLORS } from '../constants'
 import { assetDisplayName, isSavingsAssetId } from '../utils/savingsAsset'
-import { useT } from '../i18n'
+import { useT, type TranslationKey } from '../i18n'
 import type { ChartSeries, FundMeta } from '../types'
 
 interface Props {
@@ -34,9 +38,9 @@ interface Props {
 }
 
 /**
- * Tab "So Sánh" — tách riêng khỏi App.tsx để có thể React.memo. App.tsx luôn
+ * Tab "So Sánh", tách riêng khỏi App.tsx để có thể React.memo. App.tsx luôn
  * mount cả 5 tab (ẩn bằng display:none), nên nếu tab này còn nằm inline
- * trong App(), nó sẽ re-render/reconcile lại mỗi khi chuyển sang tab khác —
+ * trong App(), nó sẽ re-render/reconcile lại mỗi khi chuyển sang tab khác,
  * dù không phải tab đang hiển thị.
  */
 function CompareTabImpl({
@@ -44,6 +48,10 @@ function CompareTabImpl({
   onChangeFunds, onChangeDateFrom, onChangeDateTo, onChangeRollingPeriod,
 }: Props) {
   const t = useT()
+  // Mốc tham chiếu của up/down capture và lãi suất phi rủi ro của Sharpe/Sortino.
+  // Chỉ là lựa chọn xem số liệu nên giữ cục bộ, không đưa vào URL chia sẻ.
+  const [benchmarkIndex, setBenchmarkIndex] = useState(0)
+  const [riskFreePct, setRiskFreePct] = useState(0)
   const dualPriceFundIds = useMemo(
     () => new Set(metadata.filter(m => m.type === 'gold').map(m => m.id)),
     [metadata],
@@ -201,64 +209,125 @@ function CompareTabImpl({
         </div>
       )}
 
-      {comparison.status === 'ready' && (
-        <>
-          <DividendNotice fundIds={funds} />
+      {comparison.status === 'ready' && (() => {
+        const result = comparison.data
+        const names = result.funds.map(f => assetDisplayName(f.id))
+        const bench = Math.min(benchmarkIndex, result.funds.length - 1)
+        const multi = result.funds.length >= 2
 
-          {/* Tiết kiệm ngân hàng không có nguồn dữ liệu nào để mà kiểm tra chất
-              lượng: chuỗi giá sinh tại chỗ nên luôn "đủ ngày, mới tinh". Đưa nó
-              vào bảng này chỉ tạo cảm giác an tâm giả, nên loại thẳng ra. */}
-          <DataQualityBlock
-            fundIds={funds.filter(id => !isSavingsAssetId(id))}
-            fundData={fundData}
-            colors={FUND_COLORS}
-            dateFrom={dateFrom}
-            dateTo={dateTo}
-            alignedStart={comparison.data.startDate}
-            alignedEnd={comparison.data.endDate}
-          />
+        // Thứ tự theo câu hỏi người dùng đặt ra: kết luận -> tăng bao nhiêu ->
+        // sụt thế nào -> có đều không -> có đa dạng hoá không -> mất bao nhiêu phí
+        // -> giải thích bằng lời. Cụm rỗng (không đủ dữ liệu) không có trong mục lục.
+        const groups: { id: string; title: TranslationKey; hint: TranslationKey; show: boolean }[] = [
+          { id: 'cmp-overview', title: 'cmp.group.overview', hint: 'cmp.group.overview.hint', show: true },
+          { id: 'cmp-growth', title: 'cmp.group.growth', hint: 'cmp.group.growth.hint', show: true },
+          { id: 'cmp-risk', title: 'cmp.group.risk', hint: 'cmp.group.risk.hint', show: true },
+          { id: 'cmp-consistency', title: 'cmp.group.consistency', hint: 'cmp.group.consistency.hint', show: true },
+          { id: 'cmp-diversify', title: 'cmp.group.diversify', hint: 'cmp.group.diversify.hint', show: multi },
+          { id: 'cmp-cost', title: 'cmp.group.cost', hint: 'cmp.group.cost.hint', show: feeFunds.length > 0 },
+          { id: 'cmp-verdict', title: 'cmp.group.verdict', hint: 'cmp.group.verdict.hint', show: multi },
+        ]
+        const visible = groups.filter(g => g.show)
+        const stepOf = (id: string) => visible.findIndex(g => g.id === id) + 1
+        const group = (id: string, children: React.ReactNode) => {
+          const g = groups.find(x => x.id === id)!
+          return (
+            <SectionGroup id={id} storageKey={`cmp.${id}`} step={stepOf(id)} title={t(g.title)} hint={t(g.hint)}>
+              {children}
+            </SectionGroup>
+          )
+        }
+        const indexItems: SectionIndexItem[] = visible.map(g => ({ id: g.id, label: t(g.title), storageKey: `cmp.${g.id}` }))
 
-          <KPICards funds={kpiFunds} />
+        return (
+          <>
+            <DividendNotice fundIds={funds} />
 
-          <FeeNetGrowthBlock
-            funds={feeFunds}
-            metadata={metadata}
-            startDate={comparison.data.startDate}
-            endDate={comparison.data.endDate}
-          />
+            {/* Tiết kiệm ngân hàng không có nguồn dữ liệu nào để mà kiểm tra chất
+                lượng: chuỗi giá sinh tại chỗ nên luôn "đủ ngày, mới tinh". Đưa nó
+                vào bảng này chỉ tạo cảm giác an tâm giả, nên loại thẳng ra. */}
+            <DataQualityBlock
+              fundIds={funds.filter(id => !isSavingsAssetId(id))}
+              fundData={fundData}
+              colors={FUND_COLORS}
+              dateFrom={dateFrom}
+              dateTo={dateTo}
+              alignedStart={result.startDate}
+              alignedEnd={result.endDate}
+            />
 
-          <AssetPriceChart series={priceSeries} metadata={metadata} />
+            <SectionIndex items={indexItems} label={t('cmp.index.label')} />
 
-          <CumulativeReturnChart series={chartSeries} />
+            {group('cmp-overview', (
+              <>
+                <TakeawaysBlock
+                  funds={result.funds}
+                  names={names}
+                  startDate={result.startDate}
+                  endDate={result.endDate}
+                  benchmarkIndex={bench}
+                  riskFreePct={riskFreePct}
+                />
+                <KPICards funds={kpiFunds} />
+                <ScorecardBlock
+                  funds={result.funds}
+                  names={names}
+                  colors={FUND_COLORS}
+                  benchmarkIndex={bench}
+                  onBenchmarkChange={setBenchmarkIndex}
+                  riskFreePct={riskFreePct}
+                  onRiskFreeChange={setRiskFreePct}
+                />
+              </>
+            ))}
 
-          <DrawdownChart series={drawdownSeries} />
+            {group('cmp-growth', (
+              <>
+                <CumulativeReturnChart series={chartSeries} />
+                <AssetPriceChart series={priceSeries} metadata={metadata} />
+              </>
+            ))}
 
-          <YearlyPerformanceChart series={yearlySeries} />
+            {group('cmp-risk', <DrawdownChart series={drawdownSeries} />)}
 
-          <MonthlyHeatmap series={monthlySeries} />
+            {group('cmp-consistency', (
+              <>
+                <YearlyPerformanceChart series={yearlySeries} />
+                <MonthlyHeatmap series={monthlySeries} />
+                <RollingReturnChart
+                  series={rollingSeries}
+                  period={rollingPeriod}
+                  availablePeriods={result.availableRollingPeriods}
+                  onPeriodChange={onChangeRollingPeriod}
+                />
+              </>
+            ))}
 
-          <RollingReturnChart
-            series={rollingSeries}
-            period={rollingPeriod}
-            availablePeriods={comparison.data.availableRollingPeriods}
-            onPeriodChange={onChangeRollingPeriod}
-          />
+            {/* Đa dạng hoá thật hay chỉ trên danh nghĩa: các quỹ có đi cùng nhịp không. */}
+            {multi && group('cmp-diversify', (
+              <CorrelationBlock funds={result.funds} colors={FUND_COLORS} displayName={assetDisplayName} />
+            ))}
 
-          {/* Đa dạng hoá thật hay chỉ trên danh nghĩa: các quỹ có đi cùng nhịp không. */}
-          <CorrelationBlock
-            funds={comparison.data.funds}
-            colors={FUND_COLORS}
-            displayName={assetDisplayName}
-          />
+            {feeFunds.length > 0 && group('cmp-cost', (
+              <FeeNetGrowthBlock
+                funds={feeFunds}
+                metadata={metadata}
+                startDate={result.startDate}
+                endDate={result.endDate}
+              />
+            ))}
 
-          <CompareStoryBlock
-            funds={storyFunds}
-            colors={FUND_COLORS}
-            startDate={comparison.data.startDate}
-            endDate={comparison.data.endDate}
-          />
-        </>
-      )}
+            {multi && group('cmp-verdict', (
+              <CompareStoryBlock
+                funds={storyFunds}
+                colors={FUND_COLORS}
+                startDate={result.startDate}
+                endDate={result.endDate}
+              />
+            ))}
+          </>
+        )
+      })()}
     </>
   )
 }
