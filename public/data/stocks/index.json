@@ -4,79 +4,79 @@
   "name": "ACB",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 20100.0
+  "last": "2026-12-08",
+  "last_price": 20000.0
  },
  {
   "ticker": "BID",
   "name": "BIDV",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 29350.0
+  "last": "2026-12-08",
+  "last_price": 24500.0
  },
  {
   "ticker": "CTG",
   "name": "VietinBank",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 30150.0
+  "last": "2026-12-08",
+  "last_price": 29750.0
  },
  {
   "ticker": "DGC",
   "name": "Hóa chất Đức Giang",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 33800.0
+  "last": "2026-12-08",
+  "last_price": 33050.0
  },
  {
   "ticker": "FPT",
   "name": "FPT",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 47250.0
+  "last": "2026-12-08",
+  "last_price": 47850.0
  },
  {
   "ticker": "GAS",
   "name": "PV Gas",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 71500.0
+  "last": "2026-12-08",
+  "last_price": 72900.0
  },
  {
   "ticker": "GVR",
   "name": "Cao su Việt Nam",
   "basis": "adjusted",
   "first": "2018-03-21",
-  "last": "2026-12-07",
-  "last_price": 28800.0
+  "last": "2026-12-08",
+  "last_price": 29200.0
  },
  {
   "ticker": "HDB",
   "name": "HDBank",
   "basis": "adjusted",
   "first": "2018-01-05",
-  "last": "2026-12-07",
-  "last_price": 20850.0
+  "last": "2026-12-08",
+  "last_price": 20600.0
  },
  {
   "ticker": "HPG",
   "name": "Hòa Phát",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 20100.0
+  "last": "2026-12-08",
+  "last_price": 19700.0
  },
  {
   "ticker": "MBB",
   "name": "MB Bank",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
+  "last": "2026-12-08",
   "last_price": 18450.0
  },
  {
@@ -84,159 +84,159 @@
   "name": "Masan",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 67400.0
+  "last": "2026-12-08",
+  "last_price": 67000.0
  },
  {
   "ticker": "MWG",
   "name": "Thế Giới Di Động",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 68700.0
+  "last": "2026-12-08",
+  "last_price": 69100.0
  },
  {
   "ticker": "PLX",
   "name": "Petrolimex",
   "basis": "adjusted",
   "first": "2017-04-21",
-  "last": "2026-12-07",
-  "last_price": 30150.0
+  "last": "2026-12-08",
+  "last_price": 29900.0
  },
  {
   "ticker": "PNJ",
   "name": "PNJ",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 11850.0
+  "last": "2026-12-08",
+  "last_price": 11100.0
  },
  {
   "ticker": "POW",
   "name": "PV Power",
   "basis": "adjusted",
   "first": "2018-03-06",
-  "last": "2026-12-07",
-  "last_price": 13000.0
+  "last": "2026-12-08",
+  "last_price": 12900.0
  },
  {
   "ticker": "REE",
   "name": "REE",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 44050.0
+  "last": "2026-12-08",
+  "last_price": 43300.0
  },
  {
   "ticker": "SAB",
   "name": "Sabeco",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 44250.0
+  "last": "2026-12-08",
+  "last_price": 44100.0
  },
  {
   "ticker": "SHB",
   "name": "SHB",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 10200.0
+  "last": "2026-12-08",
+  "last_price": 10100.0
  },
  {
   "ticker": "SSI",
   "name": "SSI",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 18600.0
+  "last": "2026-12-08",
+  "last_price": 18050.0
  },
  {
   "ticker": "STB",
   "name": "Sacombank",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 71900.0
+  "last": "2026-12-08",
+  "last_price": 70500.0
  },
  {
   "ticker": "TCB",
   "name": "Techcombank",
   "basis": "adjusted",
   "first": "2018-06-04",
-  "last": "2026-12-07",
-  "last_price": 21100.0
+  "last": "2026-12-08",
+  "last_price": 20850.0
  },
  {
   "ticker": "TPB",
   "name": "TPBank",
   "basis": "adjusted",
   "first": "2018-04-19",
-  "last": "2026-12-07",
-  "last_price": 12300.0
+  "last": "2026-12-08",
+  "last_price": 12200.0
  },
  {
   "ticker": "VCB",
   "name": "Vietcombank",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 49650.0
+  "last": "2026-12-08",
+  "last_price": 47700.0
  },
  {
   "ticker": "VHM",
   "name": "Vinhomes",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 52900.0
+  "last": "2026-12-08",
+  "last_price": 52000.0
  },
  {
   "ticker": "VIB",
   "name": "VIB",
   "basis": "adjusted",
   "first": "2017-01-09",
-  "last": "2026-12-07",
-  "last_price": 13050.0
+  "last": "2026-12-08",
+  "last_price": 12950.0
  },
  {
   "ticker": "VIC",
   "name": "Vingroup",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 237500.0
+  "last": "2026-12-08",
+  "last_price": 238500.0
  },
  {
   "ticker": "VJC",
   "name": "Vietjet",
   "basis": "adjusted",
   "first": "2017-02-28",
-  "last": "2026-12-07",
-  "last_price": 133100.0
+  "last": "2026-12-08",
+  "last_price": 132300.0
  },
  {
   "ticker": "VNM",
   "name": "Vinamilk",
   "basis": "adjusted",
   "first": "2016-12-08",
-  "last": "2026-12-07",
-  "last_price": 55300.0
+  "last": "2026-12-08",
+  "last_price": 54900.0
  },
  {
   "ticker": "VPB",
   "name": "VPBank",
   "basis": "adjusted",
   "first": "2017-08-17",
-  "last": "2026-12-07",
-  "last_price": 20150.0
+  "last": "2026-12-08",
+  "last_price": 19700.0
  },
  {
   "ticker": "VRE",
   "name": "Vincom Retail",
   "basis": "adjusted",
   "first": "2017-11-06",
-  "last": "2026-12-07",
-  "last_price": 23050.0
+  "last": "2026-12-08",
+  "last_price": 23100.0
  }
 ]

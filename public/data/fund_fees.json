@@ -263,7 +263,7 @@
  },
  {
   "code": "BVBF",
-  "management": 0.5,
+  "management": 0.75,
   "performance": null,
   "buy": [
    {
@@ -309,7 +309,7 @@
  },
  {
   "code": "BVFED",
-  "management": 1,
+  "management": 1.5,
   "performance": null,
   "buy": [
    {
