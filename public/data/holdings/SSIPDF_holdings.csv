@@ -10,3 +10,9 @@ date,stock_code,industry,weight_pct,asset_value,type_asset
 2026-10-01,DPR,Sản xuất Nhựa - Hóa chất,0.07,38000000,STOCK
 2026-10-01,IDC,Tiện ích,0.07,34200000,STOCK
 2026-10-01,ACB,Ngân hàng,0.04,21000000,STOCK
+2026-11-01,HDB,Ngân hàng,8.11,4247322200,STOCK
+2026-11-01,VNM,Thực phẩm - Đồ uống,0.1,54000000,STOCK
+2026-11-01,SAB,Thực phẩm - Đồ uống,0.09,44900000,STOCK
+2026-11-01,IDC,Tiện ích,0.07,35300000,STOCK
+2026-11-01,DPR,Sản xuất Nhựa - Hóa chất,0.06,33200000,STOCK
+2026-11-01,ACB,Ngân hàng,0.04,19600000,STOCK
