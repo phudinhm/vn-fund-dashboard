@@ -5,7 +5,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 19800.0
+  "last_price": 19700.0
  },
  {
   "ticker": "BID",
@@ -13,7 +13,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 24750.0
+  "last_price": 24550.0
  },
  {
   "ticker": "CTG",
@@ -29,7 +29,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 34000.0
+  "last_price": 33700.0
  },
  {
   "ticker": "FPT",
@@ -37,7 +37,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 48300.0
+  "last_price": 47750.0
  },
  {
   "ticker": "GAS",
@@ -45,7 +45,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 70600.0
+  "last_price": 70000.0
  },
  {
   "ticker": "GVR",
@@ -53,7 +53,7 @@
   "basis": "adjusted",
   "first": "2018-03-21",
   "last": "2026-12-16",
-  "last_price": 28250.0
+  "last_price": 28300.0
  },
  {
   "ticker": "HDB",
@@ -69,7 +69,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 20050.0
+  "last_price": 19900.0
  },
  {
   "ticker": "MBB",
@@ -77,7 +77,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 18300.0
+  "last_price": 18250.0
  },
  {
   "ticker": "MSN",
@@ -93,7 +93,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 70800.0
+  "last_price": 70400.0
  },
  {
   "ticker": "PLX",
@@ -117,7 +117,7 @@
   "basis": "adjusted",
   "first": "2018-03-06",
   "last": "2026-12-16",
-  "last_price": 12900.0
+  "last_price": 13050.0
  },
  {
   "ticker": "REE",
@@ -125,7 +125,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 45150.0
+  "last_price": 45100.0
  },
  {
   "ticker": "SAB",
@@ -141,7 +141,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 10250.0
+  "last_price": 10300.0
  },
  {
   "ticker": "SSI",
@@ -149,7 +149,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 18600.0
+  "last_price": 18500.0
  },
  {
   "ticker": "STB",
@@ -157,7 +157,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 70000.0
+  "last_price": 69600.0
  },
  {
   "ticker": "TCB",
@@ -165,7 +165,7 @@
   "basis": "adjusted",
   "first": "2018-06-04",
   "last": "2026-12-16",
-  "last_price": 20900.0
+  "last_price": 20750.0
  },
  {
   "ticker": "TPB",
@@ -181,7 +181,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 47350.0
+  "last_price": 47250.0
  },
  {
   "ticker": "VHM",
@@ -189,7 +189,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 57300.0
+  "last_price": 57000.0
  },
  {
   "ticker": "VIB",
@@ -197,7 +197,7 @@
   "basis": "adjusted",
   "first": "2017-01-09",
   "last": "2026-12-16",
-  "last_price": 12850.0
+  "last_price": 12950.0
  },
  {
   "ticker": "VIC",
@@ -205,7 +205,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 242800.0
+  "last_price": 243500.0
  },
  {
   "ticker": "VJC",
@@ -213,7 +213,7 @@
   "basis": "adjusted",
   "first": "2017-02-28",
   "last": "2026-12-16",
-  "last_price": 137700.0
+  "last_price": 134800.0
  },
  {
   "ticker": "VNM",
@@ -221,7 +221,7 @@
   "basis": "adjusted",
   "first": "2016-12-16",
   "last": "2026-12-16",
-  "last_price": 53900.0
+  "last_price": 53800.0
  },
  {
   "ticker": "VPB",
@@ -229,7 +229,7 @@
   "basis": "adjusted",
   "first": "2017-08-17",
   "last": "2026-12-16",
-  "last_price": 20000.0
+  "last_price": 19950.0
  },
  {
   "ticker": "VRE",
@@ -237,6 +237,6 @@
   "basis": "adjusted",
   "first": "2017-11-06",
   "last": "2026-12-16",
-  "last_price": 23300.0
+  "last_price": 23050.0
  }
 ]
