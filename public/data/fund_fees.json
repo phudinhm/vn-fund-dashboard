@@ -1704,7 +1704,7 @@
  },
  {
   "code": "PVBF",
-  "management": 0.5,
+  "management": 1,
   "performance": 1,
   "buy": [
    {
