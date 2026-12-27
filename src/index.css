@@ -17,11 +17,13 @@
  * prefers-color-scheme, xem khối "Dark mode" phía dưới.
  */
 :root {
-  --color-primary: #7c5cff;
-  --color-primary-dark: #5b3fe0;
-  --color-primary-fg: #ffffff;
-  --color-primary-light: #eeeaff;
-  --color-primary-border: #d4c9ff;
+  --color-primary: #14b8a6;
+  --color-primary-dark: #0f766e;
+  --color-primary-hover: #0d9488;
+  --color-primary-text: #0f766e;
+  --color-primary-fg: #04302b;
+  --color-primary-light: #e4faf6;
+  --color-primary-border: #8fe6d9;
   --color-secondary: #e11d48;
   --color-portfolio: #10b981;
   --color-baseline: #94a3b8;
@@ -35,7 +37,7 @@
   --radius: 14px;
   --radius-sm: 9px;
   --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
-  --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(124,92,255,0.12);
+  --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(20,184,166,0.16);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Motion tokens (transitions.dev): dùng cho pill trượt của tab nav, xem
      .tabs-pill. Đặt tên theo đúng thang của skill để tái dùng được cho các
@@ -47,11 +49,13 @@
 /* Dark mode: theo hệ thống (không ép data-theme) hoặc ép tay qua toggle. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-primary: #a58bff;
-    --color-primary-dark: #7c5cff;
+    --color-primary: #5eead4;
+    --color-primary-dark: #2dd4bf;
+    --color-primary-hover: #2dd4bf;
+    --color-primary-text: #5eead4;
     --color-primary-fg: #0b1633;
-    --color-primary-light: #2a2466;
-    --color-primary-border: #4a3fa0;
+    --color-primary-light: #123f4a;
+    --color-primary-border: #1f6f80;
     --color-secondary: #fb7185;
     --color-portfolio: #34d399;
     --color-baseline: #64748b;
@@ -63,16 +67,18 @@
     --color-border-subtle: #1b2b58;
     --color-winner: #34d399;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
-    --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(165,139,255,0.20);
+    --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(94,234,212,0.20);
   }
 }
 
 :root[data-theme="dark"] {
-  --color-primary: #a58bff;
-  --color-primary-dark: #7c5cff;
+  --color-primary: #5eead4;
+  --color-primary-dark: #2dd4bf;
+  --color-primary-hover: #2dd4bf;
+  --color-primary-text: #5eead4;
   --color-primary-fg: #0b1633;
-  --color-primary-light: #2a2466;
-  --color-primary-border: #4a3fa0;
+  --color-primary-light: #123f4a;
+  --color-primary-border: #1f6f80;
   --color-secondary: #fb7185;
   --color-portfolio: #34d399;
   --color-baseline: #64748b;
@@ -84,7 +90,7 @@
   --color-border-subtle: #1b2b58;
   --color-winner: #34d399;
   --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
-  --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(165,139,255,0.20);
+  --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(94,234,212,0.20);
 }
 
 body {
@@ -103,7 +109,7 @@ h1, h2, h3 {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ─── Interactive surfaces ────────────────────────
@@ -240,7 +246,7 @@ button:not(:disabled):active {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-primary), #818cf8 130%);
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8 130%);
   color: var(--color-primary-fg);
   display: flex;
   align-items: center;
@@ -248,7 +254,7 @@ button:not(:disabled):active {
   /* currentColor trong SVG lấy màu này, nên nét logo luôn tương phản với nền
      gradient ở cả theme sáng lẫn tối. */
   padding: 7px;
-  box-shadow: 0 4px 12px rgba(79,70,229,0.28);
+  box-shadow: 0 4px 12px rgba(20,184,166,0.30);
 }
 
 .app-header h1 {
@@ -322,7 +328,7 @@ button:not(:disabled):active {
   width: var(--lang-w);
   height: calc(100% - 6px);
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 35%, transparent);
   transform: translateX(calc(var(--lang-i, 0) * 100%));
   transition: transform var(--duration-fast) var(--ease-smooth-out);
@@ -412,7 +418,7 @@ button:not(:disabled):active {
 
 .category-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .category-btn-active {
@@ -506,11 +512,11 @@ button:not(:disabled):active {
 
 .fund-star-btn:hover {
   background: #fdf0ea;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .fund-star-btn-active {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .fund-selector-actions {
@@ -528,7 +534,7 @@ button:not(:disabled):active {
   border: 1px dashed var(--color-border);
   border-radius: 6px;
   background: none;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -583,7 +589,7 @@ button:not(:disabled):active {
 
 .preset-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .preset-btn-active {
@@ -678,7 +684,7 @@ button:not(:disabled):active {
   width: 0;
   height: 0;
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8);
   box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 35%, transparent);
   transform: translate(0, 0);
   transition: transform var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out), height var(--duration-fast) var(--ease-smooth-out);
@@ -979,7 +985,7 @@ button:not(:disabled):active {
 }
 
 .watchlist-compare-btn:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .watchlist-toolbar-note {
@@ -1087,7 +1093,7 @@ button:not(:disabled):active {
   padding: 6px 0;
   border: none;
   background: none;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -1640,7 +1646,7 @@ button:not(:disabled):active {
 
 .log-scale-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .log-scale-btn-active {
@@ -1852,7 +1858,7 @@ button:not(:disabled):active {
    cơ chế đánh dấu riêng chỉ để giữ đúng một class. */
 .money-amount-highlight,
 .money-machine-header h3 em {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 700;
   font-style: normal;
   padding: 0 4px;
@@ -1969,7 +1975,7 @@ button:not(:disabled):active {
 
 /* Icon lấy màu accent của khối chứa nó (xanh/đỏ/lục), cùng quy ước với
    .chart-takeaway-icon: giữ tín hiệu màu emoji cũ có, nhưng đúng bảng màu app. */
-.money-machine-takeaway .mm-takeaway-emoji { color: var(--color-primary); }
+.money-machine-takeaway .mm-takeaway-emoji { color: var(--color-primary-text); }
 .sleep-test-takeaway .mm-takeaway-emoji { color: #dc2626; }
 .winrate-takeaway .mm-takeaway-emoji { color: #16a34a; }
 
@@ -2291,7 +2297,7 @@ button:not(:disabled):active {
   flex-shrink: 0;
   display: inline-flex;
   padding-top: 1px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .dca-journey-takeaway-icon svg {
@@ -2519,7 +2525,7 @@ button:not(:disabled):active {
   display: inline-flex;
   flex-shrink: 0;
   padding-top: 1px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .dividend-notice-icon svg {
@@ -2528,7 +2534,7 @@ button:not(:disabled):active {
 }
 
 .dividend-notice-body strong {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ─── Dividend Block (DCDE reinvestment narrative) ─────────────────────────────── */
@@ -2844,7 +2850,7 @@ button:not(:disabled):active {
   border-left: 4px solid var(--color-primary);
 }
 .chart-takeaway--blue strong { color: var(--color-primary-dark); font-weight: 700; }
-.chart-takeaway--blue .chart-takeaway-icon { color: var(--color-primary); }
+.chart-takeaway--blue .chart-takeaway-icon { color: var(--color-primary-text); }
 
 /* ─── Section Divider (chapter break between chart groups) ─────────────────────── */
 
@@ -2995,7 +3001,7 @@ button:not(:disabled):active {
 
 .period-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .period-btn-active {
@@ -3079,7 +3085,7 @@ button:not(:disabled):active {
 }
 
 .dca-add-portfolio-btn:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-portfolio-grid {
@@ -3252,7 +3258,7 @@ button:not(:disabled):active {
 
 .portfolio-set-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ─── Portfolio Slots ────────────────────────── */
@@ -3393,7 +3399,7 @@ button:not(:disabled):active {
   background: none;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   transition: all 0.15s;
   margin-bottom: 16px;
@@ -3430,7 +3436,7 @@ button:not(:disabled):active {
 
 .share-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .share-btn-copied {
@@ -3456,7 +3462,7 @@ button:not(:disabled):active {
 }
 
 .sim-run-btn:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .sim-run-btn:disabled {
@@ -3625,7 +3631,7 @@ button:not(:disabled):active {
   border: none;
   padding: 4px 0;
   font-size: 0.95rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   text-align: left;
 }
@@ -4194,7 +4200,7 @@ button:not(:disabled):active {
 
 .dca-anchor-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   background: var(--color-primary-light);
 }
 
@@ -4545,7 +4551,7 @@ button:not(:disabled):active {
 }
 
 .lsdca-ls-color  { color: var(--color-winner); }
-.lsdca-dca-color { color: var(--color-primary); }
+.lsdca-dca-color { color: var(--color-primary-text); }
 
 .lsdca-stats-context {
   font-size: 0.78rem;
@@ -4850,13 +4856,13 @@ button:not(:disabled):active {
 
 .lsdca-cagr-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .lsdca-cagr-btn-active {
   background: var(--color-primary-light);
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
 }
 
@@ -4943,7 +4949,7 @@ button:not(:disabled):active {
 .lsdca-heatmap-compare-label {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   margin-bottom: 6px;
   padding: 4px 0;
   border-bottom: 2px solid var(--color-primary);
@@ -5385,7 +5391,7 @@ button:not(:disabled):active {
 
 .btc-contrib-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .btc-contrib-btn--active {
@@ -6160,7 +6166,7 @@ button:not(:disabled):active {
 }
 
 .dca-projection-btn--active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-projection-custom-input {
@@ -6899,7 +6905,7 @@ button:not(:disabled):active {
 }
 
 .dca-rolling-btn--active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-rolling-card {
@@ -7057,7 +7063,7 @@ button:not(:disabled):active {
 }
 
 .dca-mc-btn--active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-mc-custom {
@@ -7477,7 +7483,7 @@ button:not(:disabled):active {
   background: none;
   padding: 0;
   font-size: 0.82rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   text-decoration: underline;
   text-decoration-style: dashed;
@@ -7546,7 +7552,7 @@ button:not(:disabled):active {
 }
 
 .wow-event-title-btn[aria-expanded="true"] {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .wow-event-checkbox {
@@ -7637,7 +7643,7 @@ button:not(:disabled):active {
 }
 
 .wow-event-source:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   border-bottom-color: var(--color-primary);
 }
 
@@ -8210,7 +8216,7 @@ button:not(:disabled):active {
 }
 
 .overlap-stat--highlight .dca-journey-stat-value {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .overlap-table-card,
@@ -8312,7 +8318,7 @@ button:not(:disabled):active {
   font-size: 2.2rem;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .fund-analysis-delta {
@@ -8694,7 +8700,7 @@ button:not(:disabled):active {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 .adv-hero-eyebrow svg { width: 18px; height: 18px; }
 .adv-hero-title { margin: 8px 0 4px; font-size: 1.6rem; line-height: 1.2; color: var(--color-text); }
@@ -8741,7 +8747,7 @@ button:not(:disabled):active {
 .adv-alloc-amount { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
 .adv-alloc-amount span { font-size: 0.72rem; color: var(--color-text-muted); }
 
-.adv-deploy-headline { font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin: 4px 0; }
+.adv-deploy-headline { font-size: 1.25rem; font-weight: 700; color: var(--color-primary-text); margin: 4px 0; }
 .adv-deploy-sub { font-size: 0.86rem; font-weight: 600; margin-bottom: 8px; }
 .adv-deploy-why, .adv-deploy-basis { margin: 0 0 10px; font-size: 0.84rem; line-height: 1.55; color: var(--color-text-muted); }
 .adv-note { margin: 10px 0 0; font-size: 0.76rem; line-height: 1.5; color: var(--color-text-muted); }
@@ -8866,7 +8872,7 @@ button:not(:disabled):active {
   cursor: pointer;
 }
 .ffb-toggle:hover { border-color: var(--color-primary-border); }
-.ffb-toggle svg { width: 15px; height: 15px; color: var(--color-primary); }
+.ffb-toggle svg { width: 15px; height: 15px; color: var(--color-primary-text); }
 .ffb-badge {
   min-width: 18px;
   padding: 0 6px;
@@ -8889,7 +8895,7 @@ button:not(:disabled):active {
   border-radius: 999px;
   border: 1px solid var(--color-primary-border);
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font: inherit;
   font-size: 0.74rem;
   font-weight: 600;
@@ -8898,7 +8904,7 @@ button:not(:disabled):active {
 .ffb-tag span[aria-hidden] { width: 16px; height: 16px; line-height: 15px; text-align: center; border-radius: 50%; }
 .ffb-tag:hover span[aria-hidden] { background: color-mix(in srgb, var(--color-primary) 20%, transparent); }
 .ffb-tag svg { width: 12px; height: 12px; }
-.ffb-clear { background: none; border: none; color: var(--color-primary); font: inherit; font-size: 0.78rem; cursor: pointer; padding: 0 4px; margin-left: auto; }
+.ffb-clear { background: none; border: none; color: var(--color-primary-text); font: inherit; font-size: 0.78rem; cursor: pointer; padding: 0 4px; margin-left: auto; }
 .ffb-clear:hover { text-decoration: underline; }
 
 .ffb-body {
@@ -8972,7 +8978,7 @@ button:not(:disabled):active {
 .fee-amount { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--color-text-muted); }
 .fee-check { display: flex; align-items: center; gap: 6px; font-size: 0.86rem; cursor: pointer; padding-bottom: 8px; }
 .fee-schedule { margin-top: 12px; font-size: 0.82rem; }
-.fee-schedule summary { cursor: pointer; color: var(--color-primary); }
+.fee-schedule summary { cursor: pointer; color: var(--color-primary-text); }
 .fee-schedule ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; color: var(--color-text-muted); }
 .fee-lead { margin: 0 0 8px; }
 
@@ -8996,7 +9002,7 @@ button:not(:disabled):active {
 .rk-mixed td:nth-child(3) { text-align: left; }
 .rk-sorted { background: color-mix(in srgb, var(--color-primary) 7%, transparent); }
 .rk-th { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
-.rk-th:hover { color: var(--color-primary); }
+.rk-th:hover { color: var(--color-primary-text); }
 .rk-rank {
   display: inline-block;
   min-width: 24px;
@@ -9014,12 +9020,12 @@ button:not(:disabled):active {
 .rk-rank--3 { background: #c2713b; color: #fff; }
 .rk-cell { display: inline-flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
 .rk-cell em { font-style: normal; font-size: 0.68rem; color: var(--color-text-muted); }
-.rk-cell em.rk-top { color: var(--color-primary); font-weight: 700; }
+.rk-cell em.rk-top { color: var(--color-primary-text); font-weight: 700; }
 .rk-type { padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; background: var(--color-border-subtle); color: var(--color-text-muted); }
-.rk-type--bond { background: color-mix(in srgb, #6366f1 14%, transparent); color: #4f46e5; }
+.rk-type--bond { background: color-mix(in srgb, #0891b2 14%, transparent); color: #0e7490; }
 .rk-type--mutual_fund { background: color-mix(in srgb, #059669 14%, transparent); color: #047857; }
 .rk-type--etf { background: color-mix(in srgb, #0ea5e9 14%, transparent); color: #0369a1; }
-.rk-type--balanced { background: color-mix(in srgb, #8b5cf6 14%, transparent); color: #6d28d9; }
+.rk-type--balanced { background: color-mix(in srgb, #14b8a6 14%, transparent); color: #0f766e; }
 .rk-type--gold { background: color-mix(in srgb, #f59e0b 18%, transparent); color: #b45309; }
 .rk-type--crypto { background: color-mix(in srgb, #f97316 16%, transparent); color: #c2410c; }
 .rk-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
@@ -9474,7 +9480,7 @@ button:not(:disabled):active {
   overflow: hidden;
   padding: 22px 26px;
   border-radius: 20px;
-  background: linear-gradient(135deg, #0b1633, #23327a);
+  background: linear-gradient(135deg, #0b1633, #0e4d7a);
   color: #e8edff;
 }
 .takeaways-list::after {
@@ -9485,7 +9491,7 @@ button:not(:disabled):active {
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 40%, rgba(143,211,255,0.30) 0 28%, rgba(255,211,77,0.22) 29% 100%);
+  background: radial-gradient(circle at 40% 40%, rgba(94,234,212,0.32) 0 28%, rgba(255,211,77,0.22) 29% 100%);
   opacity: 0.55;
   pointer-events: none;
 }
@@ -9494,9 +9500,9 @@ button:not(:disabled):active {
 .takeaways-list .takeaways-dot,
 .takeaways-list .takeaways-item--good .takeaways-dot,
 .takeaways-list .takeaways-item--warn .takeaways-dot { background: #ffd34d; }
-:root[data-theme="dark"] .takeaways-list { background: linear-gradient(135deg, #1b2a6b, #4a35b8); }
+:root[data-theme="dark"] .takeaways-list { background: linear-gradient(135deg, #0f3b6b, #0e7490); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .takeaways-list { background: linear-gradient(135deg, #1b2a6b, #4a35b8); }
+  :root:not([data-theme="light"]) .takeaways-list { background: linear-gradient(135deg, #0f3b6b, #0e7490); }
 }
 @media (max-width: 640px) {
   .takeaways-list { padding: 18px; }

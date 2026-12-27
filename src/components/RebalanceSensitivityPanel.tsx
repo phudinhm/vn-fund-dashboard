@@ -44,7 +44,7 @@ const GROUP_COLORS: Record<VariantGroup, string> = {
   monthly: '#059669',
   bimonthly: '#10b981',
   quarterly: '#2563eb',
-  every4months: '#8b5cf6',
+  every4months: '#14b8a6',
   semiannual: '#d97706',
   yearly: '#dc2626',
   'band-abs': '#f59e0b',

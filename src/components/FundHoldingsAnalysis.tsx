@@ -42,7 +42,7 @@ interface PeriodOption {
 
 const ASSET_COLORS: Record<AssetType, string> = {
   STOCK: 'var(--color-primary)',
-  BOND: '#818cf8',
+  BOND: '#38bdf8',
   CASH: '#34d399',
   OTHER: '#94a3b8',
 }
@@ -54,10 +54,10 @@ const ASSET_LABEL_KEYS: Record<AssetType, TranslationKey> = {
   OTHER: 'fa.asset.other',
 }
 
-const INDUSTRY_COLORS = ['#3b82f6', '#f59e0b', '#059669', '#8b5cf6', '#ef4444', '#0ea5e9', '#f97316', '#64748b']
+const INDUSTRY_COLORS = ['#3b82f6', '#f59e0b', '#059669', '#14b8a6', '#ef4444', '#0ea5e9', '#f97316', '#64748b']
 const NAV_COLOR = '#0ea5e9'
 const DRAWDOWN_COLOR = '#dc2626'
-const CONCENTRATION_COLOR = '#8b5cf6'
+const CONCENTRATION_COLOR = '#14b8a6'
 
 const selectStyles = {
   control: (base: Record<string, unknown>) => ({

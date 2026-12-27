@@ -24,9 +24,9 @@ interface Props {
 /** Màu badge theo loại quỹ, tách riêng khỏi FundCategoryFilter (chỉ có nhãn, không màu). */
 const CATEGORY_COLORS: Record<FundMeta['type'], string> = {
   mutual_fund: 'var(--color-primary)',
-  bond: '#818cf8',
+  bond: '#38bdf8',
   balanced: '#34d399',
-  etf: '#8b5cf6',
+  etf: '#14b8a6',
   index: '#0ea5e9',
   crypto: '#f59e0b',
   gold: '#eab308',

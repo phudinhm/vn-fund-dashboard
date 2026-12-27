@@ -55,7 +55,7 @@ const REPORT_FUNDS = ['DCDS', 'DCBF', 'DCIP']
  *  để khớp tone button tab. */
 const ASSET_COLORS = {
   stock: 'var(--color-primary)',
-  bond: '#818cf8',
+  bond: '#38bdf8',
   cash: '#34d399',
   other: '#94a3b8',
 } as const
@@ -82,8 +82,8 @@ const UNITS_COLOR = '#64748b'
 const INVEST_COLOR = '#3b82f6'
 const FLOW_NAV_COLOR = '#f97316'
 const TURNOVER_COLOR = '#3b82f6'
-const INVESTOR_COLOR = '#8b5cf6'
-const OWNERSHIP_FMC_COLOR = '#6366f1'
+const INVESTOR_COLOR = '#14b8a6'
+const OWNERSHIP_FMC_COLOR = '#0891b2'
 const TOP10_COLOR = '#e11d48'
 const FOREIGN_COLOR = '#0ea5e9'
 const TOTAL_COST_COLOR = '#0ea5e9'
@@ -96,7 +96,7 @@ const AUM_AXIS_COLOR = '#3b82f6'
 const FLOW_AXIS_COLOR = '#f97316'
 
 /** Palette cho donut phân bổ ngành. */
-const INDUSTRY_COLORS = ['#3b82f6', '#f59e0b', '#059669', '#8b5cf6', '#ef4444', '#0ea5e9', '#f97316', '#64748b']
+const INDUSTRY_COLORS = ['#3b82f6', '#f59e0b', '#059669', '#14b8a6', '#ef4444', '#0ea5e9', '#f97316', '#64748b']
 
 /** Các section kết quả (kiểu tab DCA): bấm pill để chỉ hiện section đó. */
 const ANALYSIS_SECTIONS = [
