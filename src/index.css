@@ -17,25 +17,25 @@
  * prefers-color-scheme, xem khối "Dark mode" phía dưới.
  */
 :root {
-  --color-primary: #4f46e5;
-  --color-primary-dark: #4338ca;
+  --color-primary: #7c5cff;
+  --color-primary-dark: #5b3fe0;
   --color-primary-fg: #ffffff;
-  --color-primary-light: #eef2ff;
-  --color-primary-border: #c7d2fe;
+  --color-primary-light: #eeeaff;
+  --color-primary-border: #d4c9ff;
   --color-secondary: #e11d48;
   --color-portfolio: #10b981;
   --color-baseline: #94a3b8;
-  --color-bg: #f6f7fb;
+  --color-bg: #f4f7fb;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
+  --color-text: #0b1633;
   --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #eef1f6;
+  --color-border: #e6ebf3;
+  --color-border-subtle: #eef1f7;
   --color-winner: #10b981;
   --radius: 14px;
   --radius-sm: 9px;
   --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
-  --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(79,70,229,0.10);
+  --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(124,92,255,0.12);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Motion tokens (transitions.dev): dùng cho pill trượt của tab nav, xem
      .tabs-pill. Đặt tên theo đúng thang của skill để tái dùng được cho các
@@ -47,44 +47,44 @@
 /* Dark mode: theo hệ thống (không ép data-theme) hoặc ép tay qua toggle. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-primary: #818cf8;
-    --color-primary-dark: #6366f1;
-    --color-primary-fg: #0b1120;
-    --color-primary-light: #1e1b4b;
-    --color-primary-border: #3730a3;
+    --color-primary: #a58bff;
+    --color-primary-dark: #7c5cff;
+    --color-primary-fg: #0b1633;
+    --color-primary-light: #2a2466;
+    --color-primary-border: #4a3fa0;
     --color-secondary: #fb7185;
     --color-portfolio: #34d399;
     --color-baseline: #64748b;
-    --color-bg: #0b1120;
-    --color-surface: #131b2e;
-    --color-text: #eef2ff;
-    --color-text-muted: #94a3b8;
-    --color-border: #253150;
-    --color-border-subtle: #1b2440;
+    --color-bg: #0b1633;
+    --color-surface: #16254f;
+    --color-text: #f4f7ff;
+    --color-text-muted: #9fb0d6;
+    --color-border: #243566;
+    --color-border-subtle: #1b2b58;
     --color-winner: #34d399;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
-    --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(129,140,248,0.18);
+    --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(165,139,255,0.20);
   }
 }
 
 :root[data-theme="dark"] {
-  --color-primary: #818cf8;
-  --color-primary-dark: #6366f1;
-  --color-primary-fg: #0b1120;
-  --color-primary-light: #1e1b4b;
-  --color-primary-border: #3730a3;
+  --color-primary: #a58bff;
+  --color-primary-dark: #7c5cff;
+  --color-primary-fg: #0b1633;
+  --color-primary-light: #2a2466;
+  --color-primary-border: #4a3fa0;
   --color-secondary: #fb7185;
   --color-portfolio: #34d399;
   --color-baseline: #64748b;
-  --color-bg: #0b1120;
-  --color-surface: #131b2e;
-  --color-text: #eef2ff;
-  --color-text-muted: #94a3b8;
-  --color-border: #253150;
-  --color-border-subtle: #1b2440;
+  --color-bg: #0b1633;
+  --color-surface: #16254f;
+  --color-text: #f4f7ff;
+  --color-text-muted: #9fb0d6;
+  --color-border: #243566;
+  --color-border-subtle: #1b2b58;
   --color-winner: #34d399;
   --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
-  --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(129,140,248,0.18);
+  --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(165,139,255,0.20);
 }
 
 body {
@@ -9463,4 +9463,46 @@ button:not(:disabled):active {
   margin: 6px 0 0;
   font-size: 0.85rem;
   color: var(--color-text-muted);
+}
+
+
+/* ─── Nắng Mưa: hero "Tóm tắt nhanh" (thiết kế Moda, Compare redesign) ───
+ * Thẻ navy gradient, nhãn vàng nắng, chấm vàng. Chỉ đổi lớp nền và màu chữ,
+ * không đổi layout nên mobile giữ nguyên. Tĩnh: không animation mới. */
+.takeaways-list {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b1633, #23327a);
+  color: #e8edff;
+}
+.takeaways-list::after {
+  content: '';
+  position: absolute;
+  top: -28px;
+  right: -20px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(143,211,255,0.30) 0 28%, rgba(255,211,77,0.22) 29% 100%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.takeaways-list .takeaways-item { color: #e8edff; }
+.takeaways-list .takeaways-item strong { color: #ffffff; }
+.takeaways-list .takeaways-dot,
+.takeaways-list .takeaways-item--good .takeaways-dot,
+.takeaways-list .takeaways-item--warn .takeaways-dot { background: #ffd34d; }
+:root[data-theme="dark"] .takeaways-list { background: linear-gradient(135deg, #1b2a6b, #4a35b8); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .takeaways-list { background: linear-gradient(135deg, #1b2a6b, #4a35b8); }
+}
+@media (max-width: 640px) {
+  .takeaways-list { padding: 18px; }
+}
+.takeaways-list .takeaways-item { position: relative; z-index: 1; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
 }
