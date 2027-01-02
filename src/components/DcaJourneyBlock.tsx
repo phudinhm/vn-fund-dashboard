@@ -20,9 +20,9 @@ export interface JourneyPortfolio {
   color: string
   totalInvested: number
   finalValue: number
-  /** Giá trị danh mục theo thời gian (đã gồm cashflow) — dùng để tính MWRR từng năm */
+  /** Giá trị danh mục theo thời gian (đã gồm cashflow), dùng để tính MWRR từng năm */
   valueSeries: { date: string; value: number }[]
-  /** Toàn bộ cashflows (âm = nạp tiền) — dùng để tính MWRR từng năm */
+  /** Toàn bộ cashflows (âm = nạp tiền), dùng để tính MWRR từng năm */
   cashflows: { date: string; amount: number }[]
 }
 
@@ -234,8 +234,8 @@ function EOYReturnsTableImpl({ portfolios }: { portfolios: JourneyPortfolio[] })
                     if (!r || r.value === null) {
                       return (
                         <Fragment key={p.id}>
-                          <td className="dca-eoy-cell dca-eoy-cell--empty dca-eoy-group-start">—</td>
-                          <td className="dca-eoy-cell dca-eoy-cell--empty">—</td>
+                          <td className="dca-eoy-cell dca-eoy-cell--empty dca-eoy-group-start">n/a</td>
+                          <td className="dca-eoy-cell dca-eoy-cell--empty">n/a</td>
                         </Fragment>
                       )
                     }
@@ -256,7 +256,7 @@ function EOYReturnsTableImpl({ portfolios }: { portfolios: JourneyPortfolio[] })
                     <td
                       className={`dca-eoy-cell dca-eoy-group-start ${diffPct === null ? 'dca-eoy-cell--empty' : diffPct >= 0 ? 'dca-eoy-cell--pos' : 'dca-eoy-cell--neg'}`}
                     >
-                      {diffPct === null ? '—' : t('journey.eoy.points', { v: `${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}` })}
+                      {diffPct === null ? 'n/a' : t('journey.eoy.points', { v: `${diffPct >= 0 ? '+' : ''}${diffPct.toFixed(1)}` })}
                     </td>
                   )}
                 </tr>

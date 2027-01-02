@@ -18,7 +18,7 @@ describe('daysBetween', () => {
     expect(daysBetween('2024-02-28', '2024-03-01')).toBe(2)
   })
 
-  it('năm thường không có 29/02 — 28/02 đến 01/03 chỉ 1 ngày lịch', () => {
+  it('năm thường không có 29/02, 28/02 đến 01/03 chỉ 1 ngày lịch', () => {
     expect(daysBetween('2023-02-28', '2023-03-01')).toBe(1)
   })
 

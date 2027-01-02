@@ -10,11 +10,11 @@ export const PORTFOLIO_COLORS = [
   'var(--color-primary)', // blue
   '#DC2626', // red
   '#F59E0B', // amber
-  '#8B5CF6', // purple
+  '#0EA5E9', // sky
   '#EC4899', // pink
   '#14B8A6', // teal
   '#F97316', // orange
-  '#6366F1', // indigo
+  '#0891B2', // cyan
   '#84CC16', // lime
 ]
 export const MAX_PORTFOLIOS = 10

@@ -3,16 +3,16 @@
  *
  * Nhận một chuỗi kỳ (RedFlagPoint[]) đã được gom từ các parser sẵn có, tính verdict
  * theo ngưỡng giải thích được. Verdict:
- *   OK      — bình thường
- *   WATCH   — cần chú ý
- *   DANGER  — nguy hiểm
- *   N/A     — thiếu dữ liệu (KHÔNG phải xanh; xanh giả là silent failure)
+ *   OK, bình thường
+ *   WATCH, cần chú ý
+ *   DANGER, nguy hiểm
+ *   N/A, thiếu dữ liệu (KHÔNG phải xanh; xanh giả là silent failure)
  *
  * Detector hiện tại:
- *   machine — Cỗ máy giao dịch: turnover cao + phí môi giới gần bằng phí quản lý.
+ *   machine, Cỗ máy giao dịch: turnover cao + phí môi giới gần bằng phí quản lý.
  *
  * Quan trọng: turnoverRate (2270) lưu tỉ lệ THÔ (6,84 = 684%), detector phải ×100.
- * Đây là bug từng xảy ra ở chart turnover (commit 850850c) — regression test canh.
+ * Đây là bug từng xảy ra ở chart turnover (commit 850850c), regression test canh.
  */
 
 export type Verdict = 'OK' | 'WATCH' | 'DANGER' | 'N/A'

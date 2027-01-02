@@ -135,16 +135,16 @@ function ConsistencyForPortfolio({ portfolio, extraAmount, onExtraAmountChange, 
   const p15Profit = scenarios.panic15.finalValue - scenarios.panic15.totalInvested
   const p25Profit = scenarios.panic25.finalValue - scenarios.panic25.totalInvested
 
-  // "Chi phí cơ hội" — KHÔNG phải so trực tiếp giá trị cuối, vì panic bỏ nạp
+  // "Chi phí cơ hội", KHÔNG phải so trực tiếp giá trị cuối, vì panic bỏ nạp
   // nên vốn ít hơn hẳn, làm chênh lệch bị thổi phồng bởi phần "chưa đầu tư"
   // chứ không phải do đầu tư kém. Giả định số tiền bị bỏ nạp vẫn nằm trong
-  // túi bạn dưới dạng tiền mặt (không sinh lời, không mất) — cộng nó lại vào
+  // túi bạn dưới dạng tiền mặt (không sinh lời, không mất), cộng nó lại vào
   // giá trị cuối của kịch bản panic rồi mới so với baseline, để ra đúng phần
   // thiệt hại do mua sai thời điểm + mất lãi kép, tách khỏi việc có ít vốn hơn.
   const gap15 = scenarios.baseline.finalValue - (scenarios.panic15.finalValue + scenarios.panic15.skippedCash)
   const gap25 = scenarios.baseline.finalValue - (scenarios.panic25.finalValue + scenarios.panic25.skippedCash)
 
-  // % lợi nhuận tích lũy (giá trị cuối ÷ đã đầu tư − 1) — cùng công thức với
+  // % lợi nhuận tích lũy (giá trị cuối ÷ đã đầu tư − 1), cùng công thức với
   // cột "Lợi nhuận tích lũy" ở Bảng thống kê, để 2 nơi nhất quán với nhau.
   const baseReturn = scenarios.baseline.totalInvested > 0
     ? scenarios.baseline.finalValue / scenarios.baseline.totalInvested - 1 : null
@@ -160,7 +160,7 @@ function ConsistencyForPortfolio({ portfolio, extraAmount, onExtraAmountChange, 
   const boost25Return = boostScenarios.boost25.totalInvested > 0
     ? boostScenarios.boost25.finalValue / boostScenarios.boost25.totalInvested - 1 : null
 
-  // MWRR (IRR theo dòng tiền) — khác % Lợi nhuận ở chỗ tính đúng số năm
+  // MWRR (IRR theo dòng tiền), khác % Lợi nhuận ở chỗ tính đúng số năm
   // mỗi đồng đã có để sinh lời, không để "tiền vào sớm hay muộn" làm lệch kết
   // quả khi các kịch bản có tổng vốn và lịch nạp khác nhau.
   const baseMWRR = scenarios.baseline.mwrr
@@ -568,7 +568,7 @@ function computeMWRR(cashflows: { date: string; amount: number }[]): number | nu
   return dcaMWRR(cashflows)
 }
 
-/** Chạy DCA đều đặn bình thường (không skip, không boost) — dùng làm baseline
+/** Chạy DCA đều đặn bình thường (không skip, không boost), dùng làm baseline
  * cho các phép so sánh trong block này, tính lại tại chỗ để có luôn cashflows
  * phục vụ MWRR (khác với chỉ đọc totalInvested/finalValue/valueSeries từ props). */
 function runBaseline(inputs: NonNullable<ConsistencyPortfolio['simulationInputs']>): {
@@ -604,7 +604,7 @@ function runPanicStop(
   finalValue: number
   valueSeries: { date: string; value: number }[]
   skippedCount: number
-  /** Tiền bị bỏ nạp, giả định vẫn giữ làm tiền mặt (không sinh lời) — dùng để
+  /** Tiền bị bỏ nạp, giả định vẫn giữ làm tiền mặt (không sinh lời), dùng để
    * tính "chi phí cơ hội" công bằng thay vì so thẳng giá trị cuối. */
   skippedCash: number
   mwrr: number | null
@@ -700,7 +700,7 @@ function signClass(v: number | null): string {
 }
 
 function formatSignedPercent(v: number | null): string {
-  if (v === null) return '—'
+  if (v === null) return 'n/a'
   const pct = v * 100
   return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'
 }

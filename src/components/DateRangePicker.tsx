@@ -90,7 +90,6 @@ export function DateRangePicker({ dateFrom, dateTo, onChangeFrom, onChangeTo }: 
             key={value}
             className={`preset-btn ${activePreset === value ? 'preset-btn-active' : ''}`}
             onClick={() => handlePreset(value)}
-            aria-pressed={activePreset === value}
           >
             {t(`dateRange.${value}` as TranslationKey)}
           </button>

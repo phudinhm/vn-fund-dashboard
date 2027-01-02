@@ -4,19 +4,19 @@
  * Vị trí: tab DCA, ngay dưới nút "Chạy DCA".
  *
  * Khác với quỹ mở/ETF (chia nhỏ vô hạn, mua được bằng bất kỳ số tiền nào),
- * vàng miếng/nhẫn SJC ngoài đời chỉ bán theo lô cố định — nhỏ nhất là 0,5 chỉ
+ * vàng miếng/nhẫn SJC ngoài đời chỉ bán theo lô cố định, nhỏ nhất là 0,5 chỉ
  * (1 lượng = 10 chỉ). Engine DCA hiện tại vẫn giả định vàng chia nhỏ được y
  * hệt quỹ mở (đơn giản hoá cần thiết để tái dùng chung logic mô phỏng), nên
  * nếu số tiền nạp mỗi kỳ/ban đầu thấp hơn giá 1 lô, kết quả mô phỏng sẽ lạc
- * quan hơn thực tế — nhà đầu tư ngoài đời phải gộp nhiều kỳ mới đủ tiền mua.
+ * quan hơn thực tế, nhà đầu tư ngoài đời phải gộp nhiều kỳ mới đủ tiền mua.
  *
  * Giá vàng tăng theo thời gian, nên "không đủ tiền mua 1 lô" là một mốc thời
- * điểm, không phải hằng số — 5 triệu/tháng có thể từng dư sức mua 0,5 chỉ hồi
+ * điểm, không phải hằng số, 5 triệu/tháng có thể từng dư sức mua 0,5 chỉ hồi
  * 2016 nhưng không còn đủ ở giá hiện tại. Vì vậy điều kiện cảnh báo luôn xét
  * theo giá tại thời điểm CUỐI của khoảng ngày đang mô phỏng (mặc định là hôm
  * nay nếu chọn "Tất cả"/"X năm qua" không giới hạn ngày kết thúc), rồi dò
  * ngược lịch sử trong đúng khoảng đó để báo chính xác từ khi nào mới thành
- * vấn đề — tránh đánh đồng cả giai đoạn mô phỏng là "không đủ tiền" khi thực
+ * vấn đề, tránh đánh đồng cả giai đoạn mô phỏng là "không đủ tiền" khi thực
  * ra chỉ gần đây mới vậy.
  *
  * Chỉ hiển thị khi danh mục có ít nhất 1 quỹ vàng (type: 'gold'); im lặng
@@ -38,7 +38,7 @@ interface Props {
   initialAmount: number
   cashflowAmount: number
   funds: FundMeta[]
-  /** Giá "bán ra" (sell) — giá nhà đầu tư phải trả khi mua. Chỉ có entry cho quỹ vàng. */
+  /** Giá "bán ra" (sell), giá nhà đầu tư phải trả khi mua. Chỉ có entry cho quỹ vàng. */
   purchasePriceData: Map<string, PricePoint[]>
   /** Khoảng ngày đang mô phỏng (YYYY-MM-DD). Rỗng = không giới hạn (dùng toàn bộ lịch sử có sẵn). */
   dateFrom: string
@@ -76,7 +76,7 @@ function filterRange(prices: PricePoint[], dateFrom: string, dateTo: string): Pr
 /**
  * Xét mức đủ tiền tại thời điểm CUỐI khoảng mô phỏng. Nếu đủ ở cuối, coi như
  * không có vấn đề (bỏ qua biến động trong quá khứ). Nếu không đủ, dò ngược để
- * tìm mốc ngày gần nhất mà số tiền còn đủ (nếu có) — đó là lúc bắt đầu thành
+ * tìm mốc ngày gần nhất mà số tiền còn đủ (nếu có), đó là lúc bắt đầu thành
  * vấn đề trong giai đoạn mô phỏng.
  */
 function evaluateContribution(arr: PricePoint[], contribution: number) {
@@ -199,7 +199,7 @@ export function GoldLotWarningBlock({
               {issues.map((iss, i) => (
                 <div className="dq-issue-card" key={i}>
                   <div className="dq-issue-head">
-                    <strong>{iss.portfolioName}</strong> — {iss.fundName} ({iss.weight}%)
+                    <strong>{iss.portfolioName}</strong>, {iss.fundName} ({iss.weight}%)
                   </div>
                   <ul className="dq-issue-list">
                     <li>

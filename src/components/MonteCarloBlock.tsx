@@ -2,12 +2,12 @@
  * MonteCarloBlock: "Trong 1.000 kịch bản dựa trên lịch sử, bạn đạt mục tiêu bao
  * nhiêu % số lần?"
  *
- * Khác với ProjectionBlock (chiếu tương lai bằng CAGR tĩnh —
+ * Khác với ProjectionBlock (chiếu tương lai bằng CAGR tĩnh,
  * đúng 3 kịch bản Xấu/Base/Tốt cố định), block này dùng block-bootstrap: xáo
  * trộn ngẫu nhiên các khối 12-tháng lợi nhuận lịch sử THẬT của chính danh mục
  * (giữ nguyên thứ tự bên trong khối để bảo toàn phần nào momentum/tự tương
  * quan thật), nối lại thành 1.000 kịch bản tương lai khác nhau. Kết quả là một
- * PHÂN PHỐI (fan chart + xác suất đạt mục tiêu) thay vì một con số duy nhất —
+ * PHÂN PHỐI (fan chart + xác suất đạt mục tiêu) thay vì một con số duy nhất,
  * đúng tinh thần "không hứa, chỉ nói xác suất lịch sử" của toàn dashboard.
  *
  * Xem utils/dca.ts: dcaMonthlyReturns() + monteCarloProjection().
@@ -23,7 +23,7 @@ import {
 import { formatVND } from '../utils/vndFormat'
 import { MoneyInput } from './MoneyInput'
 import type { ReturnPoint } from '../types'
-import { useT, useTRich, type TranslationKey } from '../i18n'
+import { useT, useTRich, type TranslationKey, numberLocale } from '../i18n'
 import { useLanguage } from '../hooks/useLanguage'
 
 export interface MonteCarloPortfolio {
@@ -33,7 +33,7 @@ export interface MonteCarloPortfolio {
   finalValue: number
   monthlyContribution: number
   cumulative: ReturnPoint[]
-  /** CAGR lịch sử (TWRR) của chính giai đoạn dùng làm pool bootstrap — chỉ để đối chiếu, không dùng trong phép tính Monte Carlo. */
+  /** CAGR lịch sử (TWRR) của chính giai đoạn dùng làm pool bootstrap, chỉ để đối chiếu, không dùng trong phép tính Monte Carlo. */
   cagr: number | null
 }
 
@@ -48,7 +48,7 @@ const BLOCK_SIZE = 12
 /** Số kịch bản, nhóm chữ số theo ngôn ngữ ("1.000" / "1,000"). */
 function useIterationsText(): string {
   const { language } = useLanguage()
-  return ITERATIONS.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')
+  return ITERATIONS.toLocaleString(numberLocale(language))
 }
 
 const PRESET_TARGETS: { labelKey: TranslationKey; value: number }[] = [
@@ -88,7 +88,7 @@ function MonteCarloBlockImpl({ portfolios }: Props) {
   const activePreset = PRESET_TARGETS.find(p => p.value === target)
   // Mặc định = số tiền đầu tư định kỳ thật (ở phần "Thông số" trên đầu tab).
   // Override ở đây chỉ đổi giả định cho TƯƠNG LAI, không đụng tới lịch sử/giá
-  // trị hiện tại của danh mục — trả lời "nếu tôi tăng tiền đầu tư từ nay".
+  // trị hiện tại của danh mục, trả lời "nếu tôi tăng tiền đầu tư từ nay".
   const defaultContribution = portfolios[0]?.monthlyContribution ?? 0
   const effectiveContribution = contribOverride ?? defaultContribution
   const detailPortfolio = portfolios.find(p => p.id === detailPortfolioId) ?? portfolios[0]!
@@ -258,7 +258,7 @@ function MonteCarloForPortfolio({
 
   const prob = probabilityAtLeast(result.finalValues, target) * 100
   // Dùng đúng percentile đã tính ở điểm CUỐI path (percentileSorted, nội suy
-  // tuyến tính) thay vì tính lại theo cách khác từ finalValues — đảm bảo số
+  // tuyến tính) thay vì tính lại theo cách khác từ finalValues, đảm bảo số
   // trong stat box khớp chính xác với điểm cuối cùng trên fan chart.
   const { p10, p25, p50, p75, p90 } = result.path[result.path.length - 1]!
 
@@ -657,7 +657,7 @@ function DistributionTooltip({
 /**
  * Tự thêm dấu chấm phân cách hàng nghìn khi người dùng gõ số thuần (vd "5000000"
  * → "5.000.000"), giúp dễ đọc hơn. Nếu chuỗi có chữ (vd "500tr", "1.5 tỷ") thì giữ
- * nguyên — không format, để không phá cú pháp gõ tắt.
+ * nguyên, không format, để không phá cú pháp gõ tắt.
  */
 function formatCustomInput(raw: string): string {
   const digitsOnly = raw.replace(/\./g, '')

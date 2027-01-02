@@ -1,12 +1,12 @@
 export const FUND_COLORS = [
+  '#14B8A6', // mint (brand)
+  '#F59E0B', // amber (Sun)
   '#2563EB', // blue
   '#DC2626', // red
-  '#059669', // green
-  '#F59E0B', // amber
-  '#8B5CF6', // purple
   '#EC4899', // pink
-  '#14B8A6', // teal
+  '#84CC16', // lime
   '#F97316', // orange
+  '#0EA5E9', // sky
 ]
 
 export const MAX_COMPARE_FUNDS = 8

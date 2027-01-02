@@ -412,10 +412,10 @@ function MyPortfolioPanelImpl({ funds }: Props) {
                           </td>
                           <td>{open && asOf ? duration(months) : ''}</td>
                           <td>
-                            {!open ? '' : info === null ? <span className="mp-muted" title={t('mp.noFeeData')}>—</span>
+                            {!open ? '' : info === null ? <span className="mp-muted" title={t('mp.noFeeData')}>n/a</span>
                               : !timeBased ? <span className="mp-muted" title={t('mp.feeFlat', { rate: dec(info.currentRate, 2) })}>{t('mp.feeFlatShort')}</span>
                               : info.monthsLeft === 0 ? <span className="dca-profit">{t('mp.feeFreeNow')}</span>
-                              : info.monthsLeft === null ? <span className="mp-muted" title={t('mp.feeNever')}>—</span>
+                              : info.monthsLeft === null ? <span className="mp-muted" title={t('mp.feeNever')}>n/a</span>
                               : (
                                 <span title={t('mp.feeFreeOn', { date: new Date(new Date(asOf).getTime() + info.monthsLeft * 30.4375 * 86_400_000).toISOString().slice(0, 10) })}>
                                   {t('mp.feeFreeIn', { time: duration(info.monthsLeft) })}

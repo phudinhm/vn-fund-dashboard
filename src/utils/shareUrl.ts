@@ -143,7 +143,7 @@ export function parseDcaParams(params: URLSearchParams = paramsFromWindow()): Pa
   const compressed = p.get('s')
   if (compressed) return parseCompactDca(compressed)
 
-  // Link cũ (trước khi nén) — vẫn đọc được để không phá link đã chia sẻ.
+  // Link cũ (trước khi nén), vẫn đọc được để không phá link đã chia sẻ.
   return parseLegacyDcaParams(p)
 }
 
@@ -265,7 +265,7 @@ export function parseLsDcaParams(params: URLSearchParams = paramsFromWindow()): 
   const compressed = p.get('s')
   if (compressed) return parseCompactLsDca(compressed)
 
-  // Link cũ (trước khi nén) — vẫn đọc được để không phá link đã chia sẻ.
+  // Link cũ (trước khi nén), vẫn đọc được để không phá link đã chia sẻ.
   return parseLegacyLsDcaParams(p)
 }
 

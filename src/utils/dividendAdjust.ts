@@ -5,7 +5,7 @@
  * Nếu không adjust, biểu đồ hiệu suất sẽ thiếu phần lợi nhuận từ cổ tức.
  *
  * Xác nhận chính thức từ DCDE (13/07/2026): từ 14/07/2026, giá NAV công bố
- * trên app KHÔNG bao gồm cổ tức (ex-dividend) — đúng như giả định code này
+ * trên app KHÔNG bao gồm cổ tức (ex-dividend), đúng như giả định code này
  * vẫn dùng từ trước. Không cần thay đổi gì, chỉ ghi lại làm căn cứ audit.
  *
  * Cách làm: Yahoo Finance style tax-adjusted factor.
@@ -15,7 +15,7 @@
  * Tax-adjusted theo taxRate của từng DividendEvent để con số cuối cùng phản ánh
  * đúng những gì nhà đầu tư thực sự nhận được sau khi trừ thuế tại nguồn.
  *
- * Nếu có nhiều đợt cổ tức, áp dụng theo thứ tự thời gian — mỗi factor
+ * Nếu có nhiều đợt cổ tức, áp dụng theo thứ tự thời gian, mỗi factor
  * đã được tính dựa trên closePreEx HIỆN TẠI (sau khi các factor trước
  * đã áp dụng), nên kết quả đúng tự động.
  *
@@ -142,7 +142,7 @@ export async function loadAdjustedPriceData(
 }
 
 /**
- * Thống kê cổ tức cho narrative — tính trên RAW NAV để có "số ccq thật" và
+ * Thống kê cổ tức cho narrative, tính trên RAW NAV để có "số ccq thật" và
  * "tiền thật" nhà đầu tư nhận được. Khác với hiệu suất TWRR/MWRR (đã tính
  * trên adjusted NAV), phần này phản ánh dòng tiền và số ccq như trên sao
  * kê tài khoản thực tế.

@@ -8,10 +8,10 @@ import { IconWarning } from './icons'
 
 export interface RiskContribItem {
   name: string
-  btcWeight: number      // 0–1
-  btcRiskPct: number     // 0–1
-  fundWeight: number     // 0–1
-  fundRiskPct: number    // 0–1
+  btcWeight: number      // 0-1
+  btcRiskPct: number     // 0-1
+  fundWeight: number     // 0-1
+  fundRiskPct: number    // 0-1
 }
 
 interface Props {

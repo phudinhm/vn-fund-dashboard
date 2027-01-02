@@ -195,7 +195,7 @@ describe('maxDrawdown', () => {
 
 describe('worstWeeklyReturn / worstMonthlyReturn', () => {
   it('worstWeeklyReturn compounds a multi-day losing streak on DAILY data, not just the single worst day', () => {
-    // 5 ngày liên tiếp -2%, rồi 2 ngày +1% — dữ liệu daily (cách nhau 1 ngày).
+    // 5 ngày liên tiếp -2%, rồi 2 ngày +1%, dữ liệu daily (cách nhau 1 ngày).
     // Tệ nhất 1 NGÀY = -2%. Nhưng tệ nhất cửa sổ 7-ngày-lịch phải gộp cả 5
     // ngày lỗ liên tiếp (span 4 ngày, nằm trong 7 ngày): 0.98^5 - 1 ≈ -9.61%.
     // Đây chính là bug đã sửa: code cũ coi "1 phần tử = 1 tuần" nên chỉ trả
@@ -205,7 +205,7 @@ describe('worstWeeklyReturn / worstMonthlyReturn', () => {
     const returns = makeReturns(dates, values)
     const expected = Math.pow(0.98, 5) - 1 // ≈ -0.096079
     expect(worstWeeklyReturn(returns)).toBeCloseTo(expected, 6)
-    // Phải khác xa (tệ hơn nhiều) so với "tệ nhất 1 ngày đơn lẻ" (-0.02) —
+    // Phải khác xa (tệ hơn nhiều) so với "tệ nhất 1 ngày đơn lẻ" (-0.02),
     // nếu bug quay lại (coi mỗi phần tử là 1 tuần), test này sẽ fail vì
     // worstWeeklyReturn sẽ chỉ trả về -0.02.
     expect(worstWeeklyReturn(returns)).toBeLessThan(-0.02)
@@ -333,7 +333,7 @@ describe('yearlyReturns', () => {
     }
     const result = yearlyReturns(returns)
 
-    // Single year with 50 returns — since it's both first and last year,
+    // Single year with 50 returns, since it's both first and last year,
     // check the 48-week threshold: 50 >= 48 → not partial
     expect(result[0]!.isPartial).toBe(false)
   })
@@ -515,17 +515,17 @@ describe('rollingReturnDistribution', () => {
     const pcts = rollingReturnDistribution(values)
     expect(pcts.length).toBe(5)
     expect(pcts[0]).toBeCloseTo(0.2, 10)  // Âm: 2/10
-    expect(pcts[1]).toBeCloseTo(0.2, 10)  // 0–5%: 2/10 (0.0, 0.03)
-    expect(pcts[2]).toBeCloseTo(0.2, 10)  // 5–10%: 2/10 (0.05, 0.07)
-    expect(pcts[3]).toBeCloseTo(0.2, 10)  // 10–20%: 2/10 (0.10, 0.15)
+    expect(pcts[1]).toBeCloseTo(0.2, 10)  // 0-5%: 2/10 (0.0, 0.03)
+    expect(pcts[2]).toBeCloseTo(0.2, 10)  // 5-10%: 2/10 (0.05, 0.07)
+    expect(pcts[3]).toBeCloseTo(0.2, 10)  // 10-20%: 2/10 (0.10, 0.15)
     expect(pcts[4]).toBeCloseTo(0.2, 10)  // >20%: 2/10 (0.20, 0.30)
     expect(pcts.reduce((a, b) => a + b, 0)).toBeCloseTo(1, 10)
   })
 
   it('handles bucket boundaries as half-open [a, b), right bucket takes >= 0.20', () => {
-    expect(rollingReturnDistribution([0])[1]).toBe(1)      // 0 → 0–5%
-    expect(rollingReturnDistribution([0.05])[2]).toBe(1)   // 5% → 5–10%
-    expect(rollingReturnDistribution([0.10])[3]).toBe(1)   // 10% → 10–20%
+    expect(rollingReturnDistribution([0])[1]).toBe(1)      // 0 → 0-5%
+    expect(rollingReturnDistribution([0.05])[2]).toBe(1)   // 5% → 5-10%
+    expect(rollingReturnDistribution([0.10])[3]).toBe(1)   // 10% → 10-20%
     expect(rollingReturnDistribution([0.20])[4]).toBe(1)   // 20% → >20%
     expect(rollingReturnDistribution([-0.0001])[0]).toBe(1) // âm nhỏ vẫn là Âm
   })
@@ -554,7 +554,7 @@ describe('annualizedStdev', () => {
     const dailyValues = dailyDates.map((_, i) => (i % 2 === 0 ? 0.01 : -0.01))
     const daily = annualizedStdev(makeReturns(dailyDates, dailyValues))
 
-    // periodsPerYear tự suy ra ~52 cho weekly, ~365 cho daily — annualized stdev
+    // periodsPerYear tự suy ra ~52 cho weekly, ~365 cho daily, annualized stdev
     // của daily phải lớn hơn hẳn weekly vì sqrt(365) > sqrt(52), dù stdev thô như nhau
     expect(daily).toBeGreaterThan(weekly)
   })
@@ -591,7 +591,7 @@ describe('rollingCumulativeReturns', () => {
 
 describe('rollingMaxDrawdown', () => {
   it('finds the worst peak-to-trough decline within each calendar window', () => {
-    // Tăng đều rồi sập 20% ở giữa, rồi tăng lại — chuỗi trải dài hơn 6 tháng
+    // Tăng đều rồi sập 20% ở giữa, rồi tăng lại, chuỗi trải dài hơn 6 tháng
     // để có điểm đủ lịch sử lùi lại, rolling DD phải bắt được đúng cú sập.
     const dates = [
       '2021-01-01', '2021-02-01', '2021-03-01', '2021-04-01',
@@ -736,7 +736,7 @@ describe('simulateMultiFundPortfolio', () => {
 
   it('without rebalancing, weights drift naturally', () => {
     // Same funds as above, but dates within same year → no rebalance
-    // Fund A: +100%, -50% — Fund B: 0%, 0% — 50/50 no rebalance
+    // Fund A: +100%, -50%, Fund B: 0%, 0%, 50/50 no rebalance
     //
     // After step 1: A = 1.0, B = 0.5, total = 1.5 (+50%)
     //   → No rebalance (same year)

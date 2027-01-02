@@ -8,7 +8,7 @@ import type { ReactNode, SVGProps } from 'react'
  * khác nhau giữa Windows/macOS/Android. SVG nét đơn, currentColor thì luôn
  * đồng bộ với theme và nhất quán trên mọi máy.
  *
- * `Icon` là khung chung — 24x24, stroke đều, currentColor — mọi icon bên dưới
+ * `Icon` là khung chung, 24x24, stroke đều, currentColor, mọi icon bên dưới
  * đi qua đây nên không icon nào lỡ tay lệch stroke-width hay viewBox.
  */
 function Icon({ children, ...props }: SVGProps<SVGSVGElement> & { children: ReactNode }) {
@@ -28,7 +28,7 @@ function Icon({ children, ...props }: SVGProps<SVGSVGElement> & { children: Reac
   )
 }
 
-/** So Sánh — cột biểu đồ cao thấp khác nhau. */
+/** So Sánh, cột biểu đồ cao thấp khác nhau. */
 export function IconCompare(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -37,7 +37,7 @@ export function IconCompare(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Theo Dõi / nút yêu thích — sao, rỗng khi chưa theo dõi, tô đặc khi đã theo dõi. */
+/** Theo Dõi / nút yêu thích, sao, rỗng khi chưa theo dõi, tô đặc khi đã theo dõi. */
 export function IconStar({ filled = false, ...props }: SVGProps<SVGSVGElement> & { filled?: boolean }) {
   return (
     <Icon {...props} fill={filled ? 'currentColor' : 'none'}>
@@ -46,7 +46,7 @@ export function IconStar({ filled = false, ...props }: SVGProps<SVGSVGElement> &
   )
 }
 
-/** DCA — lịch, vì DCA là đầu tư định kỳ theo lịch. */
+/** DCA, lịch, vì DCA là đầu tư định kỳ theo lịch. */
 export function IconCalendar(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -56,7 +56,7 @@ export function IconCalendar(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** LS vs DCA — cân thăng bằng, cân hai chiến lược. */
+/** LS vs DCA, cân thăng bằng, cân hai chiến lược. */
 export function IconScale(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -67,7 +67,7 @@ export function IconScale(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Phân Tích Quỹ — kính lúp. */
+/** Phân Tích Quỹ, kính lúp. */
 export function IconSearch(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -77,7 +77,7 @@ export function IconSearch(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Overlap — hai vòng tròn chồng lấn, đúng nghĩa "overlap". */
+/** Overlap, hai vòng tròn chồng lấn, đúng nghĩa "overlap". */
 export function IconOverlap(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -87,7 +87,7 @@ export function IconOverlap(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Tái Cân Bằng — hai mũi tên vòng lại, tái lập tỷ trọng. */
+/** Tái Cân Bằng, hai mũi tên vòng lại, tái lập tỷ trọng. */
 export function IconRefresh(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -97,7 +97,7 @@ export function IconRefresh(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Chiến Thuật Phân Bổ — bia ngắm (target). */
+/** Chiến Thuật Phân Bổ, bia ngắm (target). */
 export function IconTarget(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -108,7 +108,7 @@ export function IconTarget(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Bitcoin — ký hiệu ₿ đặt trong khung tròn cho đồng bộ cỡ với các icon khác. */
+/** Bitcoin, ký hiệu ₿ đặt trong khung tròn cho đồng bộ cỡ với các icon khác. */
 export function IconBitcoin(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -120,7 +120,7 @@ export function IconBitcoin(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Wall of Worry (đang ẩn khỏi nav, giữ icon để dùng lại nếu mở lại) — mây bão. */
+/** Wall of Worry (đang ẩn khỏi nav, giữ icon để dùng lại nếu mở lại), mây bão. */
 export function IconCloud(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -129,7 +129,7 @@ export function IconCloud(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Máy Tính — bàn phím máy tính bỏ túi. */
+/** Máy Tính, bàn phím máy tính bỏ túi. */
 export function IconCalculator(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -139,7 +139,7 @@ export function IconCalculator(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Hồ Sơ Quỹ — toà nhà kiểu định chế tài chính. */
+/** Hồ Sơ Quỹ, toà nhà kiểu định chế tài chính. */
 export function IconBank(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -148,7 +148,7 @@ export function IconBank(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Minh Bạch Hoá — thước đo, giữ đúng ẩn dụ "đo lường/phương pháp" của icon cũ. */
+/** Minh Bạch Hoá, thước đo, giữ đúng ẩn dụ "đo lường/phương pháp" của icon cũ. */
 export function IconRuler(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -158,7 +158,7 @@ export function IconRuler(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Nút đổi theme — mặt trời (đang tối, bấm để sang sáng). */
+/** Nút đổi theme, mặt trời (đang tối, bấm để sang sáng). */
 export function IconSun(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -168,7 +168,7 @@ export function IconSun(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Nút đổi theme — trăng lưỡi liềm (đang sáng, bấm để sang tối). */
+/** Nút đổi theme, trăng lưỡi liềm (đang sáng, bấm để sang tối). */
 export function IconMoon(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -177,7 +177,7 @@ export function IconMoon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Nút copy link chia sẻ — mắt xích. */
+/** Nút copy link chia sẻ, mắt xích. */
 export function IconLink(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -187,7 +187,7 @@ export function IconLink(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Trạng thái "đã copy" — dấu tích. */
+/** Trạng thái "đã copy", dấu tích. */
 export function IconCheck(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -196,7 +196,7 @@ export function IconCheck(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Takeaway cảnh báo (thay ⚠️) — tam giác than phiền. */
+/** Takeaway cảnh báo (thay ⚠️), tam giác than phiền. */
 export function IconWarning(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -207,7 +207,7 @@ export function IconWarning(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Takeaway "quán quân" (thay 🏆) — cúp. */
+/** Takeaway "quán quân" (thay 🏆), cúp. */
 export function IconTrophy(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -238,7 +238,7 @@ export function IconTrendDown(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Takeaway tiền/lãi ròng (thay 💰💵) — đồng xu có gạch giá trị. */
+/** Takeaway tiền/lãi ròng (thay 💰💵), đồng xu có gạch giá trị. */
 export function IconCoin(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -248,7 +248,7 @@ export function IconCoin(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Takeaway gợi ý/mẹo (thay 💡) — bóng đèn. */
+/** Takeaway gợi ý/mẹo (thay 💡), bóng đèn. */
 export function IconIdea(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -258,7 +258,7 @@ export function IconIdea(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Takeaway "đã trụ vững qua sóng gió" (thay ⚓) — mỏ neo. */
+/** Takeaway "đã trụ vững qua sóng gió" (thay ⚓), mỏ neo. */
 export function IconAnchor(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -268,7 +268,7 @@ export function IconAnchor(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Takeaway "vẫn đang trong sóng gió" (thay ⛈️) — mây kèm sét, khác mây trơn của Wall of Worry. */
+/** Takeaway "vẫn đang trong sóng gió" (thay ⛈️), mây kèm sét, khác mây trơn của Wall of Worry. */
 export function IconStorm(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>
@@ -278,7 +278,7 @@ export function IconStorm(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** Gợi Ý Đầu Tư — la bàn, chỉ hướng chứ không đi thay. */
+/** Gợi Ý Đầu Tư, la bàn, chỉ hướng chứ không đi thay. */
 export function IconCompass(props: SVGProps<SVGSVGElement>) {
   return (
     <Icon {...props}>

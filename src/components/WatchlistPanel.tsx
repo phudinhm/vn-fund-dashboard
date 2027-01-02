@@ -21,12 +21,12 @@ interface Props {
   onCompare: (fundIds: string[]) => void
 }
 
-/** Màu badge theo loại quỹ — tách riêng khỏi FundCategoryFilter (chỉ có nhãn, không màu). */
+/** Màu badge theo loại quỹ, tách riêng khỏi FundCategoryFilter (chỉ có nhãn, không màu). */
 const CATEGORY_COLORS: Record<FundMeta['type'], string> = {
   mutual_fund: 'var(--color-primary)',
-  bond: '#818cf8',
+  bond: '#38bdf8',
   balanced: '#34d399',
-  etf: '#8b5cf6',
+  etf: '#14b8a6',
   index: '#0ea5e9',
   crypto: '#f59e0b',
   gold: '#eab308',
@@ -88,7 +88,7 @@ function formatDate(dateStr: string): string {
 }
 
 function formatPercent(value: number | null): string {
-  if (value === null) return '—'
+  if (value === null) return 'n/a'
   const sign = value >= 0 ? '+' : ''
   return `${sign}${(value * 100).toFixed(2)}%`
 }
@@ -222,7 +222,7 @@ export function WatchlistPanel({ funds, onCompare }: Props) {
                 <div className="watchlist-stat">
                   <span className="watchlist-stat-label">{t('watchlist.stat.latestPrice')}</span>
                   <span className="watchlist-stat-value">
-                    {latest ? `${Math.round(latest.price).toLocaleString(numberLocale())} đ` : '—'}
+                    {latest ? `${Math.round(latest.price).toLocaleString(numberLocale())} đ` : 'n/a'}
                   </span>
                   {latest && <span className="watchlist-stat-date">{formatDate(latest.date)}</span>}
                 </div>
@@ -241,7 +241,7 @@ export function WatchlistPanel({ funds, onCompare }: Props) {
                 <div className="watchlist-stat">
                   <span className="watchlist-stat-label">{t('watchlist.stat.maxDrawdown')}</span>
                   <span className={`watchlist-stat-value ${pctClass(dd)}`}>
-                    {dd !== null ? formatPercent(dd) : '—'}
+                    {dd !== null ? formatPercent(dd) : 'n/a'}
                   </span>
                 </div>
               </div>

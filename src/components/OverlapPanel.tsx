@@ -620,7 +620,7 @@ function PortfolioTable({ rows }: { rows: Holding[] }) {
                     <td className="dca-stats-td-name">{o.stockCode}</td>
                     {g.type === 'STOCK' && <td>{sectorName(o.industry)}</td>}
                     <td>{formatPct(o.weightPct)}</td>
-                    <td>{o.assetValue > 0 ? formatVND(o.assetValue) : '—'}</td>
+                    <td>{o.assetValue > 0 ? formatVND(o.assetValue) : 'n/a'}</td>
                   </tr>
                 ))}
               </tbody>

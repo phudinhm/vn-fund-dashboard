@@ -3,7 +3,7 @@ import type { TabId } from '../tabRegistry'
 
 /**
  * Định vị pill nền trượt theo tab đang chọn (transitions.dev "tabs sliding",
- * điều chỉnh cho nav đổi hướng: hàng ngang trên di động, cột dọc từ 1000px —
+ * điều chỉnh cho nav đổi hướng: hàng ngang trên di động, cột dọc từ 1000px,
  * xem media query .tabs trong index.css). JS chỉ đo vị trí thật bằng
  * offsetLeft/offsetTop rồi ghi vào transform, CSS lo phần tween.
  *
@@ -57,24 +57,20 @@ export function useTabsPill(activeId: TabId) {
     mountedRef.current = true
   })
 
-  // Thanh tab ngang (màn hẹp): kéo tab đang chọn vào giữa tầm nhìn, nhất là khi
-  // mở bằng link ?tab=. Chạy sau mỗi render vì nav chỉ xuất hiện sau màn hình
-  // tải, và chỉ một lần cho mỗi tab để không giành tay người đang vuốt.
-  const scrolledForRef = useRef<TabId | null>(null)
-  useEffect(() => {
-    const nav = navRef.current
-    const tab = tabRefs.current.get(activeId)
-    if (!nav || !tab || scrolledForRef.current === activeId) return
-    scrolledForRef.current = activeId
-    nav.scrollLeft = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2
-  })
-
   // Đổi cỡ màn hình (kể cả đổi hướng nav ngang/dọc qua breakpoint): snap lại,
   // không tween theo vì đây không phải người dùng chọn tab khác.
+  // Cũng snap khi chính nav đổi kích thước: nhóm tab thu gọn/mở ra làm tab đang
+  // chọn dịch chỗ dù không có sự kiện resize của cửa sổ.
   useEffect(() => {
     const onResize = () => position(false)
     window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    const nav = navRef.current
+    const observer = typeof ResizeObserver !== 'undefined' && nav ? new ResizeObserver(onResize) : null
+    if (nav) observer?.observe(nav)
+    return () => {
+      window.removeEventListener('resize', onResize)
+      observer?.disconnect()
+    }
   }, [position])
 
   return { navRef, pillRef, registerTab }

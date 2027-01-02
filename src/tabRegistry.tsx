@@ -35,15 +35,25 @@ const MethodologyPanel = lazy(() => import('./components/MethodologyPanel').then
  */
 
 /** Kiểu id của tab. Khai báo tay ở đây (17 giá trị), registry và các file khác
- * đều suy từ nó — thêm tab phải thêm id vào union này VÀ một entry trong registry. */
+ * đều suy từ nó, thêm tab phải thêm id vào union này VÀ một entry trong registry. */
 export type TabId =
   | 'compare' | 'ranking' | 'myportfolio' | 'advisor' | 'watchlist' | 'dca' | 'stockdca' | 'lsdca' | 'fundanalysis' | 'overlap'
   | 'rebalance' | 'tactical' | 'bitcoin' | 'wallofworry'
   | 'calculator' | 'methodology' | 'profiles'
 
+/**
+ * Nhóm tab trong thanh điều hướng, theo luồng làm việc của người dùng:
+ * khám phá quỹ, mô phỏng chiến lược, lập kế hoạch cho tiền của mình, tra cứu.
+ * Thứ tự khai báo ở đây là thứ tự hiển thị.
+ */
+export const TAB_GROUPS = ['explore', 'simulate', 'plan', 'reference'] as const
+export type TabGroupId = typeof TAB_GROUPS[number]
+
 /** Manifest của một tab trong registry. */
 export interface TabManifest {
   id: TabId
+  /** Nhóm trong thanh điều hướng. */
+  group: TabGroupId
   /**
    * Nhãn hiển thị KHÔNG nằm ở đây. App.tsx tra `tab.<id>` trong từ điển, nên
    * một chuỗi tên tab trong registry chỉ là bản sao thứ hai chờ lệch nhau.
@@ -55,7 +65,7 @@ export interface TabManifest {
   /**
    * true = không hiện nút trong thanh nav, nhưng route và nội dung vẫn còn
    * nguyên (link cũ trỏ ?tab= vào đây vẫn chạy được). Dùng để tạm giấu một
-   * tab mà không phải xoá code — khác với xoá hẳn.
+   * tab mà không phải xoá code, khác với xoá hẳn.
    */
   hidden?: boolean
   render: (ctx: TabContext) => ReactElement
@@ -78,6 +88,7 @@ export interface TabContext {
 export const TAB_REGISTRY: TabManifest[] = [
   {
     id: 'compare',
+    group: 'explore',
     keepMounted: true,
     wrapperClass: 'compare-content',
     render: ({ metadata, state, onChangeFunds, onChangeDateFrom, onChangeDateTo, onChangeRollingPeriod }: TabContext): ReactElement => (
@@ -96,6 +107,7 @@ export const TAB_REGISTRY: TabManifest[] = [
   },
   {
     id: 'ranking',
+    group: 'explore',
     // keepMounted=false: tab nạp giá của cả 80+ quỹ, không nên tải ngay lúc mở app.
     keepMounted: false,
     render: ({ metadata, updateState }: TabContext): ReactElement => (
@@ -103,17 +115,26 @@ export const TAB_REGISTRY: TabManifest[] = [
     ),
   },
   {
-    id: 'myportfolio',
-    keepMounted: false,
-    render: ({ metadata }: TabContext): ReactElement => <MyPortfolioPanel funds={metadata} />,
+    id: 'fundanalysis',
+    group: 'explore',
+    keepMounted: true,
+    render: ({ metadata }: TabContext): ReactElement => <FundAnalysisPanel funds={metadata} />,
   },
   {
-    id: 'advisor',
+    id: 'overlap',
+    group: 'explore',
+    keepMounted: true,
+    render: ({ metadata }: TabContext): ReactElement => <OverlapPanel funds={metadata} />,
+  },
+  {
+    id: 'profiles',
+    group: 'explore',
     keepMounted: false,
-    render: ({ metadata }: TabContext): ReactElement => <AdvisorPanel funds={metadata} />,
+    render: ({ metadata }: TabContext): ReactElement => <FundProfilePanel funds={metadata} />,
   },
   {
     id: 'watchlist',
+    group: 'explore',
     keepMounted: false,
     render: ({ metadata, updateState }: TabContext): ReactElement => (
       <WatchlistPanel
@@ -124,64 +145,70 @@ export const TAB_REGISTRY: TabManifest[] = [
   },
   {
     id: 'dca',
+    group: 'simulate',
     keepMounted: true,
     render: ({ metadata, state, dcaUrlParams }: TabContext): ReactElement => <DCAPanel funds={metadata} active={state.tab === 'dca'} shareUrl={dcaUrlParams} />,
   },
   {
     id: 'stockdca',
+    group: 'simulate',
     keepMounted: true,
     render: (): ReactElement => <StockDCAPanel />,
   },
   {
     id: 'lsdca',
+    group: 'simulate',
     keepMounted: true,
     render: ({ metadata, state, lsDcaUrlParams }: TabContext): ReactElement => <LumpSumDCAPanel funds={metadata} active={state.tab === 'lsdca'} shareUrl={lsDcaUrlParams} />,
   },
   {
-    id: 'fundanalysis',
-    keepMounted: true,
-    render: ({ metadata }: TabContext): ReactElement => <FundAnalysisPanel funds={metadata} />,
-  },
-  {
-    id: 'overlap',
-    keepMounted: true,
-    render: ({ metadata }: TabContext): ReactElement => <OverlapPanel funds={metadata} />,
-  },
-  {
     id: 'rebalance',
+    group: 'simulate',
     keepMounted: true,
     render: ({ metadata }: TabContext): ReactElement => <RebalanceSensitivityPanel funds={metadata} />,
   },
   {
     id: 'tactical',
+    group: 'simulate',
     keepMounted: true,
     render: ({ metadata }: TabContext): ReactElement => <TacticalAllocationPanel funds={metadata} />,
   },
   {
     id: 'bitcoin',
+    group: 'simulate',
     keepMounted: true,
     render: ({ metadata }: TabContext): ReactElement => <BitcoinPanel funds={metadata} />,
   },
   {
     id: 'wallofworry',
+    group: 'simulate',
     keepMounted: true,
     hidden: true,
     render: (): ReactElement => <WallOfWorryPanel />,
   },
   {
+    id: 'advisor',
+    group: 'plan',
+    keepMounted: false,
+    render: ({ metadata }: TabContext): ReactElement => <AdvisorPanel funds={metadata} />,
+  },
+  {
+    id: 'myportfolio',
+    group: 'plan',
+    keepMounted: false,
+    render: ({ metadata }: TabContext): ReactElement => <MyPortfolioPanel funds={metadata} />,
+  },
+  {
     id: 'calculator',
+    group: 'plan',
     keepMounted: false,
     render: ({ state, onSelectCalculator }: TabContext): ReactElement => (
       <CalculatorTab calcId={state.calcId} onSelect={onSelectCalculator} />
     ),
   },
   {
-    id: 'profiles',
-    keepMounted: false,
-    render: ({ metadata }: TabContext): ReactElement => <FundProfilePanel funds={metadata} />,
-  },
-  {
     id: 'methodology',
+    group: 'reference',
     keepMounted: false,
     render: (): ReactElement => <MethodologyPanel />,
   },

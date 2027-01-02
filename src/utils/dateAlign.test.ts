@@ -22,7 +22,7 @@ describe('alignWeeklySeries', () => {
   it('forward-fills a gap within tolerance (<=14 days)', () => {
     const a = [
       { date: '2024-01-05', price: 100 },
-      { date: '2024-01-12', price: 110 }, // B thiếu ngày này, cách A 7 ngày trước đó — trong ngưỡng
+      { date: '2024-01-12', price: 110 }, // B thiếu ngày này, cách A 7 ngày trước đó, trong ngưỡng
       { date: '2024-01-19', price: 120 },
     ]
     const b = [
@@ -52,7 +52,7 @@ describe('alignWeeklySeries', () => {
   })
 
   it('gives the same result whether the gap is expressed in daily or weekly points', () => {
-    // Cùng 1 khoảng trống ~10 ngày ở B, nhưng A có mật độ daily thay vì weekly —
+    // Cùng 1 khoảng trống ~10 ngày ở B, nhưng A có mật độ daily thay vì weekly,
     // kết quả phải NHẤT QUÁN (không phụ thuộc "2 bước" mà phụ thuộc "14 ngày").
     const aDaily = [
       { date: '2024-01-01', price: 100 },
@@ -69,7 +69,7 @@ describe('alignWeeklySeries', () => {
     ]
     const b = [
       { date: '2024-01-01', price: 10 },
-      { date: '2024-01-11', price: 11 }, // 10 ngày sau — vẫn trong ngưỡng 14 ngày
+      { date: '2024-01-11', price: 11 }, // 10 ngày sau, vẫn trong ngưỡng 14 ngày
     ]
     const result = alignWeeklySeries(aDaily, b)
     // Toàn bộ 11 ngày phải còn lại (không bị cắt vì "quá 2 điểm" như logic cũ)

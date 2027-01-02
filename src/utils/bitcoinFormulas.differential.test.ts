@@ -1,5 +1,5 @@
 /**
- * DIFFERENTIAL TEST — kiểm chứng độc lập mọi công thức tab Bitcoin.
+ * DIFFERENTIAL TEST, kiểm chứng độc lập mọi công thức tab Bitcoin.
  *
  * Ý tưởng: với mỗi hàm trong calculations.ts / portfolio.ts / dateAlign.ts /
  * dividendAdjust.ts / cycleReturns.ts mà BitcoinPanel dùng, VIẾT LẠI MỘT CÁCH
@@ -145,7 +145,7 @@ function refRiskContribution(
   return { contribA: (margA * wA) / portSd, contribB: (margB * wB) / portSd }
 }
 
-/** Tệ nhất rolling window theo ngày lịch — nhân TRỰC TIẾP từng cửa sổ (O(n·w)). */
+/** Tệ nhất rolling window theo ngày lịch, nhân TRỰC TIẾP từng cửa sổ (O(n·w)). */
 function refWorstRollingCalendarReturn(returns: ReturnPoint[], windowDays: number): number {
   const n = returns.length
   if (n === 0) return 0
@@ -188,7 +188,7 @@ function refRollingWindowStarts(dates: number[], periodMonths: number): number[]
   return starts
 }
 
-/** Rolling cumulative return — windowed product trực tiếp, không log-prefix. */
+/** Rolling cumulative return, windowed product trực tiếp, không log-prefix. */
 function refRollingCumulativeReturns(returns: ReturnPoint[], periodMonths: number): ReturnPoint[] {
   const n = returns.length
   if (n === 0) return []
@@ -205,7 +205,7 @@ function refRollingCumulativeReturns(returns: ReturnPoint[], periodMonths: numbe
   return out
 }
 
-/** Rolling annualized stdev — variance từng cửa sổ bằng sum-of-squares. */
+/** Rolling annualized stdev, variance từng cửa sổ bằng sum-of-squares. */
 function refRollingAnnualizedStdev(returns: ReturnPoint[], periodMonths: number): ReturnPoint[] {
   const n = returns.length
   if (n < 2) return []
@@ -230,7 +230,7 @@ function refRollingAnnualizedStdev(returns: ReturnPoint[], periodMonths: number)
   return out
 }
 
-/** Rolling max drawdown — mô phỏng maxDrawdown() từng cửa sổ. */
+/** Rolling max drawdown, mô phỏng maxDrawdown() từng cửa sổ. */
 function refRollingMaxDrawdown(returns: ReturnPoint[], periodMonths: number): ReturnPoint[] {
   const n = returns.length
   if (n === 0) return []
@@ -286,7 +286,7 @@ function refPositiveRollingRate(rolling: ReturnPoint[]): number | null {
 }
 
 /**
- * Portfolio simulation — SHARE-BASED (khác production value-based).
+ * Portfolio simulation, SHARE-BASED (khác production value-based).
  * mỗi quỹ có price (bắt đầu 1) và shares (bắt đầu = weight). Giá trị = shares × price.
  * Rebalance: chia lại shares theo weight mục tiêu tại tổng hiện tại.
  */
@@ -330,7 +330,7 @@ function refShouldRebalance(currentDate: string, nextDate: string, freq: Rebalan
   }
 }
 
-/** alignMultiSeries — dùng con trỏ chỉ số (pointer) thay vì Map. */
+/** alignMultiSeries, dùng con trỏ chỉ số (pointer) thay vì Map. */
 function refAlignMultiSeries(allSeries: PricePoint[][]): { dates: string[]; prices: number[][] } {
   const n = allSeries.length
   if (n === 0) throw new Error('no series')
@@ -377,7 +377,7 @@ function refAlignMultiSeries(allSeries: PricePoint[][]): { dates: string[]; pric
   return { dates, prices }
 }
 
-/** applyDividendAdjustment — forward-scan tìm closePreEx thay vì reverse-scan. */
+/** applyDividendAdjustment, forward-scan tìm closePreEx thay vì reverse-scan. */
 function refApplyDividendAdjustment(daily: PricePoint[], events: { exDate: string; amountPerCert: number; taxRate: number }[]): PricePoint[] {
   if (events.length === 0 || daily.length === 0) return daily
   const sorted = [...events].sort((a, b) => a.exDate.localeCompare(b.exDate))

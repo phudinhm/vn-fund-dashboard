@@ -4,11 +4,11 @@ import { ZERO_VOLATILITY_EPSILON } from './calculations'
  * Hệ số tương quan Pearson giữa lợi nhuận của các tài sản.
  *
  * Vì sao cần: dashboard cho phép ghép nhiều quỹ vào một danh mục, nhưng chọn 5
- * quỹ cổ phiếu Việt Nam cùng lúc thường KHÔNG đa dạng hoá được gì — chúng cùng
+ * quỹ cổ phiếu Việt Nam cùng lúc thường KHÔNG đa dạng hoá được gì, chúng cùng
  * lên cùng xuống. Tab Overlap so trùng lặp CỔ PHIẾU nắm giữ; bảng này so cái
  * thực sự quyết định rủi ro danh mục: hai quỹ có đi cùng nhịp hay không.
  *
- * Đầu vào là các chuỗi lợi nhuận ĐÃ CĂN CHỈNH cùng mốc ngày (aligned) — cùng
+ * Đầu vào là các chuỗi lợi nhuận ĐÃ CĂN CHỈNH cùng mốc ngày (aligned), cùng
  * độ dài, cùng thứ tự. useMultiComparison đã căn sẵn nên truyền thẳng vào được.
  */
 
@@ -18,7 +18,7 @@ import { ZERO_VOLATILITY_EPSILON } from './calculations'
  * Trả về null khi không tính được thay vì một con số vô nghĩa:
  *   - dưới 2 điểm thì không có khái niệm tương quan;
  *   - một trong hai chuỗi phẳng (độ lệch chuẩn ~0, vd tiết kiệm ngân hàng lãi
- *     cố định) thì mẫu số bằng 0 — hệ số không xác định, không phải bằng 0.
+ *     cố định) thì mẫu số bằng 0, hệ số không xác định, không phải bằng 0.
  */
 export function pearson(a: number[], b: number[]): number | null {
   const n = Math.min(a.length, b.length)

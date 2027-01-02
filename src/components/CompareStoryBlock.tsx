@@ -308,7 +308,7 @@ function DrawdownSection({ stats }: { stats: FundStats[] }) {
                 ? formatRecovery(s.recoveryWeeks, language)
                 : s.underwaterWeeks !== null
                   ? <span className="cmp-underwater">{t('story.notRecovered', { time: formatRecovery(s.underwaterWeeks, language) })}</span>
-                  : '—'}
+                  : 'n/a'}
             </span>
           </div>
         ))}

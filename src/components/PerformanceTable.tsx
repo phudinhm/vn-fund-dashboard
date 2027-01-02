@@ -90,7 +90,7 @@ export function PerformanceTable({ stats }: Props) {
                     ? t('perf.sharpeNA')
                     : undefined}
                 >
-                  {s.sharpe === null ? '—' : s.sharpe.toFixed(2)}
+                  {s.sharpe === null ? 'n/a' : s.sharpe.toFixed(2)}
                 </td>
                 <td className={cls('perf-neg', isBest(s.maxDD, bestMaxDD) && 'perf-best')}>
                   {fmtPct(s.maxDD)}

@@ -2,7 +2,7 @@ import { memo, useState } from 'react'
 import type { DrawdownBucketRow } from '../utils/lsVsDca'
 import { MIN_DRAWDOWN_EPISODES, dcaEndingForNarrative } from '../utils/lsVsDca'
 import { formatVND } from '../utils/vndFormat'
-import { useT, useTRich, translateStatic } from '../i18n'
+import { useT, useTRich, translateStatic, numberLocale } from '../i18n'
 import { useLanguage } from '../hooks/useLanguage'
 import type { Language } from '../hooks/useLanguage'
 
@@ -110,7 +110,7 @@ function DrawdownBucketChartImpl({ views, totalCapital, dcaMonths }: Props) {
 
       <div className="ddbucket-baseline">
         <span className="ddbucket-baseline-label">
-          {t('ddb.baselineLabel', { n: totalScenarios.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US') })}
+          {t('ddb.baselineLabel', { n: totalScenarios.toLocaleString(numberLocale(language)) })}
         </span>
         <span className="ddbucket-baseline-value">
           {tr('ddb.lsWins', { pct: (baselineWinRate * 100).toFixed(0) })}

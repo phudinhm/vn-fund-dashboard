@@ -42,7 +42,7 @@ interface PeriodOption {
 
 const ASSET_COLORS: Record<AssetType, string> = {
   STOCK: 'var(--color-primary)',
-  BOND: '#818cf8',
+  BOND: '#38bdf8',
   CASH: '#34d399',
   OTHER: '#94a3b8',
 }
@@ -54,10 +54,10 @@ const ASSET_LABEL_KEYS: Record<AssetType, TranslationKey> = {
   OTHER: 'fa.asset.other',
 }
 
-const INDUSTRY_COLORS = ['#3b82f6', '#f59e0b', '#059669', '#8b5cf6', '#ef4444', '#0ea5e9', '#f97316', '#64748b']
+const INDUSTRY_COLORS = ['#3b82f6', '#f59e0b', '#059669', '#14b8a6', '#ef4444', '#0ea5e9', '#f97316', '#64748b']
 const NAV_COLOR = '#0ea5e9'
 const DRAWDOWN_COLOR = '#dc2626'
-const CONCENTRATION_COLOR = '#8b5cf6'
+const CONCENTRATION_COLOR = '#14b8a6'
 
 const selectStyles = {
   control: (base: Record<string, unknown>) => ({
@@ -98,7 +98,7 @@ function formatAxisTick(period: string): string {
 }
 
 function formatPercent(value: number | null): string {
-  if (value === null) return '—'
+  if (value === null) return 'n/a'
   return `${(value * 100).toFixed(2)}%`
 }
 
@@ -194,7 +194,7 @@ export function FundHoldingsAnalysis({ fund, source }: Props) {
     [holdings],
   )
 
-  // Mức độ tập trung top-5 qua các kỳ — chỉ có nghĩa khi quỹ có nhiều kỳ.
+  // Mức độ tập trung top-5 qua các kỳ, chỉ có nghĩa khi quỹ có nhiều kỳ.
   const concentration = useMemo(() => {
     if (!csvText || periods.length < 2) return []
     return [...periods].sort().map(p => {
@@ -270,7 +270,7 @@ export function FundHoldingsAnalysis({ fund, source }: Props) {
                 <YAxis tick={{ fontSize: 11 }} width={76} domain={['auto', 'auto']} tickFormatter={(v: number) => Math.round(v).toLocaleString(numberLocale(language))} />
                 <RechartsTooltip
                   formatter={(value: number | string) => [
-                    `${Number(value).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')} đ`,
+                    `${Number(value).toLocaleString(numberLocale(language))} đ`,
                     t('fa.navLabel'),
                   ]}
                   labelFormatter={(p: string) => p}
@@ -474,7 +474,7 @@ export function FundHoldingsAnalysis({ fund, source }: Props) {
                           {h.industry && <span className="fund-analysis-industry">{sectorName(h.industry)}</span>}
                         </td>
                         <td>{t(ASSET_LABEL_KEYS[h.type])}</td>
-                        <td>{h.assetValue > 0 ? formatVND(h.assetValue) : '—'}</td>
+                        <td>{h.assetValue > 0 ? formatVND(h.assetValue) : 'n/a'}</td>
                         <td>{h.weightPct.toFixed(2)}%</td>
                       </tr>
                     ))}

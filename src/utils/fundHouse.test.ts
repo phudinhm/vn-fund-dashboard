@@ -48,7 +48,7 @@ describe('fundGroupLabel', () => {
 
 describe('fund metadata coverage', () => {
   it('maps every real fund in fund_metadata.json to a fund house', () => {
-    // Vàng và crypto không thuộc công ty quản lý quỹ nào — gom theo loại tài sản.
+    // Vàng và crypto không thuộc công ty quản lý quỹ nào, gom theo loại tài sản.
     const unmapped = metadata
       .filter(f => f.type !== 'gold' && f.type !== 'crypto')
       .filter(f => fundHouse(f.id) === null)

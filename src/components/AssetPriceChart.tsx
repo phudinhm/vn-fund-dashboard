@@ -5,7 +5,7 @@ import {
 import type { ChartSeries, FundMeta, ReturnPoint } from '../types'
 import { formatVND, formatVNDFull } from '../utils/vndFormat'
 import { getYearTicks, formatYear, formatTooltipDate } from '../utils/chartPlumbing'
-import { useT, translateStatic } from '../i18n'
+import { useT, translateStatic, numberLocale } from '../i18n'
 import { useLanguage, type Language } from '../hooks/useLanguage'
 
 export interface AssetPriceSeries extends ChartSeries {
@@ -243,11 +243,11 @@ function unitOf(meta: FundMeta | undefined, lang: Language): string {
 }
 
 /** Format giá trị hiển thị theo loại tài sản. Chỉ số thị trường (VNINDEX,
- *  VN30...) tính bằng điểm, không phải tiền — không gắn đơn vị "đ". */
+ *  VN30...) tính bằng điểm, không phải tiền, không gắn đơn vị "đ". */
 function formatAssetValue(value: number, meta: FundMeta | undefined, lang: Language): string {
   if (meta?.type === 'index') {
     return translateStatic('price.indexPoints', lang, {
-      v: Math.round(value).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US'),
+      v: Math.round(value).toLocaleString(numberLocale(lang)),
     })
   }
   return `${formatVNDFull(value)} / ${unitOf(meta, lang)}`

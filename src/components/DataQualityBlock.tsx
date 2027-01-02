@@ -63,9 +63,9 @@ export function DataQualityBlock({
 
   if (reports.length === 0) return null
 
-  // Quỹ có endDate muộn nhất — con số "Cập nhật tới" và "(N ngày trước)" phải
+  // Quỹ có endDate muộn nhất, con số "Cập nhật tới" và "(N ngày trước)" phải
   // lấy từ CÙNG một quỹ. Trước đây lastUpdated lấy max endDate, còn stalestDays
-  // lấy max daysStale của mọi quỹ — hai quỹ lệch ngày thì ra "Cập nhật tới
+  // lấy max daysStale của mọi quỹ, hai quỹ lệch ngày thì ra "Cập nhật tới
   // 14/08 (1 ngày trước)" dù 14/08 là hôm nay, "1 ngày trước" là của quỹ kia.
   const freshest = reports.reduce(
     (max, r) => (r.endDate > max.endDate ? r : max),

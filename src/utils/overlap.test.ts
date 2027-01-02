@@ -9,7 +9,7 @@ import {
   type Holding,
 } from './overlap'
 
-// Dữ liệu thật từ public/data/holdings/DCDS_holdings.csv — danh mục đầy đủ kỳ 2026-07-01
+// Dữ liệu thật từ public/data/holdings/DCDS_holdings.csv, danh mục đầy đủ kỳ 2026-07-01
 // (nguồn báo cáo tài chính chính thức, fund_reports_to_holdings.py, 13/08/2026).
 // 44 cổ phiếu + 1 trái phiếu + tiền mặt + tài sản khác. Ngành theo vnstock.
 const DCDS_CSV = `date,stock_code,industry,weight_pct,asset_value,type_asset
@@ -62,7 +62,7 @@ const DCDS_CSV = `date,stock_code,industry,weight_pct,asset_value,type_asset
 2026-07-01,OTHER,,5.81,347183861909,OTHER
 `
 
-// Dữ liệu thật từ public/data/holdings/VESAF_holdings.csv — danh mục đầy đủ kỳ 2026-07-01.
+// Dữ liệu thật từ public/data/holdings/VESAF_holdings.csv, danh mục đầy đủ kỳ 2026-07-01.
 // 30 cổ phiếu.
 const VESAF_CSV = `date,stock_code,industry,weight_pct,asset_value,type_asset
 2026-07-01,BVH,Bảo hiểm,7.21,40000000000,STOCK
@@ -257,7 +257,7 @@ describe('parseIndustryCSV', () => {
   })
 })
 
-describe('computeOverlap — real DCDS vs VESAF', () => {
+describe('computeOverlap, real DCDS vs VESAF', () => {
   const a = parseHoldingsCSV(DCDS_CSV)
   const b = parseHoldingsCSV(VESAF_CSV)
   const r = computeOverlap(a, b)!
@@ -272,7 +272,7 @@ describe('computeOverlap — real DCDS vs VESAF', () => {
     expect(codes).toEqual(['ACB', 'CTG', 'CTR', 'DHC', 'DMX', 'FPT', 'GMD', 'HPG', 'MBB', 'MWG', 'PVS', 'TCB', 'TCX', 'VCB', 'VND'])
   })
 
-  it('top overlap sorted by min(wA,wB) descending — MWG first', () => {
+  it('top overlap sorted by min(wA,wB) descending, MWG first', () => {
     expect(r.overlap[0]!.stockCode).toBe('MWG')
     expect(r.overlap[0]!.minWeight).toBeCloseTo(6.17, 2)
   })
@@ -311,7 +311,7 @@ describe('computeOverlap — real DCDS vs VESAF', () => {
   })
 })
 
-describe('computeOverlap — overweight/underweight directions', () => {
+describe('computeOverlap, overweight/underweight directions', () => {
   const a: Holding[] = [
     { date: '2026-07-01', stockCode: 'VIC', industry: 'BĐS', weightPct: 10, assetValue: 0, type: 'STOCK' },
     { date: '2026-07-01', stockCode: 'BID', industry: 'NH', weightPct: 5, assetValue: 0, type: 'STOCK' },
@@ -364,7 +364,7 @@ describe('computeSectorDrift', () => {
     expect(byName.has('BĐS')).toBe(false)
   })
 
-  it('sorts by |drift| descending — Bảo hiểm (−7.63) first', () => {
+  it('sorts by |drift| descending, Bảo hiểm (−7.63) first', () => {
     // |−7.63| (chỉ B có) lớn nhất; Hạ tầng −7.15, Bất động sản +6.74 đứng sau
     expect(rows[0]!.industry).toBe('Bảo hiểm')
     expect(rows[0]!.drift).toBeCloseTo(-7.63, 2)

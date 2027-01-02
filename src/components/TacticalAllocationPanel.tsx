@@ -920,7 +920,7 @@ function signClass(v: number | null): string {
 }
 
 function fmtPct(v: number | null): string {
-  if (v === null) return '—'
+  if (v === null) return 'n/a'
   const pct = v * 100
   return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'
 }

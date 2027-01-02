@@ -39,7 +39,7 @@ export interface EntryPointPortfolio {
 interface Props {
   portfolios: EntryPointPortfolio[]
   fundData: Map<string, PricePoint[]>
-  /** Giá "bán ra" — chỉ có entry cho quỹ 2-giá (vàng miếng SJC). Xem simulateDCA's purchasePrices option. */
+  /** Giá "bán ra", chỉ có entry cho quỹ 2-giá (vàng miếng SJC). Xem simulateDCA's purchasePrices option. */
   purchasePriceData: Map<string, PricePoint[]>
 }
 
@@ -90,7 +90,7 @@ function DcaEntryPointBlockImpl({ portfolios, fundData, purchasePriceData }: Pro
           const prices = fundData.get(s.fundId)!.filter(pt => pt.date >= entryDate)
           filtered.set(s.fundId, prices)
           // Phải có entry cho MỌI fundId trong danh mục (fallback về `prices`
-          // nếu quỹ không có giá bán riêng) — nếu không, khi danh mục trộn
+          // nếu quỹ không có giá bán riêng), nếu không, khi danh mục trộn
           // vàng + quỹ thường, 2 map sẽ có tập fundId khác nhau khiến
           // alignFundsToCommonGridDaily merge ra 2 lưới ngày khác nhau, làm
           // vàng thiếu giá đúng ngày cần mua → NaN.
@@ -169,7 +169,7 @@ function DcaEntryPointBlockImpl({ portfolios, fundData, purchasePriceData }: Pro
                     >
                       {c.value !== null
                         ? <>{formatCompactVND(c.value, language)} <span className="dca-entry-mult">({formatMultiple(c.value / AMOUNT, language)})</span></>
-                        : '—'}
+                        : 'n/a'}
                     </td>
                   ))}
                 </tr>
@@ -262,14 +262,14 @@ function subtractMonths(dateStr: string, months: number): string {
 function formatCompactVND(v: number, lang: Language): string {
   if (v >= 1e9) {
     const num = (v / 1e9).toFixed(2)
-    return translateStatic('entry.billion', lang, { v: lang === 'vi' ? num.replace('.', ',') : num })
+    return translateStatic('entry.billion', lang, { v: lang === 'en' ? num : num.replace('.', ',') })
   }
   return translateStatic('entry.million', lang, { v: Math.round(v / 1e6) })
 }
 
 function formatMultiple(v: number, lang: Language): string {
   const num = v.toFixed(2)
-  return (lang === 'vi' ? num.replace('.', ',') : num) + '×'
+  return (lang === 'en' ? num : num.replace('.', ',')) + '×'
 }
 
 /** "2016-07-15" → "07/2016" */

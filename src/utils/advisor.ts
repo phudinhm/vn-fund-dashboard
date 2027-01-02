@@ -24,7 +24,7 @@ import { percentileSorted } from './stats'
  * LS vs DCA (computeRollingScenarios), chạy trên danh mục ứng viên rồi xếp
  * hạng theo một công thức lộ rõ. Người dùng đổi khẩu vị rủi ro hay kỳ hạn thì
  * đáp án đổi, và luôn kèm cỡ mẫu thật (số quãng độc lập) để biết chỗ nào chưa
- * đủ dữ liệu — cùng tinh thần trung thực với các khối khác trong app.
+ * đủ dữ liệu, cùng tinh thần trung thực với các khối khác trong app.
  */
 
 export type RiskProfile = 'conservative' | 'balanced' | 'aggressive'
@@ -68,7 +68,7 @@ export interface AdvisorCandidate {
 
 /**
  * Danh mục ứng viên: một dải từ tiết kiệm tới cổ phiếu thuần, dựng từ quỹ có
- * lịch sử dài và thanh khoản tốt. Cố ý ít và dễ hiểu — người dùng cần một câu
+ * lịch sử dài và thanh khoản tốt. Cố ý ít và dễ hiểu, người dùng cần một câu
  * trả lời đọc được, không phải bảng xếp hạng 80 quỹ.
  */
 export const ADVISOR_CANDIDATES: AdvisorCandidate[] = [
@@ -161,7 +161,7 @@ export interface AdvisorInput {
 /** Lấy thưa một ngày bắt đầu mỗi 5 ngày (~hàng tuần), xem startStride ở computeRollingScenarios. */
 const START_STRIDE = 5
 
-/** Kết quả mô phỏng của một danh mục — chưa phụ thuộc khẩu vị rủi ro. */
+/** Kết quả mô phỏng của một danh mục, chưa phụ thuộc khẩu vị rủi ro. */
 interface SimulatedCandidate {
   candidate: AdvisorCandidate
   scenarios: LSvsDCAScenario[]
@@ -343,7 +343,7 @@ export function chooseDeployment(
   })
 
   // LUMP_FRACTIONS đi từ gọn nhất (một lần) tới chia đợt hoàn toàn, nên chỉ đổi
-  // phương án khi phương án sau hơn hẳn — hoà thì giữ cái gọn hơn.
+  // phương án khi phương án sau hơn hẳn, hoà thì giữ cái gọn hơn.
   let best = options[0]!
   for (const o of options) {
     if (o.score > best.score + SCORE_TIE) best = o

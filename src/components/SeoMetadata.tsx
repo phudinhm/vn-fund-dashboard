@@ -74,7 +74,7 @@ export function SeoMetadata({ tab }: { tab: TabId }) {
     setMetaContent('property', 'og:title', title)
     setMetaContent('property', 'og:description', description)
     setMetaContent('property', 'og:url', canonical)
-    setMetaContent('property', 'og:locale', language === 'vi' ? 'vi_VN' : 'en_US')
+    setMetaContent('property', 'og:locale', language === 'vi' ? 'vi_VN' : language === 'de' ? 'de_DE' : 'en_US')
     setMetaContent('name', 'twitter:title', title)
     setMetaContent('name', 'twitter:description', description)
     setMetaContent('name', 'robots', !meta.indexable || !appHomepage ? 'noindex, follow' : 'index, follow')

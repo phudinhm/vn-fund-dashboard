@@ -5,7 +5,7 @@ import { useLanguage } from '../hooks/useLanguage'
 import type { FundPeriodSummary } from '../utils/fundReport'
 
 // industryAllocationForPeriod dịch tên ngành qua sectorName(), đọc ngôn ngữ
-// từ store toàn cục (không nhận tham số lang) — ghim tiếng Việt để test
+// từ store toàn cục (không nhận tham số lang), ghim tiếng Việt để test
 // không phụ thuộc ngôn ngữ mặc định hiện tại của app.
 beforeAll(() => {
   const { result } = renderHook(() => useLanguage())

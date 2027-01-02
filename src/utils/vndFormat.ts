@@ -1,14 +1,16 @@
 import { getLanguage, type Language } from '../hooks/useLanguage'
+import { numberLocale } from '../i18n'
 
 /**
  * Đơn vị rút gọn của tiền VND, theo ngôn ngữ đang chọn.
  *
- * Số vẫn là đồng ở cả hai ngôn ngữ — chỉ có tên bậc là dịch, để câu tiếng Anh
+ * Số vẫn là đồng ở cả hai ngôn ngữ, chỉ có tên bậc là dịch, để câu tiếng Anh
  * không lẫn "408 triệu" vào giữa.
  */
 const SCALE_WORDS = {
   vi: { billion: 'tỷ', million: 'triệu' },
   en: { billion: 'bn', million: 'm' },
+  de: { billion: 'Mrd.', million: 'Mio.' },
 } as const
 
 /**
@@ -44,7 +46,7 @@ export function formatVND(value: number, lang: Language = getLanguage()): string
 
 /** Full VND, ví dụ 2.500.000.000 đ, dùng cho tooltip chi tiết */
 export function formatVNDFull(value: number, lang: Language = getLanguage()): string {
-  return Math.round(value).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US') + ' đ'
+  return Math.round(value).toLocaleString(numberLocale(lang)) + ' đ'
 }
 
 /**
@@ -123,11 +125,11 @@ export function formatVNDAxis(value: number, lang: Language = getLanguage()): st
   if (v >= 1_000_000_000) {
     const ty = v / 1_000_000_000
     const fmt = ty >= 10 ? ty.toFixed(0) : ty.toFixed(1).replace(/\.0$/, '')
-    const decimal = lang === 'vi' ? fmt.replace('.', ',') : fmt
-    return `${sign}${decimal} ${lang === 'vi' ? 'tỷ' : 'bn'}`
+    const decimal = lang === 'en' ? fmt : fmt.replace('.', ',')
+    return `${sign}${decimal} ${SCALE_WORDS[lang].billion}`
   }
   if (v >= 1_000_000) {
-    return `${sign}${Math.round(v / 1_000_000)}${lang === 'vi' ? 'tr' : 'm'}`
+    return `${sign}${Math.round(v / 1_000_000)}${lang === 'vi' ? 'tr' : lang === 'de' ? ' Mio.' : 'm'}`
   }
   if (v >= 1_000) {
     return `${sign}${Math.round(v / 1_000)}k`

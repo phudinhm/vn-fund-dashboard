@@ -31,7 +31,7 @@ export function MethodologyEn() {
           For funds that pay dividends (DCDE, for instance), historical prices are{' '}
           <strong>adjusted for dividends after tax</strong> at load time, using Yahoo-style
           adjustment factors. Performance therefore already assumes dividends are
-          reinvested — you do not have to add anything yourself.
+          reinvested, you do not have to add anything yourself.
         </p>
         <p>
           Funds publish NAV on different days, especially the older ones. Before computing
@@ -57,7 +57,7 @@ export function MethodologyEn() {
           being lumped together and credited once at year end.
         </p>
         <p>
-          A limit worth knowing: real bank rates move year to year — 4% one year, 8% the
+          A limit worth knowing: real bank rates move year to year, 4% one year, 8% the
           next. The number you enter here is <strong>fixed for the whole backtest</strong>,
           whether that is 10 years or 20. This is not historical rate data. The "assumed
           fixed rate" label in the fund dropdown says exactly that.
@@ -76,7 +76,7 @@ export function MethodologyEn() {
           <li>
             <strong>The Sharpe ratio (Bitcoin tab).</strong> Sharpe is return divided by
             volatility. Savings has zero volatility, and dividing by zero does not give
-            "infinite efficiency" — it is undefined, so the cell is left blank. Sharpe exists
+            "infinite efficiency", it is undefined, so the cell is left blank. Sharpe exists
             to compare two risky assets; applying it to a riskless one is using the wrong
             ruler.
           </li>
@@ -218,7 +218,7 @@ export function MethodologyEn() {
         <h4 className="method-sub">2.4. TWRR (time-weighted return)</h4>
         <p>
           The question: how did the portfolio itself perform, regardless of how much you
-          contributed and when? TWRR is separated entirely from cash flows — it measures the
+          contributed and when? TWRR is separated entirely from cash flows, it measures the
           fund’s performance, not your wallet’s.
         </p>
         <p>
@@ -249,7 +249,7 @@ export function MethodologyEn() {
           </ul>
           <p>
             TWRR = (1 + 0.10)(1 − 0.10) − 1 = <strong>−1%</strong>. Exactly what the market
-            did — up 10%, then down 10% — with nothing to do with the extra 100 you put in
+            did, up 10%, then down 10%, with nothing to do with the extra 100 you put in
             partway. Your account balance, meanwhile, went 100 → 210 → 189, which is a
             different story altogether.
           </p>
@@ -344,7 +344,7 @@ export function MethodologyEn() {
 
         <h4 className="method-sub">3.2. Deepest, average and longest drawdown</h4>
         <p>
-          All three of these are computed on the TWRR drawdown series — the fund’s own
+          All three of these are computed on the TWRR drawdown series, the fund’s own
           decline, not the decline you actually saw in your balance (see 3.1 for why the two
           differ).
         </p>
@@ -419,7 +419,7 @@ export function MethodologyEn() {
         <h4 className="method-sub">4.2. Buying more when you see red</h4>
         <p>
           The mirror image: whenever the fund falls past the threshold, this assumes you
-          deliberately put in extra — buying more while it is cheap. Because this invests{' '}
+          deliberately put in extra, buying more while it is cheap. Because this invests{' '}
           <em>more</em> capital rather than less, the table has no "opportunity cost" column.
         </p>
         <p>
@@ -454,13 +454,13 @@ export function MethodologyEn() {
         <h4 className="method-sub">4.4. The same 100 million, entered at different times</h4>
         <p>
           This is the real-money, real-dates version of "how much does entering early or late
-          matter". For each starting point — 10 years, 5 years, 3 years, 1 year and 6 months
-          ago — it assumes a single 100 million purchase at that day’s NAV, held to today:
+          matter". For each starting point, 10 years, 5 years, 3 years, 1 year and 6 months
+          ago, it assumes a single 100 million purchase at that day’s NAV, held to today:
         </p>
         <Formula>Value today = 100 million × (NAV today / NAV at entry)</Formula>
         <p>
           NAV is dividend-adjusted, so the figure already includes reinvested dividends. This
-          is not a probability distribution — it is the specific number you would be looking
+          is not a probability distribution, it is the specific number you would be looking
           at in your account.
         </p>
         <SeenAt where="Where you see it, in the DCA tab">the "The same 100 million, entered at different times" table.</SeenAt>
@@ -472,13 +472,13 @@ export function MethodologyEn() {
         <p>
           The Endgame section projects forward by assuming you keep contributing steadily and
           the portfolio compounds at some baseline rate. That baseline is the{' '}
-          <strong>asset’s own TWRR-style CAGR</strong> — the fund’s TWRR growth annualised
+          <strong>asset’s own TWRR-style CAGR</strong>, the fund’s TWRR growth annualised
           over real calendar time:
         </p>
         <Formula>Asset CAGR = (1 + whole-period TWRR growth)<sup>1 / years</sup> − 1</Formula>
         <p>
           An important choice: the projection does <strong>not</strong> use "ending value
-          divided by total invested", because that figure is artificially depressed — most
+          divided by total invested", because that figure is artificially depressed, most
           DCA capital went in recently and has not had time to compound. Using it as the
           baseline would project far too low. The asset’s own CAGR reflects its actual
           long-run earning power.
@@ -503,7 +503,7 @@ export function MethodologyEn() {
         <p>
           The result is a distribution by month (the p10, p25, p50, p75 and p90 levels).
           Because the samples come from the fund’s own real history, that range already
-          contains bad stretches like the 2018–2019 bear market and COVID in March 2020.
+          contains bad stretches like the 2018-2019 bear market and COVID in March 2020.
         </p>
         <SeenAt where="Where you see it, in the DCA tab">the Monte Carlo chart in the "Endgame" section.</SeenAt>
       </Section>

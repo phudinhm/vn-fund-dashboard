@@ -66,11 +66,11 @@ export function alignFundsToCommonGrid(
   // forward-fill bằng giá tuần gần nhất đã biết, thay vì bỏ hẳn tuần đó.
   // Nếu không forward-fill, một danh mục nhiều quỹ sẽ mất cả tuần khỏi
   // mô phỏng DCA chỉ vì 1 quỹ thiếu giá tuần đó (xem simulateDCA trong
-  // utils/dca.ts — yêu cầu MỌI quỹ trong danh mục đều có giá mới tính là
+  // utils/dca.ts, yêu cầu MỌI quỹ trong danh mục đều có giá mới tính là
   // tuần hợp lệ), khiến các danh mục nạp tiền không cùng số lần dù cùng
   // khoảng thời gian. Không fill trước ngày quỹ thực sự có dữ liệu đầu tiên.
   //
-  // LƯU Ý: forward-fill ở đây KHÔNG giới hạn số ngày/tuần gap — khác với
+  // LƯU Ý: forward-fill ở đây KHÔNG giới hạn số ngày/tuần gap, khác với
   // alignWeeklySeries/alignMultiSeries (dateAlign.ts, dùng cho tab So Sánh/
   // Mô Phỏng) vốn giới hạn gap tối đa ~14 ngày rồi loại điểm nếu vượt quá.
   // Đây là chủ đích, không phải thiếu sót: tab DCA/LS-vs-DCA cần MỌI danh
@@ -111,11 +111,11 @@ export function alignFundsToCommonGrid(
  *
  * Cùng ý tưởng forward-fill như alignFundsToCommonGrid (bản weekly): quỹ
  * thiếu giá ngày nào thì lấy giá gần nhất trước đó, đảm bảo mọi danh mục
- * (dù dùng quỹ nào) đều đầu tư trên CÙNG một lưới ngày — không có chuyện
+ * (dù dùng quỹ nào) đều đầu tư trên CÙNG một lưới ngày, không có chuyện
  * danh mục A nạp tiền ngày này, danh mục B nạp ngày khác chỉ vì 1 quỹ
  * thiếu giá. Không fill trước ngày quỹ thực sự có dữ liệu đầu tiên.
  *
- * Cũng KHÔNG giới hạn gap (xem ghi chú trong alignFundsToCommonGrid ở trên) —
+ * Cũng KHÔNG giới hạn gap (xem ghi chú trong alignFundsToCommonGrid ở trên),
  * chủ đích cho tab DCA/LS-vs-DCA, khác với dateAlign.ts (tab so sánh).
  */
 export function alignFundsToCommonGridDaily(

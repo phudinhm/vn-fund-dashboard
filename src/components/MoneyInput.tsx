@@ -46,7 +46,7 @@ export function MoneyInput({ value, onChange, min = 0, className }: MoneyInputPr
   }, [value])
 
   // Con trỏ phải được khôi phục theo SỐ CHỮ SỐ đứng trước nó, không phải theo
-  // index ký tự thô — vì dấu "." phân cách hàng nghìn dịch chuyển vị trí mỗi
+  // index ký tự thô, vì dấu "." phân cách hàng nghìn dịch chuyển vị trí mỗi
   // khi số chữ số đổi bậc (999 → 1.000). Thiếu bước này, React ghi đè .value
   // sau mỗi keystroke và trình duyệt tự đẩy con trỏ về cuối input, gây cảm
   // giác giật/nhảy khi gõ số ở giữa (không phải vấn đề hiệu năng CPU).

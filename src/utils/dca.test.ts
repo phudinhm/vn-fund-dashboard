@@ -146,7 +146,7 @@ describe('computeDCARolling', () => {
   })
 
   it('works the same whether points are spaced daily or monthly (date-based, not index-based)', () => {
-    // Cùng tốc độ tăng trưởng nhưng lấy mẫu MỖI NGÀY thay vì mỗi tháng —
+    // Cùng tốc độ tăng trưởng nhưng lấy mẫu MỖI NGÀY thay vì mỗi tháng,
     // kết quả annualized phải vẫn ra ~10%, vì window tính theo ngày lịch.
     const points = []
     const start = new Date('2024-01-01')
@@ -176,7 +176,7 @@ describe('computeDCARolling', () => {
  * Integration test: applyDividendAdjustment → simulateDCA.
  *
  * Đây là bài test end-to-end cho đúng câu hỏi "cổ tức tái đầu tư có phản ánh
- * vào giá trị tài sản và thống kê hiệu suất không" — trước đây applyDividendAdjustment
+ * vào giá trị tài sản và thống kê hiệu suất không", trước đây applyDividendAdjustment
  * và simulateDCA chỉ được test RIÊNG LẺ, không có test nào ghép 2 cái lại để
  * xác nhận hành vi thực tế khi chạy trong DCAPanel.
  *
@@ -185,7 +185,7 @@ describe('computeDCARolling', () => {
  * rồi tăng đúng +10% ở ngày cuối. Có 2 lần nạp tiền: 1 lần TRƯỚC ngày chốt
  * quyền, 1 lần SAU. Nếu tái đầu tư được xử lý đúng, cả 2 lần nạp phải mua
  * được CÙNG SỐ CCQ (vì đều dùng giá đã adjusted như nhau) và cùng tăng 10%
- * — bất kể lần nạp trước đó "trên giấy tờ" là giá thô cao hơn (chưa trừ cổ tức).
+ *, bất kể lần nạp trước đó "trên giấy tờ" là giá thô cao hơn (chưa trừ cổ tức).
  *
  * KẾT LUẬN: công thức tính DCA + cổ tức tái đầu tư của DCDE đang đúng, không có bug.
  *
@@ -194,24 +194,24 @@ describe('computeDCARolling', () => {
  *    thuật chuẩn ngành (giống Yahoo Finance/CRSP) trước khi đưa vào simulateDCA.
  *    Điều này có nghĩa: dù bạn nạp tiền trước hay sau ngày DCDE chốt quyền cổ
  *    tức, số tiền đó đều được mua ở mức giá đã phản ánh đầy đủ giá trị cổ tức
- *    tái đầu tư — không ai bị thiệt hay lợi bất thường chỉ vì thời điểm nạp
+ *    tái đầu tư, không ai bị thiệt hay lợi bất thường chỉ vì thời điểm nạp
  *    tiền rơi trước/sau ngày chốt quyền.
  *
  * 2. Test đã chứng minh bằng số liệu cụ thể, không chỉ đọc code suy luận:
  *    2 lần nạp 1000đ (1 lần trước, 1 lần sau ngày chốt quyền) mua ra đúng
  *    cùng số chứng chỉ quỹ, và tổng tài sản cuối kỳ tăng đúng +10% như kỳ
- *    vọng — không có khoảng "mất mát" hay "lợi thế" giả nào phát sinh quanh
+ *    vọng, không có khoảng "mất mát" hay "lợi thế" giả nào phát sinh quanh
  *    ngày chia cổ tức.
  *
  * 3. Test cũng chứng minh ngược lại: nếu lỡ code dùng nhầm giá NAV thô (chưa
- *    adjusted) thay vì giá đã điều chỉnh, kết quả sẽ sai theo đúng 2 kiểu —
+ *    adjusted) thay vì giá đã điều chỉnh, kết quả sẽ sai theo đúng 2 kiểu,
  *    tài sản cuối kỳ bị tính thấp hơn thực tế, và biểu đồ sẽ hiện một cú sụt
  *    giảm giả gần 19% ngay tại ngày chốt quyền (trong khi thực chất đó chỉ là
  *    cổ tức, không phải mất giá). Việc dựng được kịch bản "sai" và thấy nó
  *    thực sự fail theo đúng cách dự đoán, là bằng chứng cho thấy bộ test này
  *    có khả năng bắt lỗi thật, không phải test hình thức.
  *
- * 4. Phạm vi bao phủ đầy đủ: biểu đồ giá trị tài sản, CAGR, MWRR, drawdown —
+ * 4. Phạm vi bao phủ đầy đủ: biểu đồ giá trị tài sản, CAGR, MWRR, drawdown,
  *    tất cả đều lấy từ cùng 1 chuỗi giá đã adjusted, nên tái đầu tư cổ tức tự
  *    động phản ánh nhất quán vào mọi chỉ số, không cần xử lý riêng lẻ ở từng nơi.
  */
@@ -238,7 +238,7 @@ describe('simulateDCA + applyDividendAdjustment (integration)', () => {
   it('reflects dividend reinvestment in portfolio value: contribution before ex-date buys the same units (and grows the same %) as one after', () => {
     // Raw NAV: cổ tức gross 20đ, thuế 5% → net 19đ, factor = (100-19)/100 = 0.81
     // Chọn giá thô ở ex-date = 81 (đúng bằng giá đã adjusted của closePreEx)
-    // để chuỗi ADJUSTED phẳng tuyệt đối xuyên ngày chốt quyền — cô lập hoàn
+    // để chuỗi ADJUSTED phẳng tuyệt đối xuyên ngày chốt quyền, cô lập hoàn
     // toàn hiệu ứng cổ tức khỏi biến động thị trường thật trong bài test này.
     const events: DividendEvent[] = [
       { exDate: '2024-01-08', payDate: '2024-01-24', amountPerCert: 20, taxRate: 0.05 },
@@ -267,7 +267,7 @@ describe('simulateDCA + applyDividendAdjustment (integration)', () => {
     const finalTWRR = result.cumulative[result.cumulative.length - 1]!.value
     expect(finalTWRR).toBeCloseTo(0.10, 4)
     // Không có drawdown giả do cổ tức gây ra (đây là điều sẽ SAI nếu code
-    // lỡ dùng raw NAV thay vì adjusted — raw NAV rớt 100→81 sẽ hiện thành
+    // lỡ dùng raw NAV thay vì adjusted, raw NAV rớt 100→81 sẽ hiện thành
     // một cú sập -19% giả ngay tại ngày chốt quyền)
     const minDrawdown = Math.min(...result.drawdown.map(d => d.value))
     expect(minDrawdown).toBeCloseTo(0, 4)
@@ -278,7 +278,7 @@ describe('simulateDCA + applyDividendAdjustment (integration)', () => {
     // raw NAV (chưa adjusted) vào simulateDCA, kết quả sẽ SAI theo 2 cách.
     const rawPairs: Array<[string, number]> = [
       ['2024-01-01', 100],
-      ['2024-01-06', 100],  // NẠP LẦN 1 — giá thô 100 (chưa trừ cổ tức)
+      ['2024-01-06', 100],  // NẠP LẦN 1, giá thô 100 (chưa trừ cổ tức)
       ['2024-01-07', 100],
       ['2024-01-08', 81],   // ex-date: NAV rớt "thật" (không được bù lại)
       ['2024-01-13', 81],   // NẠP LẦN 2
@@ -304,7 +304,7 @@ describe('simulateDCA + applyDividendAdjustment (integration)', () => {
 
   it('with zero tax, adjustment factor uses the full dividend amount (net = gross)', () => {
     // Baseline không thuế: factor = (100-10)/100 = 0.9, không có phần dư
-    // gross-vs-net như bài test 5% thuế ở trên — dùng để cô lập việc tính
+    // gross-vs-net như bài test 5% thuế ở trên, dùng để cô lập việc tính
     // factor tách biệt khỏi việc tái đầu tư nói chung.
     const events: DividendEvent[] = [
       { exDate: '2024-01-08', payDate: '2024-01-24', amountPerCert: 10, taxRate: 0 },
@@ -423,8 +423,8 @@ describe('common price grid characterization', () => {
  * `purchasePrices` option: hỗ trợ tài sản 2 giá mua/bán (vàng miếng SJC).
  *
  * Quy ước: `weeklyPrices` (tham số chính) = giá "mua vào" của tiệm vàng
- * (buy — cái nhà đầu tư nhận được nếu bán), dùng để ĐỊNH GIÁ danh mục xuyên
- * suốt. `options.purchasePrices` = giá "bán ra" (sell — cái nhà đầu tư phải
+ * (buy, cái nhà đầu tư nhận được nếu bán), dùng để ĐỊNH GIÁ danh mục xuyên
+ * suốt. `options.purchasePrices` = giá "bán ra" (sell, cái nhà đầu tư phải
  * trả), CHỈ dùng lúc quy đổi tiền → đơn vị khi mua (initial + mỗi lần DCA).
  */
 describe('simulateDCA purchasePrices option (gold buy/sell spread)', () => {
@@ -455,12 +455,12 @@ describe('simulateDCA purchasePrices option (gold buy/sell spread)', () => {
     const expectedUnits = 1000 / 110
 
     // Ngay sau khi mua, định giá lại ở giá MUA VÀO (100) → "lỗ" tức thì đúng
-    // bằng khoảng chênh lệch mua-bán — đây là chi phí spread thật, không phải
+    // bằng khoảng chênh lệch mua-bán, đây là chi phí spread thật, không phải
     // rủi ro thị trường.
     expect(result.values[0]!.value).toBeCloseTo(expectedUnits * 100, 4)
     expect(result.values[0]!.value).toBeCloseTo(909.09, 2)
 
-    // Cuối kỳ: định giá ở giá mua vào mới (110) — vừa đủ hoà vốn, vì giá phải
+    // Cuối kỳ: định giá ở giá mua vào mới (110), vừa đủ hoà vốn, vì giá phải
     // tăng đúng bằng spread mới bù lại được chi phí lúc mua.
     expect(result.finalValue).toBeCloseTo(expectedUnits * 110, 4)
     expect(result.finalValue).toBeCloseTo(1000, 1)
@@ -484,7 +484,7 @@ describe('simulateDCA purchasePrices option (gold buy/sell spread)', () => {
       { date: '2024-01-02', price: 110 },
     ]]])
 
-    // Không truyền purchasePrices — mô phỏng lỗi "quên" gắn giá bán cho vàng
+    // Không truyền purchasePrices, mô phỏng lỗi "quên" gắn giá bán cho vàng
     const buggy = simulateDCA(
       valuationPrices,
       [{ fundId: GOLD, weight: 100 }],
@@ -495,7 +495,7 @@ describe('simulateDCA purchasePrices option (gold buy/sell spread)', () => {
     // Sai #1: mua ở giá 100 thay vì 110 → không thấy khoản "lỗ spread" ngay lúc mua
     expect(buggy.values[0]!.value).toBeCloseTo(1000, 4)
 
-    // Sai #2: finalValue thổi phồng lên +10% thay vì hoà vốn ~0% — bỏ qua
+    // Sai #2: finalValue thổi phồng lên +10% thay vì hoà vốn ~0%, bỏ qua
     // hoàn toàn chi phí chênh lệch mua-bán thật của vàng.
     expect(buggy.finalValue).toBeCloseTo(1100, 4)
   })
@@ -622,7 +622,7 @@ describe('simulateDCA purchasePrices option (gold buy/sell spread)', () => {
  *
  * Bug đã phát hiện: `lastInvestDate` (mốc cadence) chỉ được cập nhật bên
  * trong `buyFunds()`. Khi một lần nạp bị bỏ (panic), `lastInvestDate` đứng
- * yên tại lần nạp thành công gần nhất — khiến `shouldInvest()` (so sánh
+ * yên tại lần nạp thành công gần nhất, khiến `shouldInvest()` (so sánh
  * tháng) tiếp tục trả về true ở MỌI NGÀY còn lại trong cùng một đợt sụt
  * giảm, thay vì chỉ 1 lần/kỳ như logic "hàng tháng" phải có. Kết quả:
  * skippedCount bị đếm trùng theo SỐ NGÀY dữ liệu trong đợt bão, chứ không
@@ -634,13 +634,13 @@ describe('simulateDCA skipContributionWhen cadence (panic-stop skip counting)', 
 
   it('only re-evaluates the skip decision once per period, not once per day inside a drawdown', () => {
     // Nhiều điểm giá TRONG CÙNG tháng 2 (sau khi đã bỏ 1 lần nạp ở đầu
-    // tháng) — nếu cadence không dời đúng, mỗi điểm này sẽ bị tính thêm
+    // tháng), nếu cadence không dời đúng, mỗi điểm này sẽ bị tính thêm
     // 1 lần bỏ nữa dù vẫn cùng 1 kỳ "hàng tháng".
     const prices = new Map([[FUND, [
       { date: '2024-01-01', price: 100 },
       { date: '2024-01-15', price: 100 },
       { date: '2024-01-31', price: 100 },
-      { date: '2024-02-01', price: 100 }, // kỳ nạp tháng 2 bắt đầu — bỏ lần này
+      { date: '2024-02-01', price: 100 }, // kỳ nạp tháng 2 bắt đầu, bỏ lần này
       { date: '2024-02-05', price: 100 }, // vẫn tháng 2, KHÔNG được tính thêm 1 lần bỏ
       { date: '2024-02-10', price: 100 }, // vẫn tháng 2, KHÔNG được tính thêm 1 lần bỏ
       { date: '2024-02-15', price: 100 }, // vẫn tháng 2, KHÔNG được tính thêm 1 lần bỏ
@@ -653,14 +653,14 @@ describe('simulateDCA skipContributionWhen cadence (panic-stop skip counting)', 
       { initialAmount: 0, cashflowAmount: 100, cashflowFreq: 'monthly' },
       'quarterly',
       {
-        // Luôn bỏ qua (mô phỏng "kẹt" trong 1 đợt sụt giảm dài) — cô lập
+        // Luôn bỏ qua (mô phỏng "kẹt" trong 1 đợt sụt giảm dài), cô lập
         // hoàn toàn việc đếm cadence khỏi logic ngưỡng drawdown thật.
         skipContributionWhen: () => { skipCallCount++; return true },
       },
     )
 
     // Chỉ 1 kỳ "hàng tháng" thực sự bắt đầu trong chuỗi này (ranh giới
-    // 01→02), nên chỉ được gọi skipContributionWhen đúng 1 lần — không phải
+    // 01→02), nên chỉ được gọi skipContributionWhen đúng 1 lần, không phải
     // 4 lần (số điểm dữ liệu trong tháng 2).
     expect(skipCallCount).toBe(1)
   })

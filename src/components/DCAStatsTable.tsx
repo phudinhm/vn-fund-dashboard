@@ -1,5 +1,5 @@
 import { memo } from 'react'
-import { useT, translateStatic } from '../i18n'
+import { useT, translateStatic, numberLocale } from '../i18n'
 import { getLanguage, useLanguage, type Language } from '../hooks/useLanguage'
 
 interface StatsRow {
@@ -28,7 +28,7 @@ interface Props {
   portfolios: StatsRow[]
 }
 
-/** Bảng thống kê ngang: mỗi danh mục 1 hàng, các chỉ số nằm cạnh nhau để dễ so sánh — bổ sung cho dca-summary-grid (dạng thẻ dọc) ở trên. */
+/** Bảng thống kê ngang: mỗi danh mục 1 hàng, các chỉ số nằm cạnh nhau để dễ so sánh, bổ sung cho dca-summary-grid (dạng thẻ dọc) ở trên. */
 function DCAStatsTableImpl({ portfolios }: Props) {
   const t = useT()
   const { language } = useLanguage()
@@ -115,15 +115,15 @@ function DCAStatsTableImpl({ portfolios }: Props) {
                   <td className={signClass(p.twrrGross)} title={annualTitle(p.twrrGross)}>{formatAnnualized(p.twrrGross)}</td>
                   <td className={signClass(p.mwrr)} title={annualTitle(p.mwrr)}>{formatAnnualized(p.mwrr)}</td>
                   <td className={p.maxDrawdown !== null && p.maxDrawdown < 0 ? 'dca-loss' : ''}>
-                    {p.maxDrawdown !== null ? (p.maxDrawdown * 100).toFixed(2) + '%' : '—'}
+                    {p.maxDrawdown !== null ? (p.maxDrawdown * 100).toFixed(2) + '%' : 'n/a'}
                   </td>
                   <td className={p.avgDrawdown !== null && p.avgDrawdown < 0 ? 'dca-loss' : ''}>
-                    {p.avgDrawdown !== null ? (p.avgDrawdown * 100).toFixed(2) + '%' : '—'}
+                    {p.avgDrawdown !== null ? (p.avgDrawdown * 100).toFixed(2) + '%' : 'n/a'}
                   </td>
                   <td>{formatDuration(p.longestDrawdownDays, language)}</td>
-                  <td>{p.stdev !== null ? (p.stdev * 100).toFixed(2) + '%' : '—'}</td>
+                  <td>{p.stdev !== null ? (p.stdev * 100).toFixed(2) + '%' : 'n/a'}</td>
                   <td className={p.profitFactor !== null ? (p.profitFactor >= 1 ? 'dca-profit' : 'dca-loss') : ''}>
-                    {p.profitFactor !== null ? p.profitFactor.toFixed(2) + '×' : '—'}
+                    {p.profitFactor !== null ? p.profitFactor.toFixed(2) + '×' : 'n/a'}
                   </td>
                 </tr>
               )
@@ -143,7 +143,7 @@ function signClass(v: number | null): string {
 }
 
 function formatSignedPercent(v: number | null): string {
-  if (v === null) return '—'
+  if (v === null) return 'n/a'
   const pct = v * 100
   return (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'
 }
@@ -161,12 +161,12 @@ function annualTitle(v: number | null): string | undefined {
 }
 
 function formatVND(value: number, lang: Language): string {
-  return Math.round(value).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US') + ' đ'
+  return Math.round(value).toLocaleString(numberLocale(lang)) + ' đ'
 }
 
 /** Số ngày → "2.5 năm" / "8 tháng" / "45 ngày" */
 function formatDuration(days: number | null, lang: Language): string {
-  if (days === null) return '—'
+  if (days === null) return 'n/a'
   if (days >= 365) return translateStatic('dcaStats.years', lang, { v: (days / 365.25).toFixed(1) })
   if (days >= 60) return translateStatic('dcaStats.months', lang, { v: Math.round(days / 30.44) })
   return translateStatic('dcaStats.days', lang, { v: days })

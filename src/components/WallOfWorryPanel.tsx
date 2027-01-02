@@ -14,7 +14,7 @@
 import { memo, useMemo, useState } from 'react'
 import { useFundSeries } from '../hooks/useFundData'
 import { WOW_EVENTS, WOW_CATEGORY_META, pickLang } from '../utils/wallOfWorryEvents'
-import { useT, useTRich } from '../i18n'
+import { useT, useTRich, numberLocale } from '../i18n'
 import { useLanguage } from '../hooks/useLanguage'
 
 const FUND_ID = 'E1VFVN30'
@@ -189,7 +189,7 @@ function WallOfWorryPanelImpl() {
   const { pts, t0, t1, xOf, yOf, linePath, areaPath, yearTicks, labels, inRangeEvents } = chart
   const hiddenCount = WOW_EVENTS.length - inRangeEvents.length
 
-  /** Ngày sự kiện mới nhất trong danh sách tĩnh — mốc "dữ liệu tới đâu". */
+  /** Ngày sự kiện mới nhất trong danh sách tĩnh, mốc "dữ liệu tới đâu". */
   const lastCuratedDate = WOW_EVENTS.reduce(
     (latest, e) => (e.date > latest ? e.date : latest),
     WOW_EVENTS[0]?.date ?? '',
@@ -258,7 +258,7 @@ function WallOfWorryPanelImpl() {
             years: numYears,
             firstYear,
             fund: FUND_ID,
-            times: times.toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 1 }),
+            times: times.toLocaleString(numberLocale(language), { maximumFractionDigits: 1 }),
             events: inRangeEvents.length,
           })}
         </div>
@@ -359,7 +359,7 @@ function WallOfWorryPanelImpl() {
                     {formatDateVN(hover.date)}
                   </text>
                   <text x={tipW / 2} y={34} textAnchor="middle" fontSize={12.5} fontWeight={700} fill="#fff">
-                    {Math.round(hover.price).toLocaleString(language === 'vi' ? 'vi-VN' : 'en-US')} đ
+                    {Math.round(hover.price).toLocaleString(numberLocale(language))} đ
                   </text>
                 </g>
               </g>

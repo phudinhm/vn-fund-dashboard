@@ -1,4 +1,4 @@
-# Design System — Funds Dashboard
+# Design System: Funds Dashboard
 
 Inspired by **Claude / Anthropic** visual language.
 Source reference: `C:\Users\vohoa\Desktop\claudedesign.md`
@@ -10,29 +10,29 @@ Source reference: `C:\Users\vohoa\Desktop\claudedesign.md`
 ```css
 :root {
   /* Brand */
-  --color-primary:        #c96442;  /* Terracotta — main CTA, accents */
-  --color-primary-dark:   #a8512f;  /* Darker terracotta — hover, strong text */
+  --color-primary:        #c96442;  /* Terracotta, main CTA, accents */
+  --color-primary-dark:   #a8512f;  /* Darker terracotta, hover, strong text */
   --color-primary-fg:     #faf9f5;  /* Light text on terracotta buttons */
   --color-primary-light:  #fdf0ea;  /* Terracotta hint backgrounds */
   --color-primary-border: #f0cfc0;  /* Terracotta hint borders */
 
   /* Semantic data */
   --color-secondary: #b53333;  /* Error / loss red */
-  --color-portfolio: #0ECB81;  /* Crypto Green — portfolio gains */
+  --color-portfolio: #0ECB81;  /* Crypto Green, portfolio gains */
   --color-winner:    #0ECB81;  /* Best-in-class highlight */
-  --color-baseline:  #87867f;  /* Stone Gray — baseline / benchmark line */
+  --color-baseline:  #87867f;  /* Stone Gray, baseline / benchmark line */
 
   /* Backgrounds */
-  --color-bg:      #f5f4ed;  /* Parchment — page background */
-  --color-surface: #faf9f5;  /* Ivory — cards, panels */
+  --color-bg:      #f5f4ed;  /* Parchment, page background */
+  --color-surface: #faf9f5;  /* Ivory, cards, panels */
 
   /* Text */
   --color-text:       #141413;  /* Anthropic Near Black */
-  --color-text-muted: #5e5d59;  /* Olive Gray — secondary text */
+  --color-text-muted: #5e5d59;  /* Olive Gray, secondary text */
 
   /* Borders */
-  --color-border:        #e8e6dc;  /* Warm Border — standard */
-  --color-border-subtle: #f0eee6;  /* Border Cream — very faint */
+  --color-border:        #e8e6dc;  /* Warm Border, standard */
+  --color-border-subtle: #f0eee6;  /* Border Cream, very faint */
 
   /* Shape & Elevation */
   --radius: 8px;
@@ -47,8 +47,8 @@ Source reference: `C:\Users\vohoa\Desktop\claudedesign.md`
 | Role | Font | Weight | Notes |
 |------|------|--------|-------|
 | Headings (h1, h2, h3) | Lora (serif) | 500 | Google Fonts import |
-| Body / UI | Inter (sans) | 400–600 | Google Fonts import |
-| Numbers / tabular data | Inter | 500–700 | `font-variant-numeric: tabular-nums` |
+| Body / UI | Inter (sans) | 400-600 | Google Fonts import |
+| Numbers / tabular data | Inter | 500-700 | `font-variant-numeric: tabular-nums` |
 
 Google Fonts import in `index.css`:
 ```css
@@ -70,13 +70,13 @@ Google Fonts import in `index.css`:
 - **Takeaway boxes**: same pattern as above
 
 ### Data / semantic
-- **Profit / positive**: `#0ECB81` (green) — keep as-is, it's financial data
-- **Loss / negative**: `#b53333` (red) — keep as-is
-- **Win rate strong**: `#dcfce7` / `#16a34a` (green) — semantic
-- **Win rate medium**: `#fef9c3` / `#ca8a04` (amber) — semantic
-- **Win rate weak**: `#fee2e2` / `#dc2626` (red) — semantic
+- **Profit / positive**: `#0ECB81` (green), keep as-is, it's financial data
+- **Loss / negative**: `#b53333` (red), keep as-is
+- **Win rate strong**: `#dcfce7` / `#16a34a` (green), semantic
+- **Win rate medium**: `#fef9c3` / `#ca8a04` (amber), semantic
+- **Win rate weak**: `#fee2e2` / `#dc2626` (red), semantic
 
-> **Rule**: Data colors (green/red/amber) are semantic — they communicate financial outcomes and should never be replaced with terracotta. Only UI chrome uses the warm Claude palette.
+> **Rule**: Data colors (green/red/amber) are semantic, they communicate financial outcomes and should never be replaced with terracotta. Only UI chrome uses the warm Claude palette.
 
 ---
 
@@ -102,3 +102,12 @@ Google Fonts import in `index.css`:
 | Whisper shadow `rgba(0,0,0,0.05)` | Heavy drop shadows |
 | Terracotta for CTA / primary actions | Orange, teal, or blue for brand moments |
 | Keep green/red for financial data | Replace data semantic colors with terracotta |
+
+## Navigation, sections and languages
+
+- Nav is grouped (Explore, Simulate, Plan, Reference). Groups collapse with a 1fr/0fr grid transition and `inert` when closed. The active tab always keeps its group open.
+- Long tabs use `SectionGroup` (numbered, collapsible, state persisted via `useCollapsed`) plus a sticky `SectionIndex` with scroll-spy. Answer first: `TakeawaysBlock` sits above the numbers.
+- Color is never the only cue: scorecard leaders carry a star marker. Numbers use tabular figures.
+- Motion: 150 to 250 ms ease-out, `sec-rise` on section reveal. All of it is disabled under `prefers-reduced-motion`.
+- Languages: en (default), vi, de. Add a language in `LANGUAGES` (`useLanguage.ts`), add the `de`-style key to entries in `i18n.ts` and the locale to `numberLocale`. Missing keys fall back to `en`.
+- No em or en dashes anywhere in UI text, code comments or docs. Use a comma, colon, "to" or a hyphen in numeric ranges. Empty table cells show `n/a`.

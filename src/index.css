@@ -17,25 +17,27 @@
  * prefers-color-scheme, xem khối "Dark mode" phía dưới.
  */
 :root {
-  --color-primary: #4f46e5;
-  --color-primary-dark: #4338ca;
-  --color-primary-fg: #ffffff;
-  --color-primary-light: #eef2ff;
-  --color-primary-border: #c7d2fe;
+  --color-primary: #14b8a6;
+  --color-primary-dark: #0f766e;
+  --color-primary-hover: #0d9488;
+  --color-primary-text: #0f766e;
+  --color-primary-fg: #04302b;
+  --color-primary-light: #e4faf6;
+  --color-primary-border: #8fe6d9;
   --color-secondary: #e11d48;
   --color-portfolio: #10b981;
   --color-baseline: #94a3b8;
-  --color-bg: #f6f7fb;
+  --color-bg: #f4f7fb;
   --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #556274;
-  --color-border: #e2e8f0;
-  --color-border-subtle: #eef1f6;
-  --color-winner: #047857;
+  --color-text: #0b1633;
+  --color-text-muted: #64748b;
+  --color-border: #e6ebf3;
+  --color-border-subtle: #eef1f7;
+  --color-winner: #10b981;
   --radius: 14px;
   --radius-sm: 9px;
-  --shadow: 0 0 0 1px rgba(15,23,42,0.07), 0 1px 3px rgba(15,23,42,0.05);
-  --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(79,70,229,0.10);
+  --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(20,184,166,0.16);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Motion tokens (transitions.dev): dùng cho pill trượt của tab nav, xem
      .tabs-pill. Đặt tên theo đúng thang của skill để tái dùng được cho các
@@ -47,65 +49,48 @@
 /* Dark mode: theo hệ thống (không ép data-theme) hoặc ép tay qua toggle. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-primary: #818cf8;
-    --color-primary-dark: #6366f1;
-    --color-primary-fg: #0b1120;
-    --color-primary-light: #1e1b4b;
-    --color-primary-border: #3730a3;
+    --color-primary: #5eead4;
+    --color-primary-dark: #2dd4bf;
+    --color-primary-hover: #2dd4bf;
+    --color-primary-text: #5eead4;
+    --color-primary-fg: #0b1633;
+    --color-primary-light: #123f4a;
+    --color-primary-border: #1f6f80;
     --color-secondary: #fb7185;
     --color-portfolio: #34d399;
     --color-baseline: #64748b;
-    --color-bg: #0b1120;
-    --color-surface: #131b2e;
-    --color-text: #eef2ff;
-    --color-text-muted: #94a3b8;
-    --color-border: #253150;
-    --color-border-subtle: #1b2440;
+    --color-bg: #0b1633;
+    --color-surface: #16254f;
+    --color-text: #f4f7ff;
+    --color-text-muted: #9fb0d6;
+    --color-border: #243566;
+    --color-border-subtle: #1b2b58;
     --color-winner: #34d399;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
-    --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(129,140,248,0.18);
+    --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(94,234,212,0.20);
   }
 }
 
 :root[data-theme="dark"] {
-  --color-primary: #818cf8;
-  --color-primary-dark: #6366f1;
-  --color-primary-fg: #0b1120;
-  --color-primary-light: #1e1b4b;
-  --color-primary-border: #3730a3;
+  --color-primary: #5eead4;
+  --color-primary-dark: #2dd4bf;
+  --color-primary-hover: #2dd4bf;
+  --color-primary-text: #5eead4;
+  --color-primary-fg: #0b1633;
+  --color-primary-light: #123f4a;
+  --color-primary-border: #1f6f80;
   --color-secondary: #fb7185;
   --color-portfolio: #34d399;
   --color-baseline: #64748b;
-  --color-bg: #0b1120;
-  --color-surface: #131b2e;
-  --color-text: #eef2ff;
-  --color-text-muted: #94a3b8;
-  --color-border: #253150;
-  --color-border-subtle: #1b2440;
+  --color-bg: #0b1633;
+  --color-surface: #16254f;
+  --color-text: #f4f7ff;
+  --color-text-muted: #9fb0d6;
+  --color-border: #243566;
+  --color-border-subtle: #1b2b58;
   --color-winner: #34d399;
   --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
-  --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(129,140,248,0.18);
-}
-
-input, select, textarea {
-  font-family: inherit;
-  accent-color: var(--color-primary);
-}
-
-:root { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; }
-}
-
-/* :where() có độ ưu tiên 0: style riêng của từng component vẫn thắng. */
-:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
-  background-color: var(--color-surface);
-  color: var(--color-text);
-}
-
-table, .custom-tooltip {
-  font-variant-numeric: tabular-nums;
+  --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(94,234,212,0.20);
 }
 
 body {
@@ -124,12 +109,12 @@ h1, h2, h3 {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ─── Interactive surfaces ────────────────────────
  * Một rule dùng chung cho MỌI "card" nổi trong app (chart, KPI, form panel,
- * watchlist...) — hover nhấc nhẹ lên + đổ bóng đậm hơn, bấm thì hơi lún
+ * watchlist...), hover nhấc nhẹ lên + đổ bóng đậm hơn, bấm thì hơi lún
  * xuống. Bằng cách gom hết selector card vào đây, đổi 1 chỗ là cả app có
  * cảm giác "interactive" đồng nhất, không phải sửa từng class riêng lẻ. */
 .chart-container,
@@ -148,6 +133,8 @@ a {
 }
 
 @media (hover: hover) {
+  .chart-container:hover,
+  .kpi-card:hover,
   .watchlist-card:hover,
   .calc-result-card:hover,
   .portfolio-card:hover {
@@ -181,7 +168,7 @@ button:not(:disabled):active {
 
 /*
  * Khung nav + nội dung. Mặc định (màn hẹp) xếp dọc: thanh tab cuộn ngang nằm
- * trên, nội dung ở dưới. Từ 1000px trở lên chuyển thành 2 cột — sidebar tab
+ * trên, nội dung ở dưới. Từ 1000px trở lên chuyển thành 2 cột, sidebar tab
  * dọc bên trái. 12 tab xếp ngang trên một hàng thì màn 1100px chỉ thấy được
  * quá nửa, phải cuộn mới biết còn tab nào; xếp dọc thì thấy hết cùng lúc.
  */
@@ -226,9 +213,10 @@ button:not(:disabled):active {
   margin: -16px -20px 20px;
   padding: 10px 20px;
   border-bottom: 1px solid var(--color-border-subtle);
-  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  transition: opacity 260ms ease;
 }
 
 /* Trình duyệt không có color-mix: nền đục hoàn toàn còn hơn chữ chồng chữ. */
@@ -236,15 +224,14 @@ button:not(:disabled):active {
   .app-header { background: var(--color-bg); }
 }
 
-.app-header > * { transition: opacity 260ms ease; }
-.app-header--dim > * { opacity: 0.4; }
+.app-header--dim { opacity: 0.4; }
 
 /* Rê chuột hoặc tab bàn phím vào header là nó rõ lại ngay, không cần cuộn. */
-.app-header--dim:hover > *,
-.app-header--dim:focus-within > * { opacity: 1; }
+.app-header--dim:hover,
+.app-header--dim:focus-within { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-header > * { transition: none; }
+  .app-header { transition: none; }
 }
 
 .app-header-brand {
@@ -259,7 +246,7 @@ button:not(:disabled):active {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--color-primary), #818cf8 130%);
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8 130%);
   color: var(--color-primary-fg);
   display: flex;
   align-items: center;
@@ -267,7 +254,7 @@ button:not(:disabled):active {
   /* currentColor trong SVG lấy màu này, nên nét logo luôn tương phản với nền
      gradient ở cả theme sáng lẫn tối. */
   padding: 7px;
-  box-shadow: 0 4px 12px rgba(79,70,229,0.28);
+  box-shadow: 0 4px 12px rgba(20,184,166,0.30);
 }
 
 .app-header h1 {
@@ -286,8 +273,7 @@ button:not(:disabled):active {
   flex-shrink: 0;
 }
 
-.theme-toggle-btn,
-.lang-toggle-btn {
+.theme-toggle-btn {
   flex-shrink: 0;
   height: 38px;
   border-radius: 50%;
@@ -311,21 +297,73 @@ button:not(:disabled):active {
   height: 18px;
 }
 
-.lang-toggle-btn {
-  width: auto;
-  min-width: 38px;
-  padding: 0 12px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-}
-
-.theme-toggle-btn:hover,
-.lang-toggle-btn:hover {
+.theme-toggle-btn:hover {
   border-color: var(--color-primary);
   box-shadow: var(--shadow);
   transform: translateY(-1px);
+}
+
+/*
+ * Công tắc ngôn ngữ EN / VI / DE. Mỗi nút rộng bằng nhau (calc theo biến) nên
+ * thumb chỉ cần dịch --lang-i lần 100% chiều rộng của chính nó, không phải đo
+ * bằng JS. Trượt cùng đường cong với pill của thanh tab.
+ */
+.lang-switch {
+  --lang-w: 40px;
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--lang-w);
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.lang-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: var(--lang-w);
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  transform: translateX(calc(var(--lang-i, 0) * 100%));
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+.lang-switch-btn {
+  position: relative;
+  z-index: 1;
+  border: none;
+  background: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color 0.15s var(--ease);
+}
+
+.lang-switch-btn:hover { color: var(--color-text); }
+.lang-switch-btn--on,
+.lang-switch-btn--on:hover { color: var(--color-primary-fg); }
+
+.lang-switch-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .lang-switch { --lang-w: 34px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch-thumb { transition: none; }
 }
 
 /* ─── Loading & Error ─────────────────────────── */
@@ -380,7 +418,7 @@ button:not(:disabled):active {
 
 .category-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .category-btn-active {
@@ -474,11 +512,11 @@ button:not(:disabled):active {
 
 .fund-star-btn:hover {
   background: #fdf0ea;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .fund-star-btn-active {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .fund-selector-actions {
@@ -496,7 +534,7 @@ button:not(:disabled):active {
   border: 1px dashed var(--color-border);
   border-radius: 6px;
   background: none;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 0.9rem;
   font-weight: 500;
   cursor: pointer;
@@ -534,45 +572,31 @@ button:not(:disabled):active {
 
 .date-presets {
   display: flex;
-  gap: 2px;
-  max-width: 100%;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--color-border-subtle);
-  overflow-x: auto;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 .preset-btn {
-  flex: 0 0 auto;
-  min-width: 40px;
-  min-height: 32px;
-  padding: 4px 12px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 0.82rem;
-  font-weight: 500;
-  white-space: nowrap;
+  padding: 5px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font-size: 0.85rem;
   cursor: pointer;
-  color: var(--color-text-muted);
-}
-
-.preset-btn:hover {
+  transition: all 0.15s;
   color: var(--color-text);
 }
 
-.preset-btn:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
+.preset-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
-.preset-btn-active,
-.preset-btn-active:hover {
-  background: var(--color-surface);
-  color: var(--color-primary);
-  font-weight: 700;
-  box-shadow: 0 1px 3px rgba(15,23,42,0.16);
+.preset-btn-active {
+  background: var(--color-primary);
+  color: var(--color-primary-fg);
+  font-weight: 600;
+  border-color: var(--color-primary);
 }
 
 .date-inputs {
@@ -582,12 +606,9 @@ button:not(:disabled):active {
 }
 
 .date-inputs input[type="date"] {
-  min-width: 0;
   padding: 5px 10px;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface);
-  color: var(--color-text);
+  border-radius: 6px;
   font-size: 0.85rem;
 }
 
@@ -621,7 +642,7 @@ button:not(:disabled):active {
 
 /* ─── Tabs ────────────────────────────────────── */
 /*
- * Nền kính mờ (glassmorphism): cùng công thức với .app-header — color-mix
+ * Nền kính mờ (glassmorphism): cùng công thức với .app-header, color-mix
  * để pha trong suốt lên --color-surface, backdrop-filter làm mờ nội dung
  * phía sau, viền nhuốm màu chủ đạo thay vì xám phẳng. Vẫn cuộn ngang cho
  * đủ tab: giữ mỗi pill đủ rộng để đọc được, scroll-snap để việc vuốt dừng
@@ -651,7 +672,7 @@ button:not(:disabled):active {
 }
 
 /*
- * Pill nền trượt theo tab đang chọn (transitions.dev "tabs sliding") — JS đo
+ * Pill nền trượt theo tab đang chọn (transitions.dev "tabs sliding"), JS đo
  * offsetLeft/offsetTop/offsetWidth/offsetHeight của nút đang active rồi ghi
  * vào transform, CSS chỉ lo tween. Nằm dưới nhãn (z-index thấp hơn .tab) nên
  * chữ luôn đọc được đè lên trên. Xem src/hooks/useTabsPill.ts.
@@ -663,8 +684,8 @@ button:not(:disabled):active {
   width: 0;
   height: 0;
   border-radius: var(--radius-sm);
-  background: var(--color-primary-light);
-  box-shadow: inset 0 0 0 1px var(--color-primary-border);
+  background: linear-gradient(135deg, var(--color-primary), #38bdf8);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 35%, transparent);
   transform: translate(0, 0);
   transition: transform var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out), height var(--duration-fast) var(--ease-smooth-out);
   will-change: transform, width, height;
@@ -686,9 +707,10 @@ button:not(:disabled):active {
   font-weight: 600;
   color: var(--color-text-muted);
   cursor: pointer;
-  /* Không làm mờ bằng opacity: nhãn mờ 60% trông như bị khoá và không đủ
-     tương phản. Tab đang chọn nổi lên nhờ pill nền và màu chữ. */
-  transition: color 0.15s var(--ease), background-color 0.15s var(--ease), transform 0.1s var(--ease);
+  /* Auto-dim: tab không được chọn mờ đi, chỉ tab active + hover/focus mới rõ
+     hẳn, mắt bị kéo thẳng vào tab đang xem thay vì dàn đều 12-13 nhãn. */
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-smooth-out), color 0.15s var(--ease), transform 0.1s var(--ease);
   white-space: nowrap;
   flex-shrink: 0;
   scroll-snap-align: start;
@@ -705,8 +727,8 @@ button:not(:disabled):active {
 }
 
 .tab:hover {
+  opacity: 1;
   color: var(--color-text);
-  background: color-mix(in srgb, var(--color-text) 5%, transparent);
 }
 
 .tab:active {
@@ -717,13 +739,8 @@ button:not(:disabled):active {
 .tab-active:hover {
   /* Nền/gradient thật sự do .tabs-pill trượt tới đảm nhiệm; ở đây chỉ đổi
      màu chữ cho tương phản với gradient đó, và bỏ auto-dim. */
-  background: transparent;
-  color: var(--color-primary-dark);
-}
-
-:root[data-theme="dark"] .tab-active { color: var(--color-text); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .tab-active { color: var(--color-text); }
+  opacity: 1;
+  color: var(--color-primary-fg);
 }
 
 .tab:disabled {
@@ -741,6 +758,21 @@ button:not(:disabled):active {
   .tab {
     transition: none;
   }
+}
+
+/*
+ * Nhóm tab. Màn hẹp: nav là hàng cuộn ngang, nhóm "tan" vào hàng (display:
+ * contents) và tiêu đề ẩn, nên hành vi cũ giữ nguyên. Từ 1000px: tiêu đề nhóm
+ * hiện ra và thu gọn được, xem khối sidebar bên dưới.
+ */
+.tab-group,
+.tab-group-body,
+.tab-group-inner {
+  display: contents;
+}
+
+.tab-group-head {
+  display: none;
 }
 
 /* ── Sidebar dọc từ 1000px: thấy hết mọi tab cùng lúc, không phải cuộn ── */
@@ -774,6 +806,79 @@ button:not(:disabled):active {
     width: 18px;
     justify-content: center;
   }
+
+  .tab-group {
+    display: block;
+  }
+
+  .tab-group + .tab-group {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .tab-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 6px 12px 4px;
+    border: none;
+    background: none;
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .tab-group-head[aria-disabled="true"] { cursor: default; }
+  .tab-group-head:not([aria-disabled="true"]):hover { color: var(--color-text); }
+  .tab-group-head:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  .tab-group-chevron {
+    width: 14px;
+    height: 14px;
+    transition: transform var(--duration-fast) var(--ease-smooth-out);
+  }
+
+  .tab-group--closed .tab-group-chevron { transform: rotate(-90deg); }
+  .tab-group-head[aria-disabled="true"] .tab-group-chevron { opacity: 0.35; }
+
+  /* Thu gọn bằng grid 1fr -> 0fr: tween được chiều cao "auto" mà không cần đo. */
+  .tab-group-body {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--duration-fast) var(--ease-smooth-out);
+  }
+
+  .tab-group--closed .tab-group-body { grid-template-rows: 0fr; }
+
+  .tab-group-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 0;
+    overflow: hidden;
+    /* Tab trong nhóm đóng không được focus bằng phím, kể cả khi đang co lại. */
+    transition: visibility 0s linear 0s;
+  }
+
+  .tab-group--closed .tab-group-inner {
+    visibility: hidden;
+    transition: visibility 0s linear var(--duration-fast);
+  }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: reduce) {
+  .tab-group-body,
+  .tab-group-chevron { transition: none; }
 }
 
 /* ─── KPI Cards ───────────────────────────────── */
@@ -829,9 +934,6 @@ button:not(:disabled):active {
 }
 
 .kpi-fund-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
@@ -842,16 +944,8 @@ button:not(:disabled):active {
   font-variant-numeric: tabular-nums;
 }
 
-/* Best value: pill shape plus color, so it does not rely on color alone. */
-.kpi-number {
-  padding: 0 8px;
-  margin-right: -8px;
-  border-radius: 999px;
-}
-
 .kpi-winner .kpi-number {
   color: var(--color-winner);
-  background: color-mix(in srgb, var(--color-winner) 12%, transparent);
 }
 
 /* ─── Watchlist ───────────────────────────────── */
@@ -891,7 +985,7 @@ button:not(:disabled):active {
 }
 
 .watchlist-compare-btn:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .watchlist-toolbar-note {
@@ -999,7 +1093,7 @@ button:not(:disabled):active {
   padding: 6px 0;
   border: none;
   background: none;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -1552,7 +1646,7 @@ button:not(:disabled):active {
 
 .log-scale-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .log-scale-btn-active {
@@ -1764,7 +1858,7 @@ button:not(:disabled):active {
    cơ chế đánh dấu riêng chỉ để giữ đúng một class. */
 .money-amount-highlight,
 .money-machine-header h3 em {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 700;
   font-style: normal;
   padding: 0 4px;
@@ -1881,7 +1975,7 @@ button:not(:disabled):active {
 
 /* Icon lấy màu accent của khối chứa nó (xanh/đỏ/lục), cùng quy ước với
    .chart-takeaway-icon: giữ tín hiệu màu emoji cũ có, nhưng đúng bảng màu app. */
-.money-machine-takeaway .mm-takeaway-emoji { color: var(--color-primary); }
+.money-machine-takeaway .mm-takeaway-emoji { color: var(--color-primary-text); }
 .sleep-test-takeaway .mm-takeaway-emoji { color: #dc2626; }
 .winrate-takeaway .mm-takeaway-emoji { color: #16a34a; }
 
@@ -2203,7 +2297,7 @@ button:not(:disabled):active {
   flex-shrink: 0;
   display: inline-flex;
   padding-top: 1px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .dca-journey-takeaway-icon svg {
@@ -2431,7 +2525,7 @@ button:not(:disabled):active {
   display: inline-flex;
   flex-shrink: 0;
   padding-top: 1px;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .dividend-notice-icon svg {
@@ -2440,7 +2534,7 @@ button:not(:disabled):active {
 }
 
 .dividend-notice-body strong {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ─── Dividend Block (DCDE reinvestment narrative) ─────────────────────────────── */
@@ -2729,7 +2823,7 @@ button:not(:disabled):active {
   border-left: 4px solid #16a34a;
 }
 .chart-takeaway--green strong { color: #15803d; font-weight: 700; }
-/* Icon lấy màu accent của biến thể (chứ không phải màu chữ đen mặc định) —
+/* Icon lấy màu accent của biến thể (chứ không phải màu chữ đen mặc định),
    giữ lại cùng tín hiệu "xanh = tốt, đỏ = cảnh báo" mà emoji cũ có, nhưng
    dùng đúng bảng màu của app thay vì màu cố định của icon emoji. */
 .chart-takeaway--green .chart-takeaway-icon { color: #16a34a; }
@@ -2756,7 +2850,7 @@ button:not(:disabled):active {
   border-left: 4px solid var(--color-primary);
 }
 .chart-takeaway--blue strong { color: var(--color-primary-dark); font-weight: 700; }
-.chart-takeaway--blue .chart-takeaway-icon { color: var(--color-primary); }
+.chart-takeaway--blue .chart-takeaway-icon { color: var(--color-primary-text); }
 
 /* ─── Section Divider (chapter break between chart groups) ─────────────────────── */
 
@@ -2907,7 +3001,7 @@ button:not(:disabled):active {
 
 .period-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .period-btn-active {
@@ -2991,7 +3085,7 @@ button:not(:disabled):active {
 }
 
 .dca-add-portfolio-btn:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-portfolio-grid {
@@ -3164,7 +3258,7 @@ button:not(:disabled):active {
 
 .portfolio-set-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* ─── Portfolio Slots ────────────────────────── */
@@ -3305,7 +3399,7 @@ button:not(:disabled):active {
   background: none;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   transition: all 0.15s;
   margin-bottom: 16px;
@@ -3320,12 +3414,11 @@ button:not(:disabled):active {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 8px 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-surface);
-  font-size: 0.85rem;
+  padding: 14px 20px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  background: none;
+  font-size: 0.9rem;
   font-weight: 600;
   /* --color-text-secondary không tồn tại trong token; dùng --color-text-muted
      cho đúng quy ước "chữ phụ" dùng chung ở nơi khác. */
@@ -3343,7 +3436,7 @@ button:not(:disabled):active {
 
 .share-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .share-btn-copied {
@@ -3369,7 +3462,7 @@ button:not(:disabled):active {
 }
 
 .sim-run-btn:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .sim-run-btn:disabled {
@@ -3538,7 +3631,7 @@ button:not(:disabled):active {
   border: none;
   padding: 4px 0;
   font-size: 0.95rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   text-align: left;
 }
@@ -4107,7 +4200,7 @@ button:not(:disabled):active {
 
 .dca-anchor-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   background: var(--color-primary-light);
 }
 
@@ -4118,7 +4211,7 @@ button:not(:disabled):active {
 }
 
 /* :hover có specificity cao hơn nên phải ghi đè riêng cho nút đang active,
-   nếu không chữ sẽ thành cam-trên-cam (tàng hình) khi hover — cùng bài học
+   nếu không chữ sẽ thành cam-trên-cam (tàng hình) khi hover, cùng bài học
    với .log-scale-btn-active:hover */
 .dca-anchor-btn--active:hover {
   background: var(--color-primary);
@@ -4458,7 +4551,7 @@ button:not(:disabled):active {
 }
 
 .lsdca-ls-color  { color: var(--color-winner); }
-.lsdca-dca-color { color: var(--color-primary); }
+.lsdca-dca-color { color: var(--color-primary-text); }
 
 .lsdca-stats-context {
   font-size: 0.78rem;
@@ -4763,13 +4856,13 @@ button:not(:disabled):active {
 
 .lsdca-cagr-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .lsdca-cagr-btn-active {
   background: var(--color-primary-light);
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 600;
 }
 
@@ -4856,7 +4949,7 @@ button:not(:disabled):active {
 .lsdca-heatmap-compare-label {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   margin-bottom: 6px;
   padding: 4px 0;
   border-bottom: 2px solid var(--color-primary);
@@ -4963,12 +5056,7 @@ button:not(:disabled):active {
   }
 
   .app-header h1 {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    white-space: normal;
-    font-size: 0.95rem;
-    line-height: 1.25;
+    font-size: 1.15rem;
   }
 
   /* ── Tabs: cuộn ngang, mỗi tab giữ chiều rộng đọc được thay vì bị bóp ── */
@@ -5018,17 +5106,21 @@ button:not(:disabled):active {
     padding: 10px 12px;
   }
 
-  /* Lưới 5 cột: đủ 10 mốc trên màn hình, không mốc nào bị khuất sau mép. */
   .date-presets {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-radius: var(--radius);
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
   .preset-btn {
-    min-width: 0;
+    padding: 8px 14px;
     min-height: 40px;
-    padding: 6px 2px;
+    font-size: 0.85rem;
+    /* KHÔNG dùng flex:1 + min-width:0: 9 nút bị ép chung một hàng và co nhỏ
+       hơn cả bề ngang chữ, cắt nhãn thành "7 ngà", "1 thár". Để nút giữ đúng
+       bề ngang nội dung rồi xuống hàng (flex-wrap ở .date-presets). */
+    flex: 0 0 auto;
+    white-space: nowrap;
+    text-align: center;
   }
 
   .date-inputs {
@@ -5299,7 +5391,7 @@ button:not(:disabled):active {
 
 .btc-contrib-btn:hover {
   border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .btc-contrib-btn--active {
@@ -5429,29 +5521,13 @@ button:not(:disabled):active {
 }
 
 /* ─── Custom Tooltip ──────────────────────────────── */
-.recharts-default-tooltip {
-  background: var(--color-surface) !important;
-  border-color: var(--color-border) !important;
-  border-radius: var(--radius-sm);
-  color: var(--color-text);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 12px 32px rgba(15,23,42,0.16);
-}
-
-.recharts-curve.recharts-tooltip-cursor {
-  stroke: var(--color-text-muted);
-  stroke-dasharray: 3 3;
-}
-
 .custom-tooltip {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   padding: 10px 14px;
   font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  box-shadow: 0 12px 32px rgba(15,23,42,0.16);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
   line-height: 1.7;
   min-width: 160px;
 }
@@ -6090,7 +6166,7 @@ button:not(:disabled):active {
 }
 
 .dca-projection-btn--active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-projection-custom-input {
@@ -6829,7 +6905,7 @@ button:not(:disabled):active {
 }
 
 .dca-rolling-btn--active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-rolling-card {
@@ -6987,7 +7063,7 @@ button:not(:disabled):active {
 }
 
 .dca-mc-btn--active:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-primary-hover);
 }
 
 .dca-mc-custom {
@@ -7407,7 +7483,7 @@ button:not(:disabled):active {
   background: none;
   padding: 0;
   font-size: 0.82rem;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   cursor: pointer;
   text-decoration: underline;
   text-decoration-style: dashed;
@@ -7476,7 +7552,7 @@ button:not(:disabled):active {
 }
 
 .wow-event-title-btn[aria-expanded="true"] {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .wow-event-checkbox {
@@ -7567,7 +7643,7 @@ button:not(:disabled):active {
 }
 
 .wow-event-source:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   border-bottom-color: var(--color-primary);
 }
 
@@ -8140,7 +8216,7 @@ button:not(:disabled):active {
 }
 
 .overlap-stat--highlight .dca-journey-stat-value {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .overlap-table-card,
@@ -8217,7 +8293,7 @@ button:not(:disabled):active {
 
 /* Layout tổng tài sản: [tổng số | donut | cards phân bổ], kiểu digiinvest.
    Cân giữa bộ ba bằng 2 cột lề bằng nhau (1fr auto 1fr); khối tổng căn PHẢI
-   để số sát donut, cards căn trái sát donut — không để hở giữa các cột. */
+   để số sát donut, cards căn trái sát donut, không để hở giữa các cột. */
 .fund-analysis-summary {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -8242,7 +8318,7 @@ button:not(:disabled):active {
   font-size: 2.2rem;
   font-weight: 900;
   line-height: 1.1;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .fund-analysis-delta {
@@ -8391,7 +8467,7 @@ button:not(:disabled):active {
   color: var(--color-text);
 }
 
-/* Note nhấn mạnh (vd spike cổ tức) — dòng thứ 2 dưới chart */
+/* Note nhấn mạnh (vd spike cổ tức), dòng thứ 2 dưới chart */
 .fund-analysis-note-em {
   color: #8a5a00;
   background: #fff7e6;
@@ -8624,7 +8700,7 @@ button:not(:disabled):active {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 .adv-hero-eyebrow svg { width: 18px; height: 18px; }
 .adv-hero-title { margin: 8px 0 4px; font-size: 1.6rem; line-height: 1.2; color: var(--color-text); }
@@ -8671,7 +8747,7 @@ button:not(:disabled):active {
 .adv-alloc-amount { display: flex; flex-direction: column; align-items: flex-end; font-variant-numeric: tabular-nums; }
 .adv-alloc-amount span { font-size: 0.72rem; color: var(--color-text-muted); }
 
-.adv-deploy-headline { font-size: 1.25rem; font-weight: 700; color: var(--color-primary); margin: 4px 0; }
+.adv-deploy-headline { font-size: 1.25rem; font-weight: 700; color: var(--color-primary-text); margin: 4px 0; }
 .adv-deploy-sub { font-size: 0.86rem; font-weight: 600; margin-bottom: 8px; }
 .adv-deploy-why, .adv-deploy-basis { margin: 0 0 10px; font-size: 0.84rem; line-height: 1.55; color: var(--color-text-muted); }
 .adv-note { margin: 10px 0 0; font-size: 0.76rem; line-height: 1.5; color: var(--color-text-muted); }
@@ -8796,7 +8872,7 @@ button:not(:disabled):active {
   cursor: pointer;
 }
 .ffb-toggle:hover { border-color: var(--color-primary-border); }
-.ffb-toggle svg { width: 15px; height: 15px; color: var(--color-primary); }
+.ffb-toggle svg { width: 15px; height: 15px; color: var(--color-primary-text); }
 .ffb-badge {
   min-width: 18px;
   padding: 0 6px;
@@ -8819,7 +8895,7 @@ button:not(:disabled):active {
   border-radius: 999px;
   border: 1px solid var(--color-primary-border);
   background: color-mix(in srgb, var(--color-primary) 10%, transparent);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font: inherit;
   font-size: 0.74rem;
   font-weight: 600;
@@ -8828,7 +8904,7 @@ button:not(:disabled):active {
 .ffb-tag span[aria-hidden] { width: 16px; height: 16px; line-height: 15px; text-align: center; border-radius: 50%; }
 .ffb-tag:hover span[aria-hidden] { background: color-mix(in srgb, var(--color-primary) 20%, transparent); }
 .ffb-tag svg { width: 12px; height: 12px; }
-.ffb-clear { background: none; border: none; color: var(--color-primary); font: inherit; font-size: 0.78rem; cursor: pointer; padding: 0 4px; margin-left: auto; }
+.ffb-clear { background: none; border: none; color: var(--color-primary-text); font: inherit; font-size: 0.78rem; cursor: pointer; padding: 0 4px; margin-left: auto; }
 .ffb-clear:hover { text-decoration: underline; }
 
 .ffb-body {
@@ -8902,7 +8978,7 @@ button:not(:disabled):active {
 .fee-amount { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--color-text-muted); }
 .fee-check { display: flex; align-items: center; gap: 6px; font-size: 0.86rem; cursor: pointer; padding-bottom: 8px; }
 .fee-schedule { margin-top: 12px; font-size: 0.82rem; }
-.fee-schedule summary { cursor: pointer; color: var(--color-primary); }
+.fee-schedule summary { cursor: pointer; color: var(--color-primary-text); }
 .fee-schedule ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; color: var(--color-text-muted); }
 .fee-lead { margin: 0 0 8px; }
 
@@ -8926,7 +9002,7 @@ button:not(:disabled):active {
 .rk-mixed td:nth-child(3) { text-align: left; }
 .rk-sorted { background: color-mix(in srgb, var(--color-primary) 7%, transparent); }
 .rk-th { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: inherit; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
-.rk-th:hover { color: var(--color-primary); }
+.rk-th:hover { color: var(--color-primary-text); }
 .rk-rank {
   display: inline-block;
   min-width: 24px;
@@ -8944,12 +9020,12 @@ button:not(:disabled):active {
 .rk-rank--3 { background: #c2713b; color: #fff; }
 .rk-cell { display: inline-flex; align-items: baseline; gap: 5px; font-variant-numeric: tabular-nums; }
 .rk-cell em { font-style: normal; font-size: 0.68rem; color: var(--color-text-muted); }
-.rk-cell em.rk-top { color: var(--color-primary); font-weight: 700; }
+.rk-cell em.rk-top { color: var(--color-primary-text); font-weight: 700; }
 .rk-type { padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 600; background: var(--color-border-subtle); color: var(--color-text-muted); }
-.rk-type--bond { background: color-mix(in srgb, #6366f1 14%, transparent); color: #4f46e5; }
+.rk-type--bond { background: color-mix(in srgb, #0891b2 14%, transparent); color: #0e7490; }
 .rk-type--mutual_fund { background: color-mix(in srgb, #059669 14%, transparent); color: #047857; }
 .rk-type--etf { background: color-mix(in srgb, #0ea5e9 14%, transparent); color: #0369a1; }
-.rk-type--balanced { background: color-mix(in srgb, #8b5cf6 14%, transparent); color: #6d28d9; }
+.rk-type--balanced { background: color-mix(in srgb, #14b8a6 14%, transparent); color: #0f766e; }
 .rk-type--gold { background: color-mix(in srgb, #f59e0b 18%, transparent); color: #b45309; }
 .rk-type--crypto { background: color-mix(in srgb, #f97316 16%, transparent); color: #c2410c; }
 .rk-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
@@ -9029,13 +9105,410 @@ button:not(:disabled):active {
 @keyframes tab-skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .tab-skeleton-bar, .tab-skeleton-block { animation: none; } }
 
-/* Bàn phím luôn thấy ô đang chọn, kể cả component đã tắt outline riêng. */
-:is(input, select, textarea):focus-visible {
-  outline: 2px solid var(--color-primary) !important;
+/* ─── Cụm nội dung thu gọn được (tab So Sánh) ─────────────────── */
+@keyframes sec-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.sec-group {
+  margin-bottom: 20px;
+  scroll-margin-top: 120px;
+  /* Vào trang lần lượt từng cụm: mắt đi theo thứ tự đọc thay vì cả trang bật ra một lúc. */
+  animation: sec-rise 420ms var(--ease-smooth-out) both;
+  animation-delay: calc(var(--sec-i, 0) * 60ms);
+}
+
+.sec-group-title {
+  margin: 0 0 10px;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.sec-group-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px 8px 6px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+
+.sec-group-head:hover { background: color-mix(in srgb, var(--color-primary) 6%, transparent); }
+.sec-group-head:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.sec-group-step {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border: 1px solid var(--color-primary-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sec-group-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sec-group-name {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sec-group-hint {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+}
+
+.sec-group-chevron {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+  transition: transform var(--duration-fast) var(--ease-smooth-out);
+}
+
+.sec-group--closed .sec-group-chevron { transform: rotate(-90deg); }
+
+.sec-group-body {
+  display: grid;
+  /* minmax(0, 1fr): không có thì bảng nowrap bên trong đẩy cột grid rộng hơn khung. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 320ms var(--ease-smooth-out);
+}
+
+.sec-group--closed .sec-group-body { grid-template-rows: 0fr; }
+
+.sec-group-inner {
+  min-height: 0;
+  min-width: 0;
+  /* Khi mở, để chart (tooltip, bóng đổ) tràn tự nhiên; chỉ cắt trong lúc thu gọn. */
+  overflow: visible;
+}
+
+.sec-group--closed .sec-group-inner { overflow: hidden; }
+
+/* ─── Mục lục dính ─────────────────────────────────────────────── */
+.sec-index {
+  position: sticky;
+  top: 58px;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.sec-index::-webkit-scrollbar { display: none; }
+
+@supports not (background: color-mix(in srgb, red 50%, transparent)) {
+  .sec-index { background: var(--color-surface); }
+}
+
+.sec-index-chip {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.sec-index-chip:hover { color: var(--color-text); }
+.sec-index-chip--on,
+.sec-index-chip--on:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.sec-index-chip:focus-visible {
+  outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
 
-/* Lưới biểu đồ theo theme (mặc định của Recharts quá sáng ở dark mode). */
-.recharts-cartesian-grid line {
-  stroke: var(--color-border);
+/* ─── Tóm tắt nhanh ────────────────────────────────────────────── */
+.takeaways-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 4px 0 0;
+}
+
+.takeaways-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  animation: sec-rise 360ms var(--ease-smooth-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+
+.takeaways-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.takeaways-item--good .takeaways-dot { background: var(--color-winner); }
+.takeaways-item--warn .takeaways-dot { background: #d97706; }
+
+/* ─── Bảng điểm rủi ro ─────────────────────────────────────────── */
+.scorecard-lead,
+.scorecard-hint,
+.scorecard-note {
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.scorecard-lead { margin: 2px 0 12px; }
+.scorecard-hint { margin: 6px 0 12px; }
+.scorecard-note { margin: 12px 0 0; }
+
+.scorecard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+}
+
+.scorecard-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.scorecard-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.scorecard-input input,
+.scorecard-field select {
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.scorecard-input input {
+  width: 4ch;
+  padding: 8px 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.scorecard-input input:focus,
+.scorecard-field select:focus { outline: none; }
+.scorecard-input:focus-within,
+.scorecard-field select:focus-visible {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.scorecard-field select {
+  padding: 9px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  max-width: 260px;
+}
+
+.scorecard-scroll { overflow-x: auto; }
+
+.scorecard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.scorecard-table th,
+.scorecard-table td {
+  padding: 10px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.scorecard-table thead th {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  cursor: help;
+  /* Chín cột số: cho tiêu đề xuống dòng để bảng vừa khung thay vì phải cuộn ngang. */
+  white-space: normal;
+  line-height: 1.25;
+  vertical-align: bottom;
+}
+
+.scorecard-table tbody tr:last-child > * { border-bottom: none; }
+
+.scorecard-th-name,
+.scorecard-name { text-align: left !important; }
+
+.scorecard-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.scorecard-swatch {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.scorecard-bench-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-border-subtle);
+  color: var(--color-text-muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.scorecard-best {
+  font-weight: 700;
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-winner) 12%, transparent);
+}
+
+.scorecard-best-mark {
+  margin-right: 4px;
+  font-size: 0.72rem;
+  color: var(--color-winner);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-group,
+  .takeaways-item { animation: none; }
+  .sec-group-body,
+  .sec-group-chevron,
+  .sec-index-chip { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .sec-group-hint { display: none; }
+  .scorecard-table th,
+  .scorecard-table td { padding: 9px 8px; }
+}
+
+/* Sidebar dọc cao hơn khung nhìn (4 nhóm, 17 tab): cho cuộn trong chính nó. */
+@media (min-width: 1000px) {
+  .tabs {
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.method-lang-note {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+
+/* ─── Nắng Mưa: hero "Tóm tắt nhanh" (thiết kế Moda, Compare redesign) ───
+ * Thẻ navy gradient, nhãn vàng nắng, chấm vàng. Chỉ đổi lớp nền và màu chữ,
+ * không đổi layout nên mobile giữ nguyên. Tĩnh: không animation mới. */
+.takeaways-list {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b1633, #0e4d7a);
+  color: #e8edff;
+}
+.takeaways-list::after {
+  content: '';
+  position: absolute;
+  top: -28px;
+  right: -20px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, rgba(94,234,212,0.32) 0 28%, rgba(255,211,77,0.22) 29% 100%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.takeaways-list .takeaways-item { color: #e8edff; }
+.takeaways-list .takeaways-item strong { color: #ffffff; }
+.takeaways-list .takeaways-dot,
+.takeaways-list .takeaways-item--good .takeaways-dot,
+.takeaways-list .takeaways-item--warn .takeaways-dot { background: #ffd34d; }
+:root[data-theme="dark"] .takeaways-list { background: linear-gradient(135deg, #0f3b6b, #0e7490); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .takeaways-list { background: linear-gradient(135deg, #0f3b6b, #0e7490); }
+}
+@media (max-width: 640px) {
+  .takeaways-list { padding: 18px; }
+}
+.takeaways-list .takeaways-item { position: relative; z-index: 1; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
 }

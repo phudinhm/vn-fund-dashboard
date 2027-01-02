@@ -101,7 +101,7 @@ const REBALANCE_BISECTION_STEPS = 64
 
 /**
  * Quy đổi số tiền nạp mỗi kỳ (theo tần suất bất kỳ) sang mức TƯƠNG ĐƯƠNG mỗi
- * tháng — dùng làm "monthlyContribution" cho các phép chiếu tương lai
+ * tháng, dùng làm "monthlyContribution" cho các phép chiếu tương lai
  * (ProjectionBlock, MonteCarloBlock).
  *
  * KHÔNG dùng totalInvested/số tháng backtest để ước lượng: cách đó lẫn cả
@@ -116,7 +116,7 @@ export type DCASlot = PortfolioSlot
 
 /**
  * Tên mặc định cho danh mục: nếu chỉ có 1 quỹ, hiển thị tên quỹ đó (vd "DCDS").
- * Nếu có nhiều hơn 1 quỹ, dùng "Portfolio {num}" — num là số cố định gắn với
+ * Nếu có nhiều hơn 1 quỹ, dùng "Portfolio {num}", num là số cố định gắn với
  * danh mục lúc tạo (không đổi khi xoá danh mục khác), tránh trùng tên khi
  * nhiều danh mục đa quỹ xuất hiện trên cùng biểu đồ.
  *
@@ -411,13 +411,13 @@ export interface DCASimulateOptions {
   /**
    * Giá dùng để QUY ĐỔI TIỀN THÀNH ĐƠN VỊ khi mua (initial amount, mỗi lần DCA
    * và phần mua khi tái cân bằng),
-   * CHỈ cho những fundId có mặt trong map này — các quỹ khác (không có entry,
+   * CHỈ cho những fundId có mặt trong map này, các quỹ khác (không có entry,
    * tức tuyệt đại đa số quỹ mở/ETF) vẫn dùng đúng `dailyPrices` như trước,
    * hành vi không đổi.
    *
    * Dùng cho tài sản có 2 giá mua/bán như vàng miếng SJC: mua ở giá "bán ra"
-   * (sell — cái nhà đầu tư phải trả), còn `dailyPrices` (dùng để định giá danh
-   * mục / rebalance / so sánh hiệu suất xuyên suốt) là giá "mua vào" (buy —
+   * (sell, cái nhà đầu tư phải trả), còn `dailyPrices` (dùng để định giá danh
+   * mục / rebalance / so sánh hiệu suất xuyên suốt) là giá "mua vào" (buy,
    * cái nhà đầu tư nhận được nếu bán). Bắt đúng chi phí chênh lệch mua-bán thật,
    * thay vì giả định vàng cũng chỉ có 1 giá như quỹ mở/ETF.
    */
@@ -434,7 +434,7 @@ export interface DCASimulateOptions {
  * Simulate DCA for a single portfolio.
  *
  * Uses DAILY price data (mọi ngày giao dịch thực tế, đã align qua
- * alignFundsToCommonGridDaily) — không resample về tuần.
+ * alignFundsToCommonGridDaily), không resample về tuần.
  * Matches the Compare/Simulate tabs: unified date grid across all tabs.
  *
  * @param dailyPrices - Map of fundId → PricePoint[] (daily prices, sorted by date)
@@ -497,7 +497,7 @@ export function simulateDCA(
   const twrr = new TwrrChain()
   const buyFeeRate = Math.min(Math.max(options?.buyFeeRate ?? 0, 0), 0.5)
 
-  // Helper: buy funds with a given amount (dùng giá MUA-VÀO của người mua —
+  // Helper: buy funds with a given amount (dùng giá MUA-VÀO của người mua,
   // tức priceLookups cho quỹ thường, purchaseLookups/giá "bán ra" cho vàng).
   // Phí mua lấy ra khỏi số tiền nạp trước khi đổi thành đơn vị; totalInvested
   // vẫn là số tiền nhà đầu tư thực bỏ ra.
@@ -549,7 +549,7 @@ export function simulateDCA(
           flow = amount
         } else {
           // Vẫn phải dời mốc "kỳ nạp gần nhất" tới ngày hôm nay dù bỏ qua lần
-          // này — nếu không, investDate ở trên cứ đứng yên tại lần nạp thành
+          // này, nếu không, investDate ở trên cứ đứng yên tại lần nạp thành
           // công gần nhất, khiến shouldInvest() cứ trả về true MỌI NGÀY còn
           // lại trong cả giai đoạn sụt giảm (không chỉ 1 lần/kỳ), làm
           // skippedCount bị đếm trùng hàng chục lần cho một đợt bão duy nhất.
@@ -693,10 +693,10 @@ export function dcaCagr(cumulative: ReturnPoint[]): number | null {
 }
 
 /**
- * "CAGR nhà đầu tư" — quy năm lợi nhuận tích lũy dựa trên finalValue/totalInvested,
+ * "CAGR nhà đầu tư", quy năm lợi nhuận tích lũy dựa trên finalValue/totalInvested,
  * giả định (sai) toàn bộ vốn đã hoạt động từ ngày đầu tiên. Thấp hơn dcaCagr() vì
  * phần lớn vốn DCA chỉ mới nạp gần đây. Dùng để đối chiếu với MWRR trong bảng thống
- * kê — không dùng để chiếu tương lai (xem projectionData trong DCAPanel.tsx).
+ * kê, không dùng để chiếu tương lai (xem projectionData trong DCAPanel.tsx).
  */
 export function investorCagr(
   cumulative: ReturnPoint[],
@@ -766,7 +766,7 @@ export function dcaYearlyReturns(cumulative: ReturnPoint[]): YearlyReturn[] {
     const yearReturn = growthAtEnd / growthAtPrevEnd - 1
 
     // Dữ liệu resample theo tuần lẫn daily đều hiếm khi có điểm đúng ngày
-    // 01/01 hoặc 31/12 — chỉ tính "năm chưa trọn" khi lệch nhiều (>20 ngày),
+    // 01/01 hoặc 31/12, chỉ tính "năm chưa trọn" khi lệch nhiều (>20 ngày),
     // và chỉ xét năm ĐẦU/CUỐI của toàn kỳ (không phụ thuộc mật độ dữ liệu).
     const isPartial =
       (year === firstYear && daysBetween(`${year}-01-01`, yearFirstDate.get(year)!) > 20) ||
@@ -789,7 +789,7 @@ export interface YearlyMWRR {
 
 /**
  * Modified Dietz method: return có tính đến dòng tiền (money-weighted) cho
- * từng năm — đo đúng hiệu suất DANH MỤC CỦA NHÀ ĐẦU TƯ, khác với TWRR
+ * từng năm, đo đúng hiệu suất DANH MỤC CỦA NHÀ ĐẦU TƯ, khác với TWRR
  * (dcaYearlyReturns) vốn đo hiệu suất bản thân quỹ, bất kể bạn nạp bao
  * nhiêu/khi nào.
  *
@@ -804,7 +804,7 @@ export interface YearlyMWRR {
  *
  * @param valueSeries Giá trị danh mục theo thời gian (đã gồm cashflow, từ simulateDCA)
  * @param cashflows Toàn bộ cashflows từ simulateDCA (âm = nạp tiền, dòng cuối
- *   dương = finalValue tổng — sẽ tự bị loại vì chỉ lọc amount < 0)
+ *   dương = finalValue tổng, sẽ tự bị loại vì chỉ lọc amount < 0)
  */
 export function dcaYearlyMWRR(
   valueSeries: { date: string; value: number }[],
@@ -816,7 +816,7 @@ export function dcaYearlyMWRR(
     new Set(valueSeries.map(p => parseInt(p.date.slice(0, 4), 10))),
   ).sort((a, b) => a - b)
 
-  // Chỉ các đợt nạp tiền thật (âm) — dòng "final value" tổng (dương) tự bị loại
+  // Chỉ các đợt nạp tiền thật (âm), dòng "final value" tổng (dương) tự bị loại
   const contributions = cashflows.filter(cf => cf.amount < 0)
 
   const firstYear = years[0]!
@@ -842,7 +842,7 @@ export function dcaYearlyMWRR(
     const totalDays = Math.max(1, daysBetween(periodStartDate, periodEndDate))
 
     // Dữ liệu resample theo tuần nên hiếm khi có điểm đúng ngày 01/01 hoặc
-    // 31/12 (lệch vài ngày vì cuối tuần/lễ) — chỉ tính là "năm chưa trọn"
+    // 31/12 (lệch vài ngày vì cuối tuần/lễ), chỉ tính là "năm chưa trọn"
     // khi lệch nhiều (>20 ngày), và chỉ xét năm ĐẦU/CUỐI của toàn kỳ so sánh,
     // tránh báo nhầm hàng loạt năm giữa kỳ.
     const isPartial =
@@ -877,7 +877,7 @@ export function computeDCARolling(
   const dates = cumulative.map(p => new Date(p.date).getTime())
   // Two-pointer dùng chung với calculations.ts/lsVsDca.ts (xem dateWindow.ts):
   // lùi đúng theo LỊCH THÁNG (vd 12 tháng trước 15/03 là 15/03 năm trước),
-  // không dùng số ngày xấp xỉ — tháng thực dài 28-31 ngày khác nhau, xấp xỉ
+  // không dùng số ngày xấp xỉ, tháng thực dài 28-31 ngày khác nhau, xấp xỉ
   // cố định sẽ lệch dần khi dữ liệu thưa (monthly/quarterly rebalance...).
   const starts = rollingWindowStarts(dates, periodMonths)
 
@@ -1114,11 +1114,11 @@ export function rollingCAGR(
 /**
  * TWRR CAGR của đúng `windowYears` năm CUỐI CÙNG trong chuỗi `cumulative`
  * (nếu đủ dữ liệu). Dùng làm "vị trí thực tế của bạn" khi so với phân phối
- * rollingCAGR cùng windowYears trong RollingReturnBlock — cùng công thức
+ * rollingCAGR cùng windowYears trong RollingReturnBlock, cùng công thức
  * (TWRR) và cùng độ dài kỳ nên percentile mới thực sự so sánh được. Khác
- * với cách cũ (dùng CAGR kiểu nhà đầu tư tính trên TOÀN BỘ kỳ backtest —
+ * với cách cũ (dùng CAGR kiểu nhà đầu tư tính trên TOÀN BỘ kỳ backtest,
  * có thể dài/ngắn hơn windowYears rất nhiều, lại theo công thức khác hẳn
- * TWRR — khiến việc xếp percentile không có ý nghĩa thống kê).
+ * TWRR, khiến việc xếp percentile không có ý nghĩa thống kê).
  */
 export function trailingWindowCagr(cumulative: ReturnPoint[], windowYears: number): number | null {
   if (cumulative.length < 2 || windowYears <= 0) return null
@@ -1139,7 +1139,7 @@ export function trailingWindowCagr(cumulative: ReturnPoint[], windowYears: numbe
   }
   // ...rồi so với điểm NGAY TRƯỚC nó, chọn điểm nào GẦN targetStartTime hơn.
   // Cần bước này vì msPerYear=365.25 chỉ là xấp xỉ (năm nhuận lệch lên tới
-  // ~6 giờ so với 1 năm lịch thật) — nếu dữ liệu thưa (vd chỉ 1 điểm/năm) và
+  // ~6 giờ so với 1 năm lịch thật), nếu dữ liệu thưa (vd chỉ 1 điểm/năm) và
   // mốc mục tiêu rơi trúng ranh giới đó, tìm "điểm đầu tiên >= target" một
   // cách cứng nhắc có thể chọn nhầm sang điểm SAU đó nguyên 1 năm.
   let startIdx = k
@@ -1249,11 +1249,11 @@ export interface MonteCarloRepresentativePath {
 export interface MonteCarloResult {
   /** Dải phân phối theo từng tháng (month 0 = hiện tại), dùng vẽ fan chart. */
   path: MonteCarloPathPoint[]
-  /** Giá trị cuối kỳ của mọi kịch bản, đã sắp tăng dần — dùng tính percentile/xác suất. */
+  /** Giá trị cuối kỳ của mọi kịch bản, đã sắp tăng dần, dùng tính percentile/xác suất. */
   finalValues: number[]
-  /** CAGR của mọi path lợi nhuận, đã sắp tăng dần — dùng vẽ phân phối CAGR. */
+  /** CAGR của mọi path lợi nhuận, đã sắp tăng dần, dùng vẽ phân phối CAGR. */
   cagrs: number[]
-  /** Maximum drawdown của mọi path lợi nhuận, đã sắp tăng dần — dùng vẽ phân phối drawdown. */
+  /** Maximum drawdown của mọi path lợi nhuận, đã sắp tăng dần, dùng vẽ phân phối drawdown. */
   maxDrawdowns: number[]
   /** Bốn path thật, chọn theo percentile của giá trị tài khoản cuối kỳ. */
   representativePaths: MonteCarloRepresentativePath[]
@@ -1269,13 +1269,13 @@ const DEFAULT_ITERATIONS = 1000
  * từng tháng độc lập), nối lại thành hàng nghìn kịch bản tương lai.
  *
  * Mỗi kịch bản: chọn ngẫu nhiên 1 điểm bắt đầu trong pool, lấy blockSize tháng
- * liên tiếp (vòng lại từ đầu pool nếu chạm cuối — "circular block bootstrap"),
+ * liên tiếp (vòng lại từ đầu pool nếu chạm cuối, "circular block bootstrap"),
  * áp dụng lần lượt vào công thức DCA tiêu chuẩn v = v×(1+r) + góp mỗi tháng,
  * lặp lại tới khi đủ horizonMonths. Lặp lại toàn bộ quá trình `iterations` lần.
  *
- * Trả về null nếu pool rỗng — không có gì để xáo trộn. Việc pool "đủ dài để
+ * Trả về null nếu pool rỗng, không có gì để xáo trộn. Việc pool "đủ dài để
  * đáng tin" (vd tối thiểu 12 tháng) là quyết định UX, để caller tự quyết định
- * (xem MonteCarloBlock.tsx) — hàm này chỉ đảm bảo đúng toán học với pool có ít
+ * (xem MonteCarloBlock.tsx), hàm này chỉ đảm bảo đúng toán học với pool có ít
  * nhất 1 phần tử, vòng lại (modulo) khi blockSize vượt quá độ dài pool.
  */
 export function monteCarloProjection(opts: {
@@ -1305,7 +1305,7 @@ export function monteCarloProjection(opts: {
 
   const effectiveBlockSize = Math.max(1, Math.floor(blockSize))
 
-  // matrix[month][iteration] — cột theo tháng để tính percentile cho fan chart.
+  // matrix[month][iteration], cột theo tháng để tính percentile cho fan chart.
   const matrix: number[][] = Array.from({ length: horizonMonths + 1 }, () => new Array(iterations))
   const scenarios: MonteCarloRepresentativePath[] = []
   for (let it = 0; it < iterations; it++) {

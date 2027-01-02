@@ -55,11 +55,11 @@ function FundProfilePanelImpl({ funds }: Props) {
     )
   }
 
-  const fmtPct = (v: number | null) => (v === null ? '—' : `${dec(v, 2)}%`)
+  const fmtPct = (v: number | null) => (v === null ? 'n/a' : `${dec(v, 2)}%`)
   const fmtDate = (d: string | null) => {
-    if (!d) return '—'
+    if (!d) return 'n/a'
     const [y, m, day] = d.split('-')
-    return language === 'vi' ? `${day}/${m}/${y}` : d
+    return language === 'vi' ? `${day}/${m}/${y}` : language === 'de' ? `${day}.${m}.${y}` : d
   }
 
   return (
@@ -159,11 +159,11 @@ function FundRow({
         <span className="profile-fund-code">{profile.code}</span>
         <span className="profile-fund-name">{displayName}</span>
       </td>
-      <td>{typeLabel || '—'}</td>
+      <td>{typeLabel || 'n/a'}</td>
       <td className="num">{fmtPct(profile.managementFee)}</td>
       <td className="num">{fmtDate(profile.inceptionDate)}</td>
       <td className="num">
-        {profile.nav === null ? '—' : Math.round(profile.nav).toLocaleString(locale)}
+        {profile.nav === null ? 'n/a' : Math.round(profile.nav).toLocaleString(locale)}
       </td>
       <td className={`num ${sign(profile.returns.m12)}`}>{fmtPct(profile.returns.m12)}</td>
       <td className={`num ${sign(profile.returns.m36)}`}>{fmtPct(profile.returns.m36)}</td>

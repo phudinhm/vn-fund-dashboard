@@ -9,7 +9,7 @@ import { useT, useTRich, type TranslationKey } from '../i18n'
 import { IconTrendDown, IconTrendUp } from './icons'
 
 interface Props {
-  // Pre-simulated returns for BTC weights 0%–10% (index 0 = 0%, index 10 = 10%)
+  // Pre-simulated returns for BTC weights 0%-10% (index 0 = 0%, index 10 = 10%)
   // Computed once in BitcoinPanel to avoid 3× duplicate simulation across scatter charts.
   allSimReturns: ReturnPoint[][]
   rebalFreq: RebalanceFrequency
@@ -28,7 +28,7 @@ const DOT_COLOR  = '#264653'
 const MEAN_COLOR = '#e76f51'
 
 interface DataPoint {
-  weight: number  // 0–10
+  weight: number  // 0-10
   ret: number     // rolling cumulative return %
 }
 

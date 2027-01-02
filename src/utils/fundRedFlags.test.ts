@@ -18,7 +18,7 @@ function last(id: RedFlagId, points: RedFlagPoint[]) {
   return redFlagSummary(id, points)
 }
 
-describe('D1 — Cỗ máy giao dịch', () => {
+describe('D1, Cỗ máy giao dịch', () => {
   it('turnover ×100 (regression bug 850850c): 6.84 → 684% → DANGER', () => {
     const r = last('machine', [pt({ turnoverRate: 6.84, managementFee: 1e9, brokerageFee: 0.6e9 })])
     expect(r.verdict).toBe('DANGER')

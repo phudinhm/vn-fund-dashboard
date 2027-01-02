@@ -34,7 +34,7 @@ function WinRateBlockImpl({ portfolioReturns, btcPercents, stats }: Props) {
 
   // Compute all (horizon × btc%) cells. baseReturns is shared across all 3
   // weight scenarios, nên chỉ tính rolling map của nó 1 lần/kỳ hạn (4 lần),
-  // thay vì tính lại mỗi lần lặp qua btcPercents (12 lần) — cùng 1 dữ liệu,
+  // thay vì tính lại mỗi lần lặp qua btcPercents (12 lần), cùng 1 dữ liệu,
   // cùng 1 kỳ hạn thì kết quả rolling y hệt nhau.
   const grid = useMemo(() => {
     if (!baseReturns) return []
@@ -97,7 +97,7 @@ function WinRateBlockImpl({ portfolioReturns, btcPercents, stats }: Props) {
                   </td>
                   {row.map(c => {
                     if (c.total === 0) {
-                      return <td key={c.months} className="winrate-cell winrate-cell--na">—</td>
+                      return <td key={c.months} className="winrate-cell winrate-cell--na">n/a</td>
                     }
                     const rate = c.wins / c.total
                     const pctStr = (rate * 100).toFixed(0) + '%'
