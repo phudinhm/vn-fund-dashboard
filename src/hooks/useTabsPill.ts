@@ -57,6 +57,18 @@ export function useTabsPill(activeId: TabId) {
     mountedRef.current = true
   })
 
+  // Thanh tab ngang (màn hẹp): kéo tab đang chọn vào giữa tầm nhìn, nhất là khi
+  // mở bằng link ?tab=. Chạy sau mỗi render vì nav chỉ xuất hiện sau màn hình
+  // tải, và chỉ một lần cho mỗi tab để không giành tay người đang vuốt.
+  const scrolledForRef = useRef<TabId | null>(null)
+  useEffect(() => {
+    const nav = navRef.current
+    const tab = tabRefs.current.get(activeId)
+    if (!nav || !tab || scrolledForRef.current === activeId) return
+    scrolledForRef.current = activeId
+    nav.scrollLeft = tab.offsetLeft - (nav.clientWidth - tab.offsetWidth) / 2
+  })
+
   // Đổi cỡ màn hình (kể cả đổi hướng nav ngang/dọc qua breakpoint): snap lại,
   // không tween theo vì đây không phải người dùng chọn tab khác.
   useEffect(() => {

@@ -28,13 +28,13 @@
   --color-bg: #f6f7fb;
   --color-surface: #ffffff;
   --color-text: #0f172a;
-  --color-text-muted: #64748b;
+  --color-text-muted: #556274;
   --color-border: #e2e8f0;
   --color-border-subtle: #eef1f6;
-  --color-winner: #10b981;
+  --color-winner: #047857;
   --radius: 14px;
   --radius-sm: 9px;
-  --shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  --shadow: 0 0 0 1px rgba(15,23,42,0.07), 0 1px 3px rgba(15,23,42,0.05);
   --shadow-hover: 0 2px 6px rgba(15,23,42,0.06), 0 16px 32px rgba(79,70,229,0.10);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   /* Motion tokens (transitions.dev): dùng cho pill trượt của tab nav, xem
@@ -87,6 +87,27 @@
   --shadow-hover: 0 2px 8px rgba(0,0,0,0.4), 0 16px 32px rgba(129,140,248,0.18);
 }
 
+input, select, textarea {
+  font-family: inherit;
+  accent-color: var(--color-primary);
+}
+
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+}
+
+/* :where() có độ ưu tiên 0: style riêng của từng component vẫn thắng. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+table, .custom-tooltip {
+  font-variant-numeric: tabular-nums;
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background: var(--color-bg);
@@ -127,8 +148,6 @@ a {
 }
 
 @media (hover: hover) {
-  .chart-container:hover,
-  .kpi-card:hover,
   .watchlist-card:hover,
   .calc-result-card:hover,
   .portfolio-card:hover {
@@ -207,10 +226,9 @@ button:not(:disabled):active {
   margin: -16px -20px 20px;
   padding: 10px 20px;
   border-bottom: 1px solid var(--color-border-subtle);
-  background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background: color-mix(in srgb, var(--color-bg) 94%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: opacity 260ms ease;
 }
 
 /* Trình duyệt không có color-mix: nền đục hoàn toàn còn hơn chữ chồng chữ. */
@@ -218,14 +236,15 @@ button:not(:disabled):active {
   .app-header { background: var(--color-bg); }
 }
 
-.app-header--dim { opacity: 0.4; }
+.app-header > * { transition: opacity 260ms ease; }
+.app-header--dim > * { opacity: 0.4; }
 
 /* Rê chuột hoặc tab bàn phím vào header là nó rõ lại ngay, không cần cuộn. */
-.app-header--dim:hover,
-.app-header--dim:focus-within { opacity: 1; }
+.app-header--dim:hover > *,
+.app-header--dim:focus-within > * { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-header { transition: none; }
+  .app-header > * { transition: none; }
 }
 
 .app-header-brand {
@@ -515,31 +534,45 @@ button:not(:disabled):active {
 
 .date-presets {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px;
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--color-border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .preset-btn {
-  padding: 5px 12px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background: var(--color-surface);
-  font-size: 0.85rem;
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
-  transition: all 0.15s;
-  color: var(--color-text);
+  color: var(--color-text-muted);
 }
 
 .preset-btn:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-text);
 }
 
-.preset-btn-active {
-  background: var(--color-primary);
-  color: var(--color-primary-fg);
-  font-weight: 600;
-  border-color: var(--color-primary);
+.preset-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.preset-btn-active,
+.preset-btn-active:hover {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.16);
 }
 
 .date-inputs {
@@ -549,9 +582,12 @@ button:not(:disabled):active {
 }
 
 .date-inputs input[type="date"] {
+  min-width: 0;
   padding: 5px 10px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
   font-size: 0.85rem;
 }
 
@@ -627,8 +663,8 @@ button:not(:disabled):active {
   width: 0;
   height: 0;
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: var(--color-primary-light);
+  box-shadow: inset 0 0 0 1px var(--color-primary-border);
   transform: translate(0, 0);
   transition: transform var(--duration-fast) var(--ease-smooth-out), width var(--duration-fast) var(--ease-smooth-out), height var(--duration-fast) var(--ease-smooth-out);
   will-change: transform, width, height;
@@ -650,10 +686,9 @@ button:not(:disabled):active {
   font-weight: 600;
   color: var(--color-text-muted);
   cursor: pointer;
-  /* Auto-dim: tab không được chọn mờ đi, chỉ tab active + hover/focus mới rõ
-     hẳn — mắt bị kéo thẳng vào tab đang xem thay vì dàn đều 12-13 nhãn. */
-  opacity: 0.6;
-  transition: opacity var(--duration-fast) var(--ease-smooth-out), color 0.15s var(--ease), transform 0.1s var(--ease);
+  /* Không làm mờ bằng opacity: nhãn mờ 60% trông như bị khoá và không đủ
+     tương phản. Tab đang chọn nổi lên nhờ pill nền và màu chữ. */
+  transition: color 0.15s var(--ease), background-color 0.15s var(--ease), transform 0.1s var(--ease);
   white-space: nowrap;
   flex-shrink: 0;
   scroll-snap-align: start;
@@ -670,8 +705,8 @@ button:not(:disabled):active {
 }
 
 .tab:hover {
-  opacity: 1;
   color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
 }
 
 .tab:active {
@@ -682,8 +717,13 @@ button:not(:disabled):active {
 .tab-active:hover {
   /* Nền/gradient thật sự do .tabs-pill trượt tới đảm nhiệm; ở đây chỉ đổi
      màu chữ cho tương phản với gradient đó, và bỏ auto-dim. */
-  opacity: 1;
-  color: var(--color-primary-fg);
+  background: transparent;
+  color: var(--color-primary-dark);
+}
+
+:root[data-theme="dark"] .tab-active { color: var(--color-text); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .tab-active { color: var(--color-text); }
 }
 
 .tab:disabled {
@@ -789,6 +829,9 @@ button:not(:disabled):active {
 }
 
 .kpi-fund-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
@@ -799,8 +842,16 @@ button:not(:disabled):active {
   font-variant-numeric: tabular-nums;
 }
 
+/* Best value: pill shape plus color, so it does not rely on color alone. */
+.kpi-number {
+  padding: 0 8px;
+  margin-right: -8px;
+  border-radius: 999px;
+}
+
 .kpi-winner .kpi-number {
   color: var(--color-winner);
+  background: color-mix(in srgb, var(--color-winner) 12%, transparent);
 }
 
 /* ─── Watchlist ───────────────────────────────── */
@@ -3269,11 +3320,12 @@ button:not(:disabled):active {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 20px;
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius);
-  background: none;
-  font-size: 0.9rem;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.85rem;
   font-weight: 600;
   /* --color-text-secondary không tồn tại trong token; dùng --color-text-muted
      cho đúng quy ước "chữ phụ" dùng chung ở nơi khác. */
@@ -4911,7 +4963,12 @@ button:not(:disabled):active {
   }
 
   .app-header h1 {
-    font-size: 1.15rem;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    font-size: 0.95rem;
+    line-height: 1.25;
   }
 
   /* ── Tabs: cuộn ngang, mỗi tab giữ chiều rộng đọc được thay vì bị bóp ── */
@@ -4961,21 +5018,17 @@ button:not(:disabled):active {
     padding: 10px 12px;
   }
 
+  /* Lưới 5 cột: đủ 10 mốc trên màn hình, không mốc nào bị khuất sau mép. */
   .date-presets {
-    flex-wrap: wrap;
-    gap: 6px;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-radius: var(--radius);
   }
 
   .preset-btn {
-    padding: 8px 14px;
+    min-width: 0;
     min-height: 40px;
-    font-size: 0.85rem;
-    /* KHÔNG dùng flex:1 + min-width:0: 9 nút bị ép chung một hàng và co nhỏ
-       hơn cả bề ngang chữ, cắt nhãn thành "7 ngà", "1 thár". Để nút giữ đúng
-       bề ngang nội dung rồi xuống hàng (flex-wrap ở .date-presets). */
-    flex: 0 0 auto;
-    white-space: nowrap;
-    text-align: center;
+    padding: 6px 2px;
   }
 
   .date-inputs {
@@ -5376,13 +5429,29 @@ button:not(:disabled):active {
 }
 
 /* ─── Custom Tooltip ──────────────────────────────── */
+.recharts-default-tooltip {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 12px 32px rgba(15,23,42,0.16);
+}
+
+.recharts-curve.recharts-tooltip-cursor {
+  stroke: var(--color-text-muted);
+  stroke-dasharray: 3 3;
+}
+
 .custom-tooltip {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 10px 14px;
   font-size: 0.82rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 12px 32px rgba(15,23,42,0.16);
   line-height: 1.7;
   min-width: 160px;
 }
@@ -8959,3 +9028,14 @@ button:not(:disabled):active {
 .tab-skeleton-block { height: 150px; }
 @keyframes tab-skel { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .tab-skeleton-bar, .tab-skeleton-block { animation: none; } }
+
+/* Bàn phím luôn thấy ô đang chọn, kể cả component đã tắt outline riêng. */
+:is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary) !important;
+  outline-offset: 1px;
+}
+
+/* Lưới biểu đồ theo theme (mặc định của Recharts quá sáng ở dark mode). */
+.recharts-cartesian-grid line {
+  stroke: var(--color-border);
+}
