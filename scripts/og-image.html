@@ -1,0 +1,37 @@
+<!doctype html>
+<!--
+  Nguồn của public/og-image.png (ảnh xem trước khi chia sẻ link, 1200x630).
+  Dựng lại:  npx playwright screenshot --viewport-size=1200,630 --wait-for-timeout=1500 scripts/og-image.html public/og-image.png
+  Cố ý không có con số nào: ảnh tĩnh mà ghi hiệu suất thì sẽ cũ và dễ hiểu lầm.
+-->
+<html lang="vi">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: #0b1633; color: #f4f7ff; font-family: Inter, sans-serif; }
+  .glow { position: absolute; width: 760px; height: 760px; right: -260px; top: -330px; border-radius: 50%; background: radial-gradient(circle, rgba(56,189,248,.30), transparent 68%); }
+  svg.line { position: absolute; left: 0; bottom: 0; }
+  .brand { position: absolute; left: 88px; top: 76px; display: flex; align-items: center; gap: 20px; font: 700 30px Manrope, sans-serif; }
+  .brand svg { width: 68px; height: 68px; }
+  h1 { position: absolute; left: 88px; top: 196px; font: 800 78px/1.14 Manrope, sans-serif; letter-spacing: -.02em; }
+  h1 span { color: #5eead4; }
+  p { position: absolute; left: 88px; top: 406px; font-size: 30px; color: #b8c6e6; }
+</style>
+<div class="glow"></div>
+<svg class="line" width="1200" height="200" viewBox="0 0 1200 200" aria-hidden="true">
+  <defs>
+    <linearGradient id="s" x1="0" x2="1"><stop stop-color="#14b8a6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14b8a6" stop-opacity=".28"/><stop offset="1" stop-color="#14b8a6" stop-opacity="0"/></linearGradient>
+  </defs>
+  <path d="M0 176 110 150 200 162 320 118 420 136 540 104 640 128 760 82 850 100 960 54 1060 72 1140 34 1140 200 0 200Z" fill="url(#f)"/>
+  <path d="M0 176 110 150 200 162 320 118 420 136 540 104 640 128 760 82 850 100 960 54 1060 72 1140 34" fill="none" stroke="url(#s)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1140" cy="34" r="12" fill="#38bdf8"/>
+</svg>
+<div class="brand">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14b8a6"/><stop offset="1.3" stop-color="#38bdf8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#g)"/><path d="M16 43 27 31l8 7 13-17" fill="none" stroke="#04302b" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><circle cx="48" cy="21" r="4" fill="#04302b"/></svg>
+  Fund Dashboard
+</div>
+<h1>So sánh quỹ mở<br>và <span>ETF Việt Nam</span></h1>
+<p>Hiệu suất · Sụt giảm · DCA · Dữ liệu NAV lịch sử</p>
+</html>

@@ -14,8 +14,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-BG = (201, 100, 66)      # #c96442, đúng nền favicon
-FG = (250, 249, 245)     # #faf9f5
+BG_FROM = (20, 184, 166)  # #14b8a6, đúng gradient của favicon
+BG_TO = (56, 189, 248)    # #38bdf8 (điểm dừng 130%)
+FG = (4, 48, 43)          # #04302b
 VIEWBOX = 64
 STROKE = 6               # cùng stroke-width của favicon
 DOT_R = 4
@@ -35,10 +36,18 @@ SIZES = {
 }
 
 
+def gradient(px: int) -> Image.Image:
+    """Nền chéo 135 độ, điểm cuối nằm ở 130% như .app-header-mark."""
+    ramp = Image.linear_gradient('L').resize((px, px))          # dọc 0..255
+    diag = Image.blend(ramp, ramp.transpose(Image.TRANSPOSE), 0.5)
+    mask = diag.point(lambda v: round(v / 1.3))
+    return Image.composite(Image.new('RGB', (px, px), BG_TO), Image.new('RGB', (px, px), BG_FROM), mask)
+
+
 def render(size: int) -> Image.Image:
     px = size * SS
     scale = px / VIEWBOX
-    img = Image.new('RGB', (px, px), BG)
+    img = gradient(px)
     draw = ImageDraw.Draw(img)
 
     width = round(STROKE * scale)

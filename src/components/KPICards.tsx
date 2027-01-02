@@ -95,7 +95,10 @@ function KPICard({
       <div className="kpi-values">
         {funds.map((f, i) => (
           <div key={f.name} className={`kpi-value ${i === bestIdx ? 'kpi-winner' : ''}`}>
-            <span className="kpi-fund-name" style={{ color: f.color }}>{f.name}</span>
+            <span className="kpi-fund-name">
+              <span className="fund-color-dot" style={{ background: f.color }} aria-hidden="true" />
+              {f.name}
+            </span>
             <span className="kpi-number">
               {values[i] !== null ? format(values[i]!) : 'N/A'}
             </span>
